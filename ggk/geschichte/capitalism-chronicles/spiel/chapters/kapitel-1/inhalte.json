@@ -694,7 +694,9 @@
         "Engels: „Schau auf die beiden Balken. Wann sind sie gleich lang?“",
         "Jede Stunde schafft ½ Schilling Neuwert. Wie viele Stunden braucht es für 3 Schilling?"
       ],
-      "erfolg": "Nach 6 Stunden hat Mary den Wert ihres Lohns erarbeitet. Marx nennt diese Zeit die notwendige Arbeitszeit. Dreht die Uhr jetzt bis zum Ende des Arbeitstags.",
+      "erfolg": "Nach 6 Stunden hat Mary den Wert ihres Lohns erarbeitet. Marx nennt diese Zeit die notwendige Arbeitszeit.",
+      "erfolgAuftrag": "Dreht die Uhr jetzt bis zum Ende des Arbeitstags, also bis 12 Stunden: mit dem Regler oder mit dem Knopf unten.",
+ "drehen": "Uhr bis 12 Stunden drehen",
       "ende": "In den zweiten 6 Stunden arbeitet Mary weiter. Marx nennt das Mehrarbeit: Der Wert, der jetzt entsteht, fällt dem Fabrikanten zu.",
       "weiter": "Ins Tagebuch",
       "tempoFest": "alte Maschine, bleibt in diesem Schritt gleich",
@@ -2145,7 +2147,7 @@
     },
     "ende": {
       "titel": "Ende von Kapitel I",
-      "text": "Ihr habt Marx und Engels durch Manchester begleitet und ihre Anklage gegen den Kapitalismus zusammengetragen: Mehrwert, Entfremdung, Akkumulation und Elend. Zwei Einwände der Gegenseite haben standgehalten.\nDie Zeitkapsel ist versiegelt. Geöffnet wird sie in Kapitel II.\nDie Verteidigung hat das Wort.\nSichert jetzt eure Ergebnisse: Übertragt eure drei Tipps und die wichtigsten Notizen auf das Arbeitsblatt. Mit „Notizen kopieren“ könnt ihr sie zusätzlich digital sichern, zum Beispiel für ein anderes Gerät.\nKapitel II beginnt ihr in der nächsten Stunde gemeinsam."
+      "text": "Ihr habt Marx und Engels durch Manchester begleitet und ihre Anklage gegen den Kapitalismus zusammengetragen: Mehrwert, Entfremdung, Akkumulation und Elend. Zwei Einwände der Gegenseite haben standgehalten.\nDie Zeitkapsel ist versiegelt. Geöffnet wird sie in Kapitel II.\nIn Kapitel II prüft ein Gutachter die Anklage.\nSichert jetzt eure Ergebnisse: Übertragt eure drei Tipps und die wichtigsten Notizen auf das Arbeitsblatt. Mit „Notizen kopieren“ könnt ihr sie zusätzlich digital sichern, zum Beispiel für ein anderes Gerät.\nKapitel II beginnt ihr in der nächsten Stunde gemeinsam."
     }
   },
   "musik": {

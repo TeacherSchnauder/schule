@@ -1,10 +1,261 @@
 [
-  { "id": "P1", "station": "a0", "titel": "Plumpes Leitthese", "paraphrase": "Kapitalismus ist kein fertiges System mit einem Zentrum, sondern eine dauernde Umwälzung. Er wächst, weil er massenhaft für die Nachfrage von Menschen ohne Vermögen produziert.", "quelleParaphrase": "Interview mit Werner Plumpe, Forschung Frankfurt 2/2019", "zitat": "", "seite": "", "glossar": [], "einordnung": "Ob er recht hat, prüft ihr in drei Zeitsprüngen.", "status": "paraphrase" },
-  { "id": "P2", "station": "a1", "titel": "Plumpe über Krisen", "paraphrase": "Krisen treffen nicht den Kapitalismus als Ganzes. Sie treffen einzelne Unternehmen, und an deren Stelle treten andere.", "quelleParaphrase": "Marc Reichwein, Rezension in DIE WELT, 20.02.2019 (gibt eine Stelle des Buches wieder)", "zitat": "", "seite": "", "glossar": [], "einordnung": "Fragt euch: Wer wird hier „ersetzt“, die Firma oder auch die Menschen?", "status": "paraphrase" },
-  { "id": "P3", "station": "a3", "titel": "Plumpe über Konzentration", "paraphrase": "Große Konzentrationen haben den Kapitalismus nicht zerstört, weil sie selbst dem Strukturwandel erlagen.", "quelleParaphrase": "Interview mit Werner Plumpe, Forschung Frankfurt 2/2019", "zitat": "", "seite": "", "glossar": [ { "wort": "Strukturwandel", "text": "Alte Branchen schrumpfen, neue entstehen." } ], "einordnung": "Die Gegenposition von Ulrike Herrmann folgt gleich.", "status": "paraphrase" },
-  { "id": "P4", "station": "a2", "titel": "Plumpe über Einkommen", "paraphrase": "Über die Jahrhunderte sind die Einkommen in Westeuropa stark gestiegen, auch die der weniger Begüterten.", "quelleParaphrase": "Jürgen Frölich, Rezension im Jahrbuch zur Liberalismus-Forschung (nennt S. 601 des Buches)", "zitat": "", "seite": "", "glossar": [], "einordnung": "Das ist eine Langfristaussage. Sie widerlegt nicht, was Engels 1845 in Manchester gesehen hat.", "status": "paraphrase" },
-  { "id": "P5", "station": "e", "titel": "Plumpe über Marx", "paraphrase": "Zu den Schwachstellen von Marx' Theorie zählt Plumpe unter anderem das Verelendungskonzept.", "quelleParaphrase": "Werner Plumpe: „Dies ewig unfertige Ding“, Aus Politik und Zeitgeschichte 19–20/2017", "zitat": "", "seite": "", "glossar": [], "einordnung": "", "status": "paraphrase" },
-  { "id": "P6", "station": "e", "titel": "Plumpe über die Kritiker", "paraphrase": "Die Kapitalismuskritik habe sich ein selbst erzeugtes Gespenst gebaut: „den“ Kapitalismus als ein einziges, greifbares Wesen.", "quelleParaphrase": "Ines Prodöhl, Rezension auf H-Soz-Kult, 06.03.2020 (nennt S. 13 des Buches)", "zitat": "", "seite": "", "glossar": [], "einordnung": "Eine Anspielung auf den ersten Satz des Kommunistischen Manifests.", "status": "paraphrase" },
-  { "id": "P7", "station": "e", "titel": "Plumpes Fazit", "paraphrase": "Kapitalismus beruht auf dem Zusammenspiel von dezentralem Privateigentum, preisbildenden Märkten und politischer Stabilisierung.", "quelleParaphrase": "Jürgen Frölich, Rezension im Jahrbuch zur Liberalismus-Forschung (nennt S. 612 des Buches)", "zitat": "", "seite": "", "glossar": [ { "wort": "dezentral", "text": "auf viele Eigentümer verteilt, ohne Zentrale" } ], "einordnung": "Achtet auf das dritte Element: Auch bei Plumpe geht es nicht ohne Politik.", "status": "paraphrase" },
-  { "id": "P8", "station": "b5", "titel": "Plumpe über den Ordoliberalismus", "paraphrase": "", "quelleParaphrase": "", "zitat": "", "seite": "", "glossar": [], "einordnung": "", "status": "fehlt" }
+  {
+    "id": "P1",
+    "station": "a0",
+    "titel": "Plumpes Leitthese",
+    "art": "meinung",
+    "seite": "20 und 34",
+    "text": [
+      "Plumpe meint: Der Kapitalismus ist kein fertiges System mit einer Steuerzentrale. Er verändert sich ständig. Gewachsen ist er, weil er massenhaft Waren für die „Nachfrage der nichtvermögenden Menschen“ hergestellt hat, also für die vielen und nicht nur für die Reichen."
+    ],
+    "glossar": [],
+    "einordnung": "Ob er recht hat, prüft ihr in drei Zeitsprüngen.",
+    "denkfrage": "",
+    "status": "buch"
+  },
+  {
+    "id": "P2",
+    "station": "a1",
+    "titel": "Plumpe über Krisen",
+    "art": "meinung",
+    "seite": "34",
+    "text": [
+      "Plumpe meint: Der Kapitalismus hat kein Zentrum, das ihn steuert, kein „warm schlagendes Herz“. Deshalb trifft eine Krise nie den Kapitalismus als Ganzes, sondern immer einzelne Akteure, vor allem Unternehmen. Andere treten an ihre Stelle. Krisen sind für Plumpe deshalb „Häutungen“: Die alte Haut fällt ab, das Tier lebt weiter."
+    ],
+    "glossar": [
+      {
+        "wort": "Akteur",
+        "text": "jemand, der handelt, zum Beispiel ein Unternehmer, eine Firma oder eine Bank"
+      }
+    ],
+    "einordnung": "Fragt euch: Wer wird hier „ersetzt“? Die Firma, oder auch die Menschen, die dort arbeiten?",
+    "denkfrage": "",
+    "status": "buch",
+    "tipp": {
+      "frage": "Was passiert in einer Wirtschaftskrise mit dem Kapitalismus? Was meint ihr, sagt Plumpe?",
+      "plumpe": "b",
+      "optionen": [
+        {
+          "id": "a",
+          "text": "Er gerät ins Wanken. Eine große Krise kann ihn zum Einsturz bringen."
+        },
+        {
+          "id": "b",
+          "text": "Einzelne Firmen gehen unter, andere treten an ihre Stelle."
+        },
+        {
+          "id": "c",
+          "text": "Ohne den Staat, der ihn rettet, überlebt er keine Krise."
+        }
+      ]
+    }
+  },
+  {
+    "id": "Z6",
+    "station": "a1",
+    "titel": "Plumpe über Engels",
+    "art": "meinung",
+    "seite": "237 f.",
+    "text": [
+      "Plumpe bestreitet nicht, dass es in der ersten Hälfte des 19. Jahrhunderts großes Elend gab. Gerade in der Textilindustrie ersetzten Fabrikanten teure Männer durch billigere Frauen und Kinder. Die Hauptursache des Elends sieht Plumpe aber woanders: Die Bevölkerung wuchs schneller als die Zahl der Arbeitsplätze. Nicht die Fabrik, sondern das Fehlen von Fabrikarbeit habe die meisten Menschen arm gemacht.",
+      "Engels' Buch über die Lage der Arbeiter nennt Plumpe eine „aufrüttelnde Darstellung“, die das Elend sorgfältig beschreibt. Engels' Erklärung, allein die Fabrikbesitzer seien schuld, überzeuge aber wenig."
+    ],
+    "glossar": [],
+    "einordnung": "Engels (Kapitel I) und Plumpe sehen dasselbe Elend. Sie erklären es verschieden.",
+    "denkfrage": "In Kapitel I habt ihr Mary in der Spinnerei erlebt, jetzt steht die Spinnerei still. Wann ging es der Familie schlechter? Was spricht für Engels' Erklärung, was für Plumpes?",
+    "status": "buch",
+    "tipp": {
+      "frage": "Woher kam das Elend der Arbeiter vor 1850 vor allem? Was meint ihr, sagt Plumpe?",
+      "plumpe": "b",
+      "optionen": [
+        {
+          "id": "a",
+          "text": "Von den Fabrikbesitzern, die die Löhne drückten."
+        },
+        {
+          "id": "b",
+          "text": "Es gab mehr Menschen als Arbeitsplätze."
+        },
+        {
+          "id": "c",
+          "text": "Von Missernten und teurem Brot."
+        }
+      ]
+    }
+  },
+  {
+    "id": "P3",
+    "station": "a3",
+    "titel": "Plumpe über Konzentration",
+    "art": "meinung",
+    "seite": "232 f.",
+    "text": [
+      "Plumpe meint: Marx, Engels und andere sagten voraus, dass am Ende wenige Riesenkonzerne die Wirtschaft beherrschen. Das traf schon im 19. Jahrhundert nicht zu. Große Unternehmen gab es vor allem dort, wo viel Kapital nötig war, etwa bei Eisenbahnen, Kohle und Stahl. In den meisten Branchen gab es viele kleine und mittlere Firmen. Die Kritiker hätten diese Einzelfälle auf die ganze Zukunft hochgerechnet."
+    ],
+    "glossar": [
+      {
+        "wort": "Konzentration",
+        "text": "Immer weniger, immer größere Unternehmen teilen sich einen Markt."
+      }
+    ],
+    "einordnung": "Plumpe spricht hier vor allem über das 19. Jahrhundert. Ulrike Herrmann blickt auf heute und sieht, dass wenige Großkonzerne viele Märkte beherrschen. Beide Aussagen können zugleich stimmen.",
+    "denkfrage": "Die Lancashire Cotton Corporation entstand, weil die Bank of England Spinnereien in der Krise zusammenfassen und verkleinern wollte. Passt dieser Fall eher zu Marx' Vorhersage oder zu Plumpes Einwand?",
+    "status": "buch",
+    "tipp": {
+      "frage": "Haben im 19. Jahrhundert Riesenkonzerne die Wirtschaft beherrscht? Was meint ihr, sagt Plumpe?",
+      "plumpe": "b",
+      "optionen": [
+        {
+          "id": "a",
+          "text": "Ja, in fast allen Branchen."
+        },
+        {
+          "id": "b",
+          "text": "Nur dort, wo viel Kapital nötig war, etwa bei Eisenbahn, Kohle und Stahl."
+        },
+        {
+          "id": "c",
+          "text": "Nein, große Unternehmen gab es noch gar nicht."
+        }
+      ]
+    }
+  },
+  {
+    "id": "P4",
+    "station": "a2",
+    "titel": "Plumpe über Einkommen",
+    "art": "meinung",
+    "seite": "601",
+    "text": [
+      "Plumpe stützt sich auf die Zahlen des Wirtschaftshistorikers Angus Maddison. Danach ist das Einkommen pro Kopf in Westeuropa von 1600 bis 2003 auf mehr als das Zwanzigfache gestiegen, und zwar nach Abzug der Preissteigerungen. Am schnellsten ging es ab dem 19. Jahrhundert. Davon haben nach Plumpe auch Menschen mit wenig Geld profitiert."
+    ],
+    "glossar": [
+      {
+        "wort": "Pro-Kopf-Einkommen",
+        "text": "alle Einkommen eines Landes geteilt durch die Zahl der Einwohner, also ein Durchschnitt"
+      },
+      {
+        "wort": "nach Abzug der Preissteigerungen (preisbereinigt)",
+        "text": "so umgerechnet, als wären die Preise immer gleich geblieben"
+      }
+    ],
+    "einordnung": "Das ist eine Aussage über 400 Jahre. Sie widerlegt nicht, was Engels 1845 in Manchester gesehen hat.",
+    "denkfrage": "Ein Durchschnitt kann steigen, auch wenn einzelne Familien nichts davon haben. Woran würdet ihr erkennen, ob es Annies Familie 1910 besser geht als Mary 1845?",
+    "status": "buch",
+    "tipp": {
+      "frage": "Schätzt: Wie stark ist das Einkommen pro Kopf in Westeuropa von 1600 bis 2003 gestiegen, nach Abzug der Preissteigerungen?",
+      "plumpe": "c",
+      "optionen": [
+        {
+          "id": "a",
+          "text": "Es hat sich etwa verdoppelt."
+        },
+        {
+          "id": "b",
+          "text": "Es hat sich etwa verfünffacht."
+        },
+        {
+          "id": "c",
+          "text": "Es ist auf mehr als das Zwanzigfache gestiegen."
+        }
+      ]
+    }
+  },
+  {
+    "id": "P5",
+    "station": "e",
+    "titel": "Plumpe über Marx' Bild der Klassen",
+    "art": "meinung",
+    "seite": "157–160",
+    "text": [
+      "Im Kommunistischen Manifest steht: Der Kapitalismus hat aus Bauern Proletarier gemacht, und die Gesellschaft spaltet sich in zwei Klassen, Bourgeoisie und Proletariat. Plumpe meint: Das war schon um 1850 eher ein Wunsch als eine Beobachtung.",
+      "Nach Plumpe machte die neue Wirtschaft nicht aus Bauern Proletarier. Sie sorgte vielmehr dafür, dass viel mehr Menschen überleben konnten als je zuvor. Am meisten gewann die Unterschicht: Knechte, Mägde, Tagelöhner, Menschen ohne eigenes Land. Um 1800 war das bis zur Hälfte der Bevölkerung. Sie konnten nur von Lohnarbeit leben. Zugleich wuchs eine Mittelschicht, die zu bescheidenem Wohlstand kam. Für die Ärmsten war der Kapitalismus deshalb „Existenzbedingung und Entfaltungsraum zugleich“."
+    ],
+    "glossar": [
+      {
+        "wort": "Proletarier",
+        "text": "jemand, der nichts besitzt außer seiner Arbeitskraft"
+      },
+      {
+        "wort": "Unterschicht",
+        "text": "die Menschen unterhalb von Bauern und Bürgern, ohne eigenes Land oder eigene Werkstatt"
+      },
+      {
+        "wort": "Tagelöhner",
+        "text": "jemand, der für einen Tag angestellt und bezahlt wird"
+      },
+      {
+        "wort": "Kapitalismus bei Plumpe",
+        "text": "Plumpe nennt schon die Wirtschaft des 17. und 18. Jahrhunderts kapitalistisch. Andere Historiker lassen den Industriekapitalismus erst um 1800 beginnen."
+      }
+    ],
+    "einordnung": "Das ist Plumpes Deutung. Marx sah es anders: Im „Kapital“ beschreibt er, wie englische Bauern mit Gewalt von ihrem Land vertrieben wurden. Wie viele Menschen ihr Land verloren und wie viele einfach zusätzlich geboren wurden, darüber streiten Historiker bis heute.",
+    "denkfrage": "Marx sagt: zwei Klassen. Plumpe sagt: eine wachsende Unterschicht und eine neue Mittelschicht. Welche Menschen sind euch in Kapitel I und II begegnet? Passen sie in zwei Klassen?",
+    "status": "buch"
+  },
+  {
+    "id": "P6",
+    "station": "e",
+    "titel": "Plumpe über die Kritiker",
+    "art": "meinung",
+    "seite": "11–13",
+    "text": [
+      "Plumpe meint: Viele Kritiker reden über „den“ Kapitalismus, als wäre er eine Person mit bösen Absichten, fast wie ein Teufel. Ändert er sich, sehen sie darin nur eine neue Verkleidung. So hätten sie sich ein „selbst erzeugtes Gespenst“ gebaut und kämpften gegen eine Scheinwelt statt gegen die wirklichen Probleme des Alltags. Deshalb seien sie bisher wenig erfolgreich."
+    ],
+    "glossar": [
+      {
+        "wort": "Scheinwelt",
+        "text": "ein Bild, das echt wirkt, aber nicht der Wirklichkeit entspricht"
+      }
+    ],
+    "einordnung": "Plumpe zielt auf die Kritik von heute. Die Historikerin Ines Prodöhl sieht im Wort „Gespenst“ eine Anspielung auf den ersten Satz des Kommunistischen Manifests: „Ein Gespenst geht um in Europa“. Das ist ihre Deutung.",
+    "denkfrage": "Behandelt Marx den Kapitalismus als Person mit Absichten? Marx schreibt im Vorwort zum „Kapital“, er betrachte die Menschen nur als Träger wirtschaftlicher Rollen. Trifft Plumpes Kritik also Marx oder eher die heutigen Kritiker?",
+    "status": "buch"
+  },
+  {
+    "id": "P7",
+    "station": "e",
+    "titel": "Plumpes Fazit",
+    "art": "meinung",
+    "seite": "613",
+    "text": [
+      "Plumpe beschreibt den Kapitalismus wie die Evolution in der Natur, mit drei Bausteinen:",
+      "1. **Ausprobieren (Variation):** Viele Eigentümer probieren Neues aus.",
+      "2. **Auswählen (Selektion):** Der Markt entscheidet über die Preise, was Erfolg hat.",
+      "3. **Absichern (Stabilisierung):** Die Politik sichert den Rahmen.",
+      "Ob jemand aus Gier oder aus guten Absichten handelt, spielt für den Erfolg am Markt keine Rolle."
+    ],
+    "glossar": [
+      {
+        "wort": "dezentral",
+        "text": "auf viele Eigentümer verteilt, ohne Zentrale"
+      },
+      {
+        "wort": "Evolution",
+        "text": "Entwicklung durch Ausprobieren und Auswählen, ohne Plan"
+      }
+    ],
+    "einordnung": "Achtet auf Baustein 3: Auch bei Plumpe geht es nicht ohne Politik.",
+    "denkfrage": "",
+    "status": "buch"
+  },
+  {
+    "id": "P8",
+    "station": "b5",
+    "titel": "Plumpe über die Freiburger Schule",
+    "art": "wiedergabe",
+    "seite": "378 f.",
+    "text": [
+      "Plumpe beschreibt die Freiburger Ökonomen um Walter Eucken so: Wettbewerb entsteht nicht von selbst. Er braucht feste Regeln, über die ein starker Staat wacht. Dann wird kein Unternehmen so mächtig, dass es auf die anderen keine Rücksicht mehr nehmen muss."
+    ],
+    "glossar": [
+      {
+        "wort": "Kartell",
+        "text": "Absprache von Firmen über Preise oder Mengen"
+      }
+    ],
+    "einordnung": "Plumpe gibt hier die Sicht der Freiburger wieder, nicht seine eigene. Was er selbst davon hält, hört ihr gleich.",
+    "denkfrage": "",
+    "status": "buch"
+  }
 ]

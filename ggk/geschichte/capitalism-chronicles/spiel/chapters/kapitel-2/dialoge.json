@@ -14,13 +14,13 @@
     },
     {
       "wer": "imhof",
-      "text": "Genau die steht hier auf dem Pult. Heute bekommt die Verteidigung das Wort. Öffnet sie."
+      "text": "Genau die steht hier auf dem Pult. Heute prüft ein Gutachter die Anklage. Öffnet sie."
     }
   ],
   "a0_these": [
     {
       "wer": "imhof",
-      "text": "Die Verteidigung übernimmt ein Historiker von dieser Universität: Werner Plumpe. Sein Buch heißt „Das kalte Herz“."
+      "text": "Als Gutachter hören wir einen Historiker dieser Universität: Werner Plumpe. Er untersucht, wie der Kapitalismus entstanden ist und warum er sich immer wieder verändert. Sein Buch heißt „Das kalte Herz“."
     },
     {
       "wer": "imhof",
@@ -57,7 +57,7 @@
   ],
   "zuWenig": {
     "wer": "lena",
-    "text": "Ich sollte mich erst umsehen. Zwei der drei Orte mit Messingring fehlen mir noch."
+    "text": "Die Orte mit Messingring, die ihr nicht besucht habt, stehen jetzt in eurem Tagebuch unter „Orte und Zeiten“."
   },
   "a1_mary": [
     {
@@ -98,7 +98,7 @@
   "a1_gegen": [
     {
       "wer": "lena1863",
-      "text": "Plumpe würde sagen: Die Krise trifft einzelne Firmen, das System bleibt."
+      "text": "Plumpe würde sagen: Die Krise trifft einzelne Akteure, nicht das System."
     },
     {
       "wer": "lena1863",
@@ -200,11 +200,11 @@
     },
     {
       "wer": "imhof",
-      "text": "Bleibt eine Frage: Wenn Konzentration Macht schafft, wer setzt ihr Grenzen? Plumpe sagt: der Wandel selbst."
+      "text": "Bleibt eine Frage: Wenn Konzentration Macht schafft, wer setzt ihr Grenzen? Plumpe sagt: Ohne die Politik geht es nicht, sie muss den Rahmen sichern."
     },
     {
       "wer": "imhof",
-      "text": "Eine Gruppe deutscher Ökonomen gab eine andere Antwort: Regeln. Um die zu verstehen, wechselt ihr die Rolle."
+      "text": "Freiburger Ökonomen haben genau ausgearbeitet, wie dieser Rahmen aussehen soll. Um das zu verstehen, wechselt ihr die Rolle."
     },
     {
       "wer": "imhof",
@@ -436,7 +436,7 @@
   "e_plumpe": [
     {
       "wer": "imhof",
-      "text": "Zum Schluss noch einmal die Verteidigung. Hört genau hin, und hört dann den Kritikern zu."
+      "text": "Zum Schluss noch einmal der Gutachter. Hört genau hin, und hört dann seinen Kritikern zu."
     }
   ],
   "e_kritik": [

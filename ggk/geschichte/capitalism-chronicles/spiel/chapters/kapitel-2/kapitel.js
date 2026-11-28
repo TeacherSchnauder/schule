@@ -1,4 +1,4 @@
-// Kapitel II – Die Verteidigung: Gewachsen oder gebaut?
+// Kapitel II – Das Gutachten: Gewachsen oder gebaut?
 // Verbindet Szenen, Daten und Stationen mit dem Spielkern. Texte und Zahlen liegen in den JSON-Dateien dieses Ordners.
 import * as THREE from 'three';
 import { Pfad } from '../../engine/pfad.js';
@@ -117,7 +117,7 @@ export function baueKapitel(spiel, ui, daten) {
       hoersaal.zeigeTafel([['Marx 1845: drei Prognosen', 'h'], ...P.map((p, i) => [`${i + 1}. ${p.titel}`, 't']), ...(z.a0 >= 3 ? [['Gewachsen oder gebaut?', 'h']] : [])]);
     } else if (z.e === 0 && z.b4 < stationen.b4.schritte.length) {
       hoersaal.zeigeLeinwand([['Frankfurt am Main, 1948', 'h'], ['Teil b) The Architects of Prosperity', 't'], ['Eure Rolle: Leonhard Miksch (1901–1950)', 't'], ['Volkswirt, Schüler Walter Euckens,', 't'], ['Mitarbeiter Ludwig Erhards', 't']]);
-      hoersaal.zeigeTafel([['Wer setzt der Macht Grenzen?', 'h'], ['Plumpe: der Wandel selbst', 't'], ['Freiburger Schule: Regeln', 't']]);
+      hoersaal.zeigeTafel([['Wer setzt der Macht Grenzen?', 'h'], ['Plumpe:', 't'], ['  Die Politik muss den Rahmen sichern.', 't'], ['Freiburger Schule:', 't'], ['  So sieht dieser Rahmen aus.', 't']]);
     } else {
       hoersaal.zeigeLeinwand([['Bilanz 1845–1957', 'h'], ['Befund · Gegenbefund · Kontroverse', 't'], ['', 't'], ['Im Tribunal entscheidet ihr.', 't']]);
       hoersaal.zeigeTafel([['Eure Tipps: 1845 → heute', 'h'], ...P.map((p, i) => [`${i + 1}. ${tippText(z.tippsKapitel1?.[p.id])} → ${z.tippsNeu ? tippText(z.tippsNeu[p.id]) : '?'}`, 't'])]);
@@ -138,7 +138,11 @@ export function baueKapitel(spiel, ui, daten) {
       await ui.karte({ titel: e.titel, marke: e.marke, text: e.text, sichten: e.sichten, quelle: e.quelle, knopf: neu ? 'Ins Tagebuch' : 'Weiter' });
       ui.schalteFrei(id);
     },
-    zitat: (id) => zitatplatz(ui, daten.zitate, id),
+    zitat: async (id) => {
+      const r = await zitatplatz(ui, daten.zitate, id);
+      if (r?.tipp) { st().plumpeTipps = { ...(st().plumpeTipps || {}), [id]: r.tipp }; spiel.sichere(); }
+      return r;
+    },
     merke(id, text) {
       const zeilen = (st().notizen.entscheidungen || '').split('\n').filter((x) => x && !x.startsWith(id + ':'));
       zeilen.push(`${id}: ${text}`); st().notizen.entscheidungen = zeilen.join('\n');
@@ -212,10 +216,15 @@ export function baueKapitel(spiel, ui, daten) {
       return true;
     },
     infos: (station) => daten.infopunkte.filter((i) => i.station === station && st().tagebuch.includes(i.eintrag)).length,
+    // Die Orte mit Messingring sind freiwillig (keine Laufsperre mehr): Was die Gruppe nicht gelesen hat,
+    // kommt beim Gespräch mit der Hauptfigur ins Tagebuch („Orte und Zeiten“), damit nichts fehlt.
     genug(station) {
-      if (k.infos(station) >= 2) return true;
-      ui.kommentar({ wer: figurName, text: daten.dialoge.zuWenig.text }, 4500);
-      return false;
+      const fehlen = daten.infopunkte.filter((i) => i.station === station && !st().tagebuch.includes(i.eintrag)).map((i) => i.eintrag);
+      if (fehlen.length) {
+        ui.schalteFrei(...fehlen);
+        ui.melde(daten.dialoge.zuWenig.text);
+      }
+      return true;
     },
     reise: (von, bis, ort, ziel, innen = null) => zeitreise(ui, { von, bis, ort }, async () => { geh(ziel, innen); spiel.sichere(); }),
     fund(id) { ui.schalteFrei(id); },

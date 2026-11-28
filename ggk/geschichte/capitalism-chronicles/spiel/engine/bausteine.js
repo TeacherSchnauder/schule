@@ -311,6 +311,48 @@ export function himmel(sonne, { horizont = 0xf0b77c, zenit = 0x6790a6, glut = 0x
 
 // ---------------------------------------------------------------------------
 // Rauch und Dampf: Low-Poly-Schwaden als Instanzen, Bahn rein aus der Zeit berechnet.
+// Leichter Schneefall: ein Punktwolken-Feld, das mit der Kamera mitwandert (eine Zeichnung, kaum Last).
+export class Schnee {
+  constructor({ anzahl = 900, breite = 30, hoehe = 12, tempo = 0.75, groesse = 0.13, farbe = 0xf6f4f0 } = {}) {
+    const rnd = zufall(91);
+    this.anzahl = anzahl; this.breite = breite; this.hoehe = hoehe; this.tempo = tempo;
+    this.pos = new Float32Array(anzahl * 3); this.saat = new Float32Array(anzahl);
+    for (let i = 0; i < anzahl; i++) {
+      this.pos[i * 3] = (rnd() - 0.5) * breite; this.pos[i * 3 + 1] = rnd() * hoehe; this.pos[i * 3 + 2] = (rnd() - 0.5) * breite;
+      this.saat[i] = rnd();
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(this.pos, 3).setUsage(THREE.DynamicDrawUsage));
+    // weiche runde Flocke aus einer kleinen Zeichenfläche
+    const c = document.createElement('canvas'); c.width = c.height = 32;
+    const g = c.getContext('2d'), v = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+    v.addColorStop(0, 'rgba(255,255,255,1)'); v.addColorStop(0.5, 'rgba(255,255,255,0.8)'); v.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = v; g.fillRect(0, 0, 32, 32);
+    const mat = new THREE.PointsMaterial({ color: farbe, size: groesse, map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, sizeAttenuation: true, fog: true });
+    this.netz = new THREE.Points(geo, mat);
+    this.netz.frustumCulled = false; this.netz.renderOrder = 2;
+    this.mitte = new THREE.Vector3();
+  }
+  // dt in Sekunden, t Gesamtzeit, kamera: das Feld bleibt um die Kamera herum; anteil < 1 zeigt weniger Flocken
+  update(dt, t, kamera, anteil = 1) {
+    const { pos, saat, anzahl, breite, hoehe, tempo } = this, h = breite / 2;
+    if (kamera) this.mitte.set(kamera.position.x, 0, kamera.position.z);
+    const mx = this.mitte.x, mz = this.mitte.z;
+    for (let i = 0; i < anzahl; i++) {
+      const k = i * 3, s = saat[i];
+      pos[k + 1] -= dt * tempo * (0.7 + s * 0.6);
+      pos[k] += Math.sin(t * (0.6 + s) + s * 20) * dt * 0.35 - dt * 0.12;
+      pos[k + 2] += Math.cos(t * (0.5 + s) + s * 13) * dt * 0.25;
+      if (pos[k + 1] < 0) pos[k + 1] += hoehe;
+      // Flocken, die das Feld um die Kamera verlassen, auf der anderen Seite wieder einsetzen
+      if (pos[k] < mx - h) pos[k] += breite; else if (pos[k] > mx + h) pos[k] -= breite;
+      if (pos[k + 2] < mz - h) pos[k + 2] += breite; else if (pos[k + 2] > mz + h) pos[k + 2] -= breite;
+    }
+    this.netz.geometry.attributes.position.needsUpdate = true;
+    this.netz.geometry.setDrawRange(0, Math.round(anzahl * anteil));
+  }
+}
+
 export class Rauch {
   constructor(quellen, { jeQuelle = 9, farbe = 0xa89c92 } = {}) {
     this.quellen = quellen; // {x,y,z, groesse, hoehe, tempo, farbe?}

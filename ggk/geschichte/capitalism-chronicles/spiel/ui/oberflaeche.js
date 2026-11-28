@@ -29,6 +29,7 @@ export class Oberflaeche {
     this.portraits = {};
     this.neu = new Set();
     this.touch = window.matchMedia('(pointer: coarse)').matches;
+    this._sichtbarerBereich();
 
     wurzel.innerHTML = `
       <div id="hud" class="aus">
@@ -284,7 +285,7 @@ export class Oberflaeche {
       const kopf = marke ? el('div', '', this.markeHtml(marke)) : null;
       const f = this.fenster({ titel, schliessbar: false, kopf, klasse, beiSchliessen: () => fertig() });
       f.inhalt.innerHTML = (zitat ? `<blockquote>„${esc(zitat)}“</blockquote>` : '') +
-        text.split('\n').map((t) => `<p>${esc(t)}</p>`).join('') + this.sichtenHtml(sichten) + (tabelle ? tabelleHtml(tabelle) : '') +
+        text.split('\n').map((t) => t.startsWith('Zum Nachdenken:') ? `<div class="denkfrage"><span class="denk-kopf">Zum Nachdenken</span><p>${esc(t.slice(15).trim())}</p></div>` : `<p>${esc(t)}</p>`).join('') + this.sichtenHtml(sichten) + (tabelle ? tabelleHtml(tabelle) : '') +
         (quelle ? `<p class="quelle">Quelle: ${esc(quelle)}</p>` : '');
       const b = el('button', 'knopf', esc(knopf));
       b.addEventListener('click', () => f.schliessen());
@@ -294,6 +295,27 @@ export class Oberflaeche {
   }
 
   // ---------------------------------------------------------------- Dialog
+  // iPad/Tablet: Zoomen verhindern und Fenster im sichtbaren Bereich halten.
+  // Safari ignoriert „user-scalable=no“; Doppeltippen oder Zwei-Finger-Gesten vergrößerten sonst die Seite,
+  // und Bestätigungsknöpfe lagen außerhalb des Bildes. Bei offener Bildschirmtastatur wird der sichtbare
+  // Bereich kleiner: Fenster richten sich dann nach diesem Bereich statt nach dem ganzen Bildschirm.
+  _sichtbarerBereich() {
+    for (const typ of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(typ, (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+    const vv = window.visualViewport, w = document.documentElement.style;
+    if (vv) {
+      const anpassen = () => {
+        w.setProperty('--vv-oben', vv.offsetTop + 'px'); w.setProperty('--vv-links', vv.offsetLeft + 'px');
+        w.setProperty('--vv-breite', vv.width + 'px'); w.setProperty('--vv-hoehe', vv.height + 'px');
+      };
+      vv.addEventListener('resize', anpassen); vv.addEventListener('scroll', anpassen); anpassen();
+    }
+    // Nach dem Schließen der Tastatur bleibt Safari manchmal verschoben stehen: zurück an den Anfang
+    document.addEventListener('focusout', (e) => {
+      if (e.target?.matches?.('input, textarea')) setTimeout(() => { if (!document.activeElement?.matches?.('input, textarea')) window.scrollTo(0, 0); }, 120);
+    });
+  }
+
   dialog(zeilen, beiZeile = null) {
     if (!Array.isArray(zeilen)) zeilen = [zeilen];
     this._kommentar?.remove();

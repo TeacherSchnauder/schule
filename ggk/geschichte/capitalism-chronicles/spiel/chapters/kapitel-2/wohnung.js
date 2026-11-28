@@ -52,7 +52,8 @@ export function baueWohnung() {
     sb.quader(0.5, 0.3, 0.26, FARBEN.anthrazit, { x: -3.6, y: 1.0, z: 1.3 }); sb.quader(0.7, 0.8, 0.45, 0x6a5038, { x: -3.6, y: 0.4, z: 1.3 });
     sb.zylinder(0.11, 0.11, 0.03, 10, FARBEN.eisen, { x: -3.3, y: 1.12, z: 1.3, rx: Math.PI / 2 });
     sl.zylinder(0.1, 0.07, 0.16, 6, FARBEN.lichtWarm, { x: 0.6, y: 1.1, z: -BZ + 0.3 });
-    sb.quader(0.5, 1.4, 0.04, 0x8f6a52, { x: 0.75, y: 1.9, z: BZ - 0.06 }); sb.quader(0.5, 1.4, 0.04, 0x8f6a52, { x: 2.45, y: 1.9, z: BZ - 0.06 });
+    // Vorhänge an der Südwand: einseitig wie die Wand, damit sie von außen (Kamera) nicht frei im Raum schweben
+    for (const x of [0.75, 2.45]) sb.flaeche(0.5, 1.4, 0x8f6a52, { x, y: 1.9, z: BZ - 0.04, ry: Math.PI });
   };
   schicht(1910, 341, voll);
   schicht(1930, 351, (sb, sl) => {

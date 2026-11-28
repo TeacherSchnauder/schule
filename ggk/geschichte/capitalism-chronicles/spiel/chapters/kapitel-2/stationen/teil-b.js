@@ -1,5 +1,6 @@
 // Kapitel II, Teil b) „The Architects of Prosperity“: Frankfurt am Main 1948. Spielfigur: Leonhard Miksch.
 import { el, esc } from '../../../ui/oberflaeche.js';
+import { einspruch } from '../../../ui/einspruch.js';
 
 // Ordnungsbaukasten: Prinzipien auf den Entwurf legen. Ergebnis: true oder false (abgebrochen).
 function baukasten(ui, def) {
@@ -177,6 +178,7 @@ export function stationenB(k) {
             await k.historisch('B5');
             await k.zeige('d_kartell'); ui.gibBeleg('beleg_kartell');
             await k.zitat('P8');
+            k.merke('Einspruch', await einspruch(ui, daten.einspruch_b5));
             if (!await k.denk('b5_denkpause')) return false;
             await k.sag('b5_ende');
             await k.zeige('d_miksch1950');

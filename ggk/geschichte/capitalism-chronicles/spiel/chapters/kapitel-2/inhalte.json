@@ -1,7 +1,7 @@
 {
   "kapitel": {
     "nummer": "II",
-    "titel": "Die Verteidigung: Gewachsen oder gebaut?",
+    "titel": "Das Gutachten: Gewachsen oder gebaut?",
     "ort": "Lancashire 1863–1930 · Frankfurt am Main 1948",
     "hinweisFiktion": "Belegt sind die historischen Ereignisse auf den Karten mit der Marke „Tatsache“. Gespräche, Familien, die Firma Whitlow & Co. und alle Zahlen der Simulationen sind erfunden und gekennzeichnet. Das Titelbild ist ein KI-Stimmungsbild, keine historische Fotografie.",
     "titelbild": "assets/bilder/titel-kapitel-2.jpg",
@@ -239,16 +239,16 @@
       "Hört Dr. Imhof zu: Was behauptet Werner Plumpe?"
     ],
     "a1": [
-      "Seht euch um (mindestens 2 von 3 Orten). Sprecht dann mit Mary an der Suppenküche.",
+      "Sprecht mit Mary an der Suppenküche. Die Orte mit Messingring erklären mehr; sie sind freiwillig.",
       "Sprecht mit Edward Whitlow am Fabriktor."
     ],
     "a2": [
-      "Seht euch um (mindestens 2 von 3 Orten). Sprecht dann mit Arthur Whitlow vor der Fabrik.",
+      "Sprecht mit Arthur Whitlow vor der Fabrik. Die Orte mit Messingring erklären mehr; sie sind freiwillig.",
       "Besucht Annie in der Wohnung gegenüber dem Gewerkschaftsbüro (Tür mit Messingring).",
       "Lest am Tisch im Haushaltsbuch nach, woher der Wohlstand kam."
     ],
     "a3": [
-      "Seht euch um (mindestens 2 von 3 Orten). Sprecht dann mit Jack vor dem Arbeitsamt.",
+      "Sprecht mit Jack vor dem Arbeitsamt. Die Orte mit Messingring erklären mehr; sie sind freiwillig.",
       "Sprecht mit Arthur Whitlow am Fabriktor."
     ],
     "h": [
@@ -433,11 +433,20 @@
       "quelle": "Sekundärquellen zur britischen Baumwollindustrie nach 1918; Exportzahlen werden in der Inhaltsrunde belegt"
     },
     {
+      "id": "d_hauff",
+      "reiter": "dokumente",
+      "marke": "position",
+      "titel": "Warum heißt das Buch „Das kalte Herz“?",
+      "text": "Den Titel hat Plumpe einem Märchen von Wilhelm Hauff aus dem Jahr 1827 entliehen. Darin tauscht der arme Köhler Peter Munk sein Herz gegen ein Herz aus Stein, um reich zu werden. Manche lasen das Märchen später als frühe Kritik am Kapitalismus. Plumpe widerspricht: Hauff kannte keine kapitalistische Wirtschaft aus eigener Erfahrung. Sein Märchen ist eher eine alte Klage über Geldgier.\nPlumpe benutzt den Titel mit einem Augenzwinkern. „Kalt“ ist der Kapitalismus für ihn aus zwei Gründen: Er hat kein Zentrum, kein „warm schlagendes Herz“, das ihn steuert. Und er fragt nicht danach, ob jemand gute oder schlechte Absichten hat.\nZum Nachdenken: Ist der Kapitalismus kalt, weil er böse ist, oder weil er niemanden hat, der ihn steuert? Was meint Hauff, was meint Plumpe?",
+      "quelle": "Werner Plumpe, Das kalte Herz, Rowohlt Berlin 2019, S. 13 f., 34 und 613 (in eigenen Worten); Wilhelm Hauff, Das kalte Herz (1827)"
+    },
+    {
       "id": "d_leitfrage",
       "reiter": "dokumente",
       "marke": "vereinfachung",
       "titel": "Leitfrage: Gewachsen oder gebaut?",
-      "text": "Teil a) folgt dem Historiker Werner Plumpe: Der Kapitalismus hat sich ohne Plan entwickelt und immer wieder verändert. Teil b) folgt der Freiburger Schule: Eine Marktwirtschaft braucht Regeln, die jemand gestalten muss. Ob Plumpe selbst diesen Gegensatz so sieht, ist nicht belegt. Das Gegenüber ist eine Zuspitzung des Spiels."
+      "text": "Teil a) Lancashire: Niemand plant, trotzdem wächst der Wohlstand. Oder?\nTeil b) Frankfurt 1948: Jemand baut Regeln. Funktioniert das?\nPlumpe sagt: Es braucht beides.",
+      "quelle": "Zuspitzung des Spiels; Plumpes Sicht nach: Das kalte Herz, Rowohlt Berlin 2019, S. 613"
     },
     {
       "id": "d_allen",
@@ -468,8 +477,8 @@
       "reiter": "dokumente",
       "marke": "kontroverse",
       "titel": "Hat sich das Kapital konzentriert?",
-      "text": "Die Wirtschaftsjournalistin Ulrike Herrmann hält Marx' Prognose der Konzentration für eingetreten: Wenige Großkonzerne beherrschen viele Märkte. Plumpe bestreitet nicht, dass es Konzentration gibt. Er bestreitet die Folgerung, dass sie den Kapitalismus zerstört. Beide Befunde können zugleich stimmen.",
-      "quelle": "Ulrike Herrmann, Beitrag in: Aus Politik und Zeitgeschichte 19–20/2017; Streitgespräch Plumpe/Herrmann, Friedrich-Ebert-Stiftung 2017"
+      "text": "Die Wirtschaftsjournalistin Ulrike Herrmann hält Marx' Prognose der Konzentration für eingetreten: Wenige Großkonzerne beherrschen heute viele Märkte. Plumpe bestreitet, dass Großkonzerne im 19. Jahrhundert die Regel waren. Herrmann sieht heute eine starke Konzentration. Beide Befunde können zugleich stimmen.",
+      "quelle": "Ulrike Herrmann, Beitrag in: Aus Politik und Zeitgeschichte 19–20/2017; Werner Plumpe, Das kalte Herz, Rowohlt Berlin 2019, S. 232 f."
     },
     {
       "id": "p_miksch",
@@ -608,8 +617,20 @@
       "reiter": "dokumente",
       "marke": "kontroverse",
       "titel": "Kritik an Plumpe",
-      "text": "Dirk Baecker (Soziologe): Plumpe lasse offen, ob er die Geschichte einer kapitalistischen Wirtschaft oder einer Gesellschaft erzählt. Alexander Ebner (Ökonom): Plumpe halte marktkritische Positionen für voreingenommen, bejahe den Kapitalismus aber selbst. Ines Prodöhl (Historikerin): Das Buch erzähle vor allem die Geschichte Europas und Nordamerikas. Alle drei würdigen zugleich die Leistung des Buches. Die Kritik ist hier in eigenen Worten zusammengefasst.",
-      "quelle": "Baecker, Soziopolis, 12.07.2019; Ebner, Ethik und Gesellschaft 2/2019; Prodöhl, H-Soz-Kult, 06.03.2020"
+      "text": "Dirk Baecker (Soziologe): Plumpe lasse offen, ob er die Geschichte einer kapitalistischen Wirtschaft oder einer Gesellschaft erzählt. Alexander Ebner (Ökonom): Plumpe halte marktkritische Positionen für voreingenommen, bejahe den Kapitalismus aber selbst. Alle drei Kritiker würdigen zugleich die Leistung des Buches. Die Kritik ist hier in eigenen Worten zusammengefasst.\nZu einem Einwand gibt es eine Antwort von Plumpe selbst:",
+      "quelle": "Baecker, Soziopolis, 12.07.2019; Ebner, Ethik und Gesellschaft 2/2019; Prodöhl, H-Soz-Kult, 06.03.2020; Plumpe, Das kalte Herz, Rowohlt Berlin 2019, S. 30 f.",
+      "sichten": [
+        {
+          "kopf": "Der Einwand",
+          "herkunft": "Ines Prodöhl, Historikerin",
+          "text": "Das Buch erzählt vor allem die Geschichte Europas und Nordamerikas."
+        },
+        {
+          "kopf": "Plumpes Antwort",
+          "herkunft": "Das kalte Herz, S. 30 f. (in eigenen Worten)",
+          "text": "Er beginnt in Europa, weil die moderne Wirtschaft hier zuerst entstand.\nDas lag nicht an einer natürlichen Überlegenheit Europas, sondern an geschichtlichen Gründen.\nSpäter übernahm Nordamerika die Führung.\nHeute hat die Weltwirtschaft viele Zentren, und auch das wird sich wieder ändern."
+        }
+      ]
     },
     {
       "id": "f_teila",
@@ -722,7 +743,7 @@
   "denkpausen": {
     "a1_denkpause": {
       "titel": "Denkpause",
-      "frage": "Plumpe sagt sinngemäß: Krisen treffen einzelne Akteure, die ersetzt werden. Was heißt „ersetzt werden“ für Marys Familie? Und was heißt es für die Straße?",
+      "frage": "Plumpe sagt sinngemäß (Das kalte Herz, S. 34): Krisen treffen einzelne Akteure, die ersetzt werden. Was heißt „ersetzt werden“ für Marys Familie? Und was heißt es für die Straße?",
       "hinweis": "Stichpunkte genügen. Eure Notiz landet im Tagebuch.",
       "min": 15
     },
@@ -979,7 +1000,7 @@
       "titel": "Prognose 2: Das Kapital konzentriert sich.",
       "befund": "Konzentration fand statt: 1929 schluckte die Lancashire Cotton Corporation rund 104 Spinnereien. Kartelle waren verbreitet.",
       "gegenbefund": "Große Konzerne gingen selbst im Strukturwandel unter. Staaten setzten Regeln dagegen, etwa das deutsche Kartellgesetz von 1957.",
-      "kontroverse": "Herrmann: Die Prognose ist eingetreten. Plumpe: Konzentration ja, aber sie hat das System nicht zerstört. Beides kann stimmen."
+      "kontroverse": "Herrmann: Die Prognose ist heute eingetreten. Plumpe: Im 19. Jahrhundert waren Großkonzerne die Ausnahme. Beides kann stimmen."
     },
     {
       "id": "p3",
@@ -1083,6 +1104,127 @@
         "k2-frankfurt-november-1",
         "k2-frankfurt-november-2"
       ]
+    }
+  },
+  "einspruch_b5": {
+    "titel": "Der Gutachter meldet sich",
+    "vorspann": "Ihr verlangt als Miksch Regeln gegen Kartelle. Da meldet sich der Gutachter aus dem Hörsaal zu Wort.",
+    "wer": "Werner Plumpe, Gutachter",
+    "frage": "Woher soll der Staat die Klugheit nehmen, immer die richtigen Regeln durchzusetzen?",
+    "quelle": "Plumpe stellt diese Frage den Freiburgern: Das kalte Herz, Rowohlt Berlin 2019, S. 380 (in eigenen Worten).",
+    "auftrag": "Antwortet als Miksch. Eure Antwort kommt ins Protokoll für das Tribunal.",
+    "abschluss": "Eine richtige Lösung gibt es hier nicht. Im Tribunal könnt ihr eure Antwort verteidigen.",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Unabhängige Fachleute sollen entscheiden, nicht die Regierung und nicht die Firmen.",
+        "rueck": "So kam es später: Seit 1958 entscheidet das Bundeskartellamt über Kartelle, eine eigene Bundesbehörde.\nPlumpes Einwand bleibt trotzdem: Auch Fachleute können irren. Und seit 1973 darf der Wirtschaftsminister in Ausnahmefällen einen Zusammenschluss von Firmen erlauben, den das Kartellamt verboten hat.",
+        "quelle": "Bundeskartellamt, Geschichte des Amtes; Gesetz gegen Wettbewerbsbeschränkungen (Ministererlaubnis seit der Novelle von 1973)"
+      },
+      {
+        "id": "b",
+        "text": "Feste Grundsätze, die für alle gelten und sich nicht ständig ändern.",
+        "rueck": "Das ist Euckens Antwort. Er verlangte eine „Konstanz der Wirtschaftspolitik“: Wer die Regeln kennt, kann planen.\nPlumpe würde nachfragen: Und wenn sich die Welt ändert, die Regeln aber nicht?",
+        "quelle": "Walter Eucken, Grundsätze der Wirtschaftspolitik, 1952 (konstituierende Prinzipien)"
+      },
+      {
+        "id": "c",
+        "text": "Gar nicht. Darum soll der Staat möglichst wenig regeln und den Markt machen lassen.",
+        "rueck": "So denken Anhänger des Laissez-faire. Die Freiburger hielten dagegen: Ohne Regeln sprechen Firmen ihre Preise ab. Genau das zeigt der Antrag der Zementwerke.\nIn Deutschland waren Kartelle vor 1945 erlaubt und weit verbreitet.",
+        "quelle": "Walter Eucken, Grundsätze der Wirtschaftspolitik, 1952, S. 373; zur Kartellgeschichte: Deutscher Bundestag, Textarchiv zum Kartellgesetz 1957"
+      },
+      {
+        "id": "d",
+        "text": "Durch Ausprobieren: Regeln testen und ändern, wenn sie nicht funktionieren.",
+        "rueck": "Das passt zu Plumpes eigenem Bild: ausprobieren, auswählen, absichern.\nDoch auch dann muss jemand entscheiden, wann eine Regel gescheitert ist. Das Kartellgesetz von 1957 wurde seitdem viele Male geändert.",
+        "quelle": "Plumpe, Das kalte Herz, S. 613; Gesetz gegen Wettbewerbsbeschränkungen mit zahlreichen Novellen"
+      }
+    ]
+  },
+  "wersagt": {
+    "titel": "Wer hat's gesagt?",
+    "vorspann": "Bevor ihr eure neuen Tipps abgebt: Sieben Aussagen, drei Stimmen. Ordnet jede Aussage zu.",
+    "personen": [
+      {
+        "id": "marx",
+        "name": "Marx und Engels",
+        "info": "Ankläger, Kapitel I"
+      },
+      {
+        "id": "plumpe",
+        "name": "Plumpe",
+        "info": "Gutachter, Teil a)"
+      },
+      {
+        "id": "eucken",
+        "name": "Eucken",
+        "info": "Freiburger Schule, Teil b)"
+      }
+    ],
+    "aussagen": [
+      {
+        "wer": "marx",
+        "text": "„Die ganze Gesellschaft spaltet sich mehr und mehr in zwei große feindliche Lager, in zwei große, einander direkt gegenüberstehende Klassen: Bourgeoisie und Proletariat.“",
+        "rueck": "Plumpe widerspricht: Neben den Lohnarbeitern wuchs auch eine Mittelschicht, die zu bescheidenem Wohlstand kam (Das kalte Herz, S. 157 f.).\nPasst das zu den Menschen, die euch in Kapitel I und II begegnet sind?",
+        "quelle": "Marx/Engels, Manifest der Kommunistischen Partei (1848), Abschnitt I; Wortlaut"
+      },
+      {
+        "wer": "eucken",
+        "text": "„Die Wettbewerbsordnung verwirklicht sich nicht von selbst.“",
+        "rueck": "Deshalb sollte ein starker Staat feste Regeln setzen und über sie wachen. Den Markt einfach machen lassen, das lehnte Eucken ab.",
+        "quelle": "Walter Eucken, Grundsätze der Wirtschaftspolitik (1952), S. 373; Wortlaut"
+      },
+      {
+        "wer": "plumpe",
+        "text": "Viele Kritiker kämpfen gegen ein „selbst erzeugtes Gespenst“, nicht gegen die wirklichen Probleme des Alltags.",
+        "rueck": "Plumpe meint: Kritiker reden über „den“ Kapitalismus wie über eine Person mit bösen Absichten. Er zielt auf die Kritik von heute.\nDie Historikerin Ines Prodöhl sieht im Wort „Gespenst“ eine Anspielung auf den ersten Satz des Manifests: „Ein Gespenst geht um in Europa“.",
+        "quelle": "Werner Plumpe, Das kalte Herz, S. 11–13 (in eigenen Worten; „selbst erzeugtes Gespenst“ wörtlich)"
+      },
+      {
+        "wer": "eucken",
+        "text": "„Der Geist der Freiheit hat die Industrialisierung schaffen helfen – und diese Industrialisierung ist zu einer schweren Bedrohung der Freiheit geworden.“",
+        "rueck": "Überrascht? Eucken sah die Gefahr wirtschaftlicher Macht ähnlich wie Marx. Seine Antwort war eine andere: Macht durch Wettbewerb und Regeln begrenzen, nicht das Privateigentum abschaffen.",
+        "quelle": "Walter Eucken, Das ordnungspolitische Problem, in: ORDO 1 (1948), S. 73; Wortlaut"
+      },
+      {
+        "wer": "plumpe",
+        "text": "Für die Ärmsten war der Kapitalismus „Existenzbedingung und Entfaltungsraum zugleich“.",
+        "rueck": "Gemeint sind Knechte, Mägde und Tagelöhner ohne eigenes Land, um 1800 bis zur Hälfte der Bevölkerung. Sie konnten nur von Lohnarbeit leben.\nDas ist Plumpes Deutung. Marx sah es anders: Er beschreibt, wie englische Bauern mit Gewalt von ihrem Land vertrieben wurden (Das Kapital, Bd. 1, Kap. 24).",
+        "quelle": "Werner Plumpe, Das kalte Herz, S. 157–161 (in eigenen Worten; Begriff in Anführungszeichen wörtlich)"
+      },
+      {
+        "wer": "marx",
+        "text": "„Sie produziert vor allem ihren eigenen Totengräber.“",
+        "rueck": "Gemeint ist die Bourgeoisie: Mit den Fabriken schafft sie die Arbeiterklasse, die sie einmal stürzen wird. Das ist Prognose 3 in eurer Zeitkapsel.\nIm Lancashire von 1930 habt ihr gesehen: Krise ja, Zusammenbruch nein.",
+        "quelle": "Marx/Engels, Manifest der Kommunistischen Partei (1848), Abschnitt I; Wortlaut"
+      },
+      {
+        "wer": "plumpe",
+        "text": "Ob jemand aus Gier oder aus guten Absichten handelt, spielt für den Erfolg am Markt keine Rolle.",
+        "rueck": "Das ist ein Teil von Plumpes Fazit. Ihr seht es gleich ganz.",
+        "quelle": "Werner Plumpe, Das kalte Herz, S. 613 (in eigenen Worten)"
+      }
+    ],
+    "fazit": {
+      "titel": "Plumpes Fazit",
+      "vorspann": "Plumpe beschreibt den Kapitalismus wie die Evolution in der Natur, mit drei Bausteinen:",
+      "bausteine": [
+        {
+          "name": "Ausprobieren",
+          "text": "Viele Eigentümer probieren Neues aus."
+        },
+        {
+          "name": "Auswählen",
+          "text": "Der Markt entscheidet über die Preise, was Erfolg hat."
+        },
+        {
+          "name": "Absichern",
+          "text": "Die Politik sichert den Rahmen."
+        }
+      ],
+      "schluss": "Ob jemand aus Gier oder aus guten Absichten handelt, spielt für den Erfolg am Markt keine Rolle.",
+      "quelle": "Werner Plumpe, Das kalte Herz, Rowohlt Berlin 2019, S. 613 (in eigenen Worten)",
+      "einordnung": "Das ist die Sicht eines Historikers, keine unbestrittene Tatsache. Achtet auf Baustein 3: Auch bei Plumpe geht es nicht ohne Politik."
     }
   }
 }

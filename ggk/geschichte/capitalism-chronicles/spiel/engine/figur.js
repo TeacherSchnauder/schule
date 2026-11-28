@@ -25,6 +25,12 @@ function normiere(o = {}) {
     korb: null,             // Farbe eines Korbs am Arm
     dupatta: null,          // Farbe eines Schals über der Schulter
     sepiaFigur: false,      // entsättigt: Figur aus der Vergangenheit (Kapitel III)
+    // Merkmale für einzelne historische Figuren (bisher nur Erhard); ohne Angabe bleibt alles wie bisher
+    gesicht: null,          // 'rund': breiteres, volles Gesicht mit Wangen und Doppelkinn
+    haarSchnitt: null,      // 'zurueck': zurückgekämmt, hohe Stirn
+    zigarre: false,         // Zigarre im rechten Mundwinkel
+    krawatte: null,         // Farbe einer Krawatte (statt Halstuch-Knoten)
+    einstecktuch: null,     // Farbe eines Einstecktuchs in der Brusttasche
     seed: 3,
     ...o,
   };
@@ -85,7 +91,20 @@ function rumpfFormen(b, d) {
     const vorn = 0.158 * (0.9 + br * 0.1) * (1 + (dk - 1) * 0.5);
     b.quader(0.13, 0.26, 0.03, d.hemd, { y: 1.31, z: vorn, rx: -0.06, streu: 0.01 });
     if (d.weste) b.quader(0.2 * br, 0.34, 0.03, d.weste, { y: 1.08, z: 0.185 * br * (1 + (dk - 1) * 0.9), rx: -0.07, streu: st });
-    kugel(b, 0.05, d.halstuch, { y: 1.44, z: 0.12, sx: 1.2, sy: 0.7, streu: 0.01 });
+    // Vorderseite der Jacke in Höhe y (für Teile, die auf der Jacke liegen müssen)
+    const rO = 0.2 * br * (1 + (dk - 1) * 0.3), neig = Math.atan((rU - rO) * tiefe / hoehe);
+    const jackeZ = (y, x = 0) => { const r = rO + (rU - rO) * ((1.48 - y) / hoehe); return Math.sqrt(Math.max(0, r * r - x * x)) * tiefe; };
+    if (d.krawatte) {
+      // Hemdausschnitt und Krawatte auf der Jackenvorderseite, der Neigung der Jacke folgend
+      b.quader(0.13, 0.2, 0.012, d.hemd, { y: 1.36, z: jackeZ(1.36) + 0.004, rx: -neig, streu: 0.004 });
+      kugel(b, 0.026, d.krawatte, { y: 1.445, z: jackeZ(1.445) + 0.012, sx: 1.1, sy: 0.85, streu: 0.004 });
+      b.quader(0.05, 0.2, 0.014, d.krawatte, { y: 1.34, z: jackeZ(1.34) + 0.012, rx: -neig, streu: 0.004 });
+    } else kugel(b, 0.05, d.halstuch, { y: 1.44, z: 0.12, sx: 1.2, sy: 0.7, streu: 0.01 });
+    if (d.einstecktuch) {
+      // Brusttasche auf der linken Brust des Trägers (+x)
+      const x = 0.13 * br, y = 1.3;
+      b.quader(0.065, 0.035, 0.014, d.einstecktuch, { x, y, z: jackeZ(y, x) + 0.004, rx: -neig, streu: 0.003 });
+    }
   }
   if (d.robe) {
     b.quader(0.56 * br, 0.98, 0.07, d.robe, { y: 0.95, z: -0.19, streu: st });
@@ -111,15 +130,21 @@ function rumpfFormen(b, d) {
 function kopfFormen(b, d) {
   // Koordinaten relativ zur Kopfmitte (1,64 m)
   const st = 0.02, haar = d.haar;
-  kugel(b, 0.118, d.haut, { sy: 1.14, sz: 1.04, streu: 0.02 });
+  const rund = d.gesicht === 'rund';
+  kugel(b, 0.118, d.haut, rund ? { sx: 1.1, sy: 1.06, sz: 1.06, streu: 0.02 } : { sy: 1.14, sz: 1.04, streu: 0.02 });
+  if (rund) {
+    for (const sx of [-1, 1]) kugel(b, 0.04, d.haut, { x: sx * 0.064, y: -0.042, z: 0.068, sz: 0.7, streu: 0.008 });   // volle Wangen
+    kugel(b, 0.052, d.haut, { y: -0.106, z: 0.04, sx: 1.2, sy: 0.5, sz: 0.85, streu: 0.008 });                   // Doppelkinn
+  }
   kugel(b, 0.024, d.haut, { y: -0.012, z: 0.118, sy: 1.3, sz: 1.1, streu: 0.01 });          // Nase
   if (FEIN) for (const sx of [-0.045, 0.045]) kugel(b, 0.014, 0x1d1a18, { x: sx, y: 0.025, z: 0.104, sz: 0.6, streu: 0 });
   if (d.tuch) {
     kugel(b, 0.132, d.tuch, { y: 0.035, z: -0.022, sy: 1.02, streu: st });
     kugel(b, 0.075, d.tuch, { y: -0.04, z: -0.13, streu: st });
   } else if (d.hut !== 'haube') {
-    // Haar: Kappe über Ober- und Hinterkopf
-    kugel(b, 0.128, haar, { y: 0.05, z: -0.03, sy: 0.95, sx: 1.03, streu: 0.03 });
+    // Haar: Kappe über Ober- und Hinterkopf; zurückgekämmt sitzt sie weiter hinten (hohe Stirn)
+    if (d.haarSchnitt === 'zurueck') kugel(b, 0.128, haar, { y: 0.048, z: -0.062, sy: 0.9, sx: rund ? 1.12 : 1.03, streu: 0.02 });
+    else kugel(b, 0.128, haar, { y: 0.05, z: -0.03, sy: 0.95, sx: 1.03, streu: 0.03 });
     if (d.kleid) kugel(b, 0.07, haar, { y: 0.08, z: -0.13, streu: 0.03 });
   }
   if (d.bart === 'voll') {
@@ -138,6 +163,12 @@ function kopfFormen(b, d) {
     b.quader(0.16, 0.012, 0.012, 0x2a2622, { y: 0.042, z: 0.122, streu: 0 });
   }
   if (d.zopf) kugel(b, 0.065, haar, { y: 0.08, z: -0.14, streu: 0.03 });
+  if (d.zigarre) {
+    // Zigarre im rechten Mundwinkel, leicht nach unten geneigt, mit heller Asche an der Spitze
+    const a = Math.PI / 2 + 0.22, l = 0.12;
+    rohr(b, 0.012, 0.013, l, 0x5a3a22, { x: 0.035, y: -0.068, z: 0.15, rx: a, streu: 0 });
+    kugel(b, 0.0135, 0xcfc8bc, { x: 0.035, y: -0.068 - Math.cos(a) * -l / 2, z: 0.15 + Math.sin(a) * l / 2, streu: 0 });
+  }
   const hf = (c) => d.hutFarbe ?? c;
   const h = d.hut;
   if (h === 'melone') {

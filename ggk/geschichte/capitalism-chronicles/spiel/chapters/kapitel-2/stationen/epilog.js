@@ -1,5 +1,6 @@
-// Kapitel II – Epilog im Hörsaal: Bilanz der drei Prognosen, Plumpes Fazit und Kritiker, neue Tipps, Notizen.
+// Kapitel II – Epilog im Hörsaal: Bilanz der drei Prognosen, „Wer hat's gesagt?“ mit Plumpes Fazit, Kritiker, neue Tipps, Notizen.
 import { el, esc } from '../../../ui/oberflaeche.js';
+import { werSagt } from '../../../ui/einspruch.js';
 import { neueTipps } from './kapsel.js';
 
 function bilanz(ui, liste) {
@@ -26,7 +27,7 @@ function schluss(k) {
   const { ui, daten, st } = k;
   return new Promise((fertig) => {
     const f = ui.fenster({ titel: 'Ende von Kapitel II', schliessbar: false, beiSchliessen: () => fertig() });
-    f.inhalt.innerHTML = `<p>Ihr habt die Verteidigung gehört: 85 Jahre Lancashire mit Werner Plumpe und das Jahr 1948 mit der Freiburger Schule.</p>
+    f.inhalt.innerHTML = `<p>Ihr habt das Gutachten gehört: 85 Jahre Lancashire mit Werner Plumpe und das Jahr 1948 mit der Freiburger Schule.</p>
       <div class="tabelle"><table><thead><tr><th>Prognose</th><th>Tipp 1845</th><th>Tipp heute</th></tr></thead><tbody>
       ${daten.kapsel.prognosen.map((p) => `<tr><td>${esc(p.titel)}</td><td>${esc(k.tippText(st().tippsKapitel1?.[p.id]))}</td><td>${esc(k.tippText(st().tippsNeu?.[p.id]))}</td></tr>`).join('')}</tbody></table></div>
       <p><b>Sichert jetzt eure Ergebnisse:</b> Übertragt eure Tipps und die wichtigsten Notizen auf das Arbeitsblatt. Mit „Notizen kopieren“ könnt ihr sie zusätzlich digital sichern, zum Beispiel für ein anderes Gerät.</p>
@@ -41,7 +42,7 @@ function schluss(k) {
 }
 
 export function stationEpilog(k) {
-  const { ui, daten, st, szenen } = k;
+  const { ui, daten, st, szenen, spiel } = k;
   const H = szenen.hoersaal.punkte;
   return {
     id: 'e',
@@ -50,9 +51,9 @@ export function stationEpilog(k) {
       {
         szene: 'hoersaal', pos: H.imhof, text: 'Mit Dr. Imhof sprechen', tu: async () => {
           await k.sag('e_plumpe');
-          await k.zitat('P5'); await k.zitat('P6'); await k.zitat('P7');
+          st().werSagt = await werSagt(ui, daten.wersagt); spiel.sichere();
           await k.zeige('d_hayek'); await k.zeige('d_abelshauser');
-          await k.sag('e_kritik'); ui.schalteFrei('d_kritiker');
+          await k.sag('e_kritik'); await k.zeige('d_kritiker');
         },
       },
       {

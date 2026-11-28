@@ -118,7 +118,7 @@ p { margin: 0 0 0.6em; }
 #blende.an { opacity: 1; pointer-events: auto !important; }
 
 /* ---------- Schleier und Fenster ---------- */
-.schleier { position: fixed; inset: 0; background: rgba(20,15,11,0.58); display: flex; align-items: center; justify-content: center; padding: calc(12px + var(--sicher-oben)) 12px calc(12px + var(--sicher-unten)); animation: schleier 0.25s ease; }
+.schleier { position: fixed; top: var(--vv-oben, 0px); left: var(--vv-links, 0px); width: var(--vv-breite, 100%); height: var(--vv-hoehe, 100%); box-sizing: border-box; background: rgba(20,15,11,0.58); display: flex; align-items: center; justify-content: center; padding: calc(12px + var(--sicher-oben)) 12px calc(12px + var(--sicher-unten)); animation: schleier 0.25s ease; }
 .schleier.klar { background: transparent; pointer-events: none; }
 .schleier.klar > * { pointer-events: auto; }
 .schleier.unten { align-items: flex-end; }
@@ -305,6 +305,15 @@ details.annahmen p { margin: 0.4em 0 0.1em; }
 .freigabe .option em { position: absolute; right: 0.7em; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tinte-weich); }
 .freigabe .option.gewaehlt em { color: var(--messing-dunkel); font-weight: 600; }
 p.paraphrase { margin: 0.7em 0; padding: 0.6em 1em; border-left: 3px solid #7a4a6a; background: rgba(122,74,106,0.07); font-size: 1.05rem; }
+div.paraphrase.buch { font-size: 1rem; }
+div.paraphrase.buch p { margin: 0.35em 0; }
+ol.bausteine { margin: 0.35em 0 0.35em 1.3em; padding: 0; }
+ol.bausteine li { margin: 0.2em 0; }
+p.einordnung { font-size: 0.92rem; margin: 0.6em 0; padding: 0.45em 0.8em; border: 1px dashed rgba(122,74,106,0.45); }
+div.denkfrage { position: relative; margin: 0.8em 0 0.3em; padding: 0.7em 0.9em 0.6em 3.1em; background: #f3dfa8; border: 2px solid #b8862f; border-radius: 4px; box-shadow: 0 2px 0 rgba(120,84,24,0.25); }
+div.denkfrage::before { content: '?'; position: absolute; left: 0.55em; top: 50%; transform: translateY(-50%); width: 1.7em; height: 1.7em; border-radius: 50%; background: #8f3f2c; color: #f6e6c6; font: 700 1.05rem/1.7em 'Abril Fatface', Georgia, serif; text-align: center; }
+div.denkfrage .denk-kopf { display: block; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #7a4f12; }
+div.denkfrage p { margin: 0.15em 0 0; font-size: 1rem; font-weight: 600; color: var(--tinte); }
 blockquote.plumpe { border-left-color: #7a4a6a; background: rgba(122,74,106,0.07); }
 .glossar { font-size: 0.9rem; margin: 0.5em 0; padding: 0.4em 0.8em; background: rgba(43,37,32,0.05); }
 .glossar p { margin: 0.2em 0; }
@@ -616,3 +625,26 @@ button.schnipsel { cursor: pointer; }
 .sichten ul { margin: 0; padding-left: 1.1em; }
 .sichten li { margin: 0 0 0.3em; }
 @media (max-width: 680px) { .sichten { grid-template-columns: 1fr; } }
+
+/* Tablet: kein Zoomen durch Doppeltippen in der Oberfläche; Regler nur ziehen, nie die Seite verschieben */
+#ui, #ui *, #titel, #titel * { touch-action: manipulation; }
+input[type=range] { touch-action: none; }
+
+/* Gutachter: Einspruch und „Wer hat's gesagt?“ (Kapitel II) */
+.einspruch-stempel { display: inline-block; transform: rotate(-4deg); border: 3px solid #8f3f2c; color: #8f3f2c; font: 400 1.05rem/1.2 var(--titel); letter-spacing: 0.06em; text-transform: uppercase; padding: 0.1em 0.5em; border-radius: 3px; }
+blockquote.einwand { margin: 0.5em 0; padding: 0.7em 1em; border-left: 4px solid #8f3f2c; background: rgba(143,63,44,0.08); font-size: 1.12rem; font-weight: 600; }
+blockquote.einwand.klein { font-size: 0.95rem; font-weight: 400; }
+blockquote.einwand .wer, blockquote.aussage .wer { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #8f3f2c; margin-bottom: 0.2em; }
+.einspruch .vh.antwort { min-height: 0; padding: 0.5em 0.8em; background: var(--papier-hell); border: 2px dashed rgba(43,37,32,0.45); margin: 0.5em 0; }
+.einspruch .vh.antwort small, .wersagt .person small { display: block; color: var(--tinte-weich); font-size: 0.8rem; }
+.rueckmeldung { margin: 0.6em 0; padding: 0.55em 0.9em; background: rgba(43,37,32,0.05); border-left: 3px solid var(--messing-dunkel); }
+.rueckmeldung p { margin: 0.3em 0; }
+blockquote.aussage { margin: 0.6em 0; padding: 0.8em 1.1em; background: var(--papier-hell); border: 1px solid rgba(43,37,32,0.3); border-left: 5px solid var(--messing-dunkel); font-size: 1.15rem; font-style: italic; }
+.wersagt .personen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; margin: 0.5em 0; }
+.wersagt .person { text-align: center; }
+.wersagt .person b { display: block; font-family: var(--titel); font-weight: 400; font-size: 1.05rem; }
+.wersagt .schritte { margin-bottom: 0.4em; }
+@media (max-width: 560px) { .wersagt .personen { grid-template-columns: 1fr; } }
+
+/* Kapitel I, Fabrikuhr: Arbeitsauftrag nach dem richtigen Markieren deutlich hervorheben */
+.rueck strong.rot-auftrag { display: block; margin-top: 0.4em; color: #a3271b; font-weight: 700; }

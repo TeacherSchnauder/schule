@@ -1,7 +1,7 @@
 // Kapitel II, Teil b) – ein Trümmerviertel in Frankfurt am Main 1948 in drei Zeitschichten (März, Juni, November).
 // Nachempfunden, kein Stadtplan von 1948. Die Schaufenster der Ladenzeile zeigen den Warenstand aus den Simulationen.
 import * as THREE from 'three';
-import { Bauer, FARBEN, weltMaterial, lichtMaterial, passant, schild, zufall } from '../../engine/bausteine.js';
+import { Bauer, FARBEN, weltMaterial, lichtMaterial, passant, schild, zufall, Schnee } from '../../engine/bausteine.js';
 import { baueFigur, animiereFigur } from '../../engine/figur.js';
 import { Passanten } from '../../engine/passanten.js';
 import { Pfad } from '../../engine/pfad.js';
@@ -164,6 +164,7 @@ export function baueFrankfurt() {
   const setzeLaeden = (stufe) => LAEDEN.forEach((L, i) => setzeLaden(L.id, Array.isArray(stufe) ? stufe[i] : stufe));
 
   // ------------------------------------------------------------ Zeitschichten
+  const schnee = new Schnee({ anzahl: 700, tempo: 0.65 }); schnee.netz.visible = false; szene.add(schnee.netz);
   const schichten = {}, figuren = {};
   const leuteFest = {};
   const neueSchicht = (name, seed, baue) => {
@@ -249,6 +250,10 @@ export function baueFrankfurt() {
     },
     leute: () => unterwegs[aktiv].hindernisse(),
     update(dt, t, sp) {
+      // leichter Schneefall nur im November 1948 (März 1948 war ungewöhnlich warm, Juni ist Sommer)
+      const winter = aktiv === 'november';
+      schnee.netz.visible = winter;
+      if (winter) schnee.update(dt, t, sp?.kamera, sp?.qualitaet === 'niedrig' ? 0.4 : 1);
       for (const n in figuren) if (figuren[n].gruppe.parent.visible) animiereFigur(figuren[n], dt, 0);
       if (sp) { unterwegs[aktiv].setzeAnteil(sp.qualitaet === 'niedrig' ? 0.5 : 1); unterwegs[aktiv].update(dt, sp); }
     },

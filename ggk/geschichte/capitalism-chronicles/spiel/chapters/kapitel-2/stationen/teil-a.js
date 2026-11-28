@@ -27,6 +27,7 @@ export function stationenA(k) {
         {
           szene: 'hoersaal', pos: hoersaal.punkte.imhof, text: 'Dr. Imhof zuhören', tu: async () => {
             await k.sag('a0_these');
+            await k.zeige('d_hauff');
             await k.zitat('P1');
             st().a0 = 3; k.zeigeHoersaal();
             await k.sag('a0_reise');
@@ -54,6 +55,7 @@ export function stationenA(k) {
             await k.historisch('A1');
             await k.zitat('P2');
             await k.sag('a1_gegen');
+            await k.zitat('Z6');
             if (!await k.denk('a1_denkpause')) return false;
             st().a1 = 2;
             await k.reise(1863, 1910, 'Lancashire · Sommer um 1910', 's1910');

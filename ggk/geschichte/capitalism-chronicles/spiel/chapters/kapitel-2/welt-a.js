@@ -1,7 +1,7 @@
 // Kapitel II, Teil a) – eine Fabrikstraße in Lancashire in drei Zeitschichten (1863, um 1910, um 1930).
 // Die Grundgruppe bleibt gleich, je Zeitschicht wird eine eigene Gruppe eingeblendet. Die Straße ist nachempfunden.
 import * as THREE from 'three';
-import { Bauer, FARBEN, weltMaterial, lichtMaterial, ziegelhaus, schornstein, laterne, passant, ballen, fass, kiste, Rauch, schild, zufall } from '../../engine/bausteine.js';
+import { Bauer, FARBEN, weltMaterial, lichtMaterial, ziegelhaus, schornstein, laterne, passant, ballen, fass, kiste, Rauch, Schnee, schild, zufall } from '../../engine/bausteine.js';
 import { baueFigur, animiereFigur } from '../../engine/figur.js';
 import { Passanten } from '../../engine/passanten.js';
 import { Pfad } from '../../engine/pfad.js';
@@ -111,7 +111,8 @@ export function baueStrasseA() {
   neueSchicht(1863, 211, (sb, sl, g) => {
     tor(sb, false);
     const r = zufall(7);
-    for (let i = 0; i < 46; i++) { const sx = r() < 0.5 ? -1 : 1; sb.quader(1 + r() * 1.6, 0.07, 1.2 + r() * 2.5, 0xe8e8e2, { x: sx * (6.6 + r() * 1.4), y: 0.19, z: 8 - r() * 116, ry: r(), streu: 0.03 }); }
+    // Schneereste auf den Gehwegen (Gehweg |x| 6 bis 8,4 m): schmal und längs, damit nichts über die Bordsteinkante ragt
+    for (let i = 0; i < 46; i++) { const sx = r() < 0.5 ? -1 : 1; sb.quader(0.9 + r() * 0.7, 0.07, 1.2 + r() * 2.5, 0xe8e8e2, { x: sx * (6.95 + r() * 0.5), y: 0.19, z: 8 - r() * 116, ry: (r() - 0.5) * 0.12, streu: 0.03 }); }
     for (let i = 0; i < 16; i++) sb.quader(1.4 + r() * 2, 0.05, 1 + r() * 2, 0xdedcd4, { x: (r() - 0.5) * 10, y: 0.02, z: 6 - r() * 110, ry: r() * 3, streu: 0.03 });
     for (let z = 2; z > -110; z -= 20) laterne(sb, sl, { x: -6.5, z });
     laden(sb, sl, 1, { hell: false, text: 'PAWNBROKER', g, farbe: 0x3a3836 });
@@ -181,8 +182,20 @@ export function baueStrasseA() {
     q.push({ x: -30, y: kamin2Top, z: -84, groesse: 2.4, hoehe: 16, drift: 26, dauer: 12 });
     for (let k = 0; k < 5; k++) { sb.quader(12, 5, 4.4, FARBEN.ziegelRuss, { x: -15, y: 2.5, z: -92 - k * 4.4 + 8 }); sb.satteldach(12.2, 1.8, 4.4, FARBEN.schiefer, { x: -15, y: 5, z: -92 - k * 4.4 + 8 }); }
     // vernagelte Fenster am südlichen Flügel
-    for (let e = 0; e < 2; e++) for (let i = 0; i < 12; i++) if ((i + e) % 3 !== 0) sb.quader(0.1, 2.0, 1.2, FARBEN.holz, { x: -8.32, y: 0.5 + e * 3.4 + 1.87, z: -32 - 11 + i * 2.0, streu: 0.14 });
-    g.add(fest('LANCASHIRE COTTON CORPORATION', -8.2, 3.4, TOR_Z, PI / 2, { breite: 8, hoehe: 1.0, grund: '#e4dccb', farbe: '#2b2520', rand: '#2b2520', groesse: 0.42, zeile2: 'This mill is closed' }));
+    // Fenster der Spinnerei zunageln: Erdgeschoss ganz, 1. Stock zum Teil (Fenster alle 2 m, Mitte des Flügels ± 12 m)
+    const brett = (z, y) => {
+      sb.quader(0.1, 2.05, 1.25, FARBEN.holz, { x: -8.3, y, z, streu: 0.14 });
+      sb.quader(0.06, 0.16, 2.1, 0x5a4330, { x: -8.23, y, z, rx: -1.0, streu: 0.08 });
+    };
+    for (const mitte of [-32, -72]) for (let i = 0; i < 13; i++) {
+      brett(mitte - 12 + i * 2, 0.5 + 1.87);
+      if (mitte === -32 && i % 3 !== 0) brett(mitte - 12 + i * 2, 0.5 + 3.4 + 1.87);
+    }
+    g.add(fest('MILL CLOSED', -8.2, 3.4, TOR_Z, PI / 2, { breite: 8, hoehe: 1.0, grund: '#e4dccb', farbe: '#2b2520', rand: '#2b2520', groesse: 0.42, zeile2: 'by order of the Lancashire Cotton Corporation' }));
+    // Tor mit Brettern vernagelt, Aushang am Torpfeiler
+    for (const s of [-1, 1]) for (const [y, rx] of [[1.3, 0.5], [3.0, -0.5]]) sb.quader(0.08, 0.22, 4.6, FARBEN.holz, { x: -8.86, y, z: TOR_Z + s * 2.25, rx, streu: 0.12 });
+    for (const s of [-1, 1]) sb.quader(0.08, 0.24, 4.2, FARBEN.holz, { x: -8.86, y: 2.2, z: TOR_Z + s * 2.25, streu: 0.12 });
+    aushang(g, 'NOTICE', 'L.C.C. Ltd · 1930', -8.36, 1.9, TOR_Z + 5.4, PI / 2, 1.4);
     const r = zufall(41);
     for (let i = 0; i < 22; i++) sb.quader(1.2 + r() * 2.2, 0.02, 0.8 + r() * 1.8, 0x66696a, { x: (r() - 0.5) * 11, y: 0.012, z: 8 - r() * 114, ry: r() * 3, streu: 0.03 });
     for (let z = 2; z > -110; z -= 20) { sb.zylinder(0.09, 0.13, 5.6, 6, FARBEN.eisen, { x: -6.5, y: 2.8, z }); sb.quader(1.2, 0.08, 0.08, FARBEN.eisen, { x: -6.0, y: 5.5, z }); sl.quader(0.4, 0.14, 0.24, 0xe9e2c8, { x: -5.5, y: 5.42, z }); }
@@ -241,6 +254,8 @@ export function baueStrasseA() {
     unterwegs[jahr] = new Passanten(schichten[jahr], WEGE_A[jahr], { seed: jahr, epoche: jahr, jahreszeit: JAHRESZEIT_A[jahr], feste, boden: BODEN });
   }
 
+  // Leichter Schneefall im Winter 1863 (nur sichtbar, solange diese Zeitschicht aktiv ist)
+  const schnee = new Schnee({ anzahl: 1000 }); schnee.netz.visible = false; szene.add(schnee.netz);
   const setze = (jahr) => { aktiv = jahr; for (const j in schichten) schichten[j].visible = Number(j) === jahr; umg.setze(UMGEBUNG_A[jahr]); };
   setze(1910);
 
@@ -262,6 +277,8 @@ export function baueStrasseA() {
     leute: () => unterwegs[aktiv].hindernisse(),
     update(dt, t, sp) {
       rauch[aktiv]?.update(t);
+      schnee.netz.visible = aktiv === 1863;
+      if (aktiv === 1863) schnee.update(dt, t, sp?.kamera, sp?.qualitaet === 'niedrig' ? 0.4 : 1);
       for (const n in figuren) if (figuren[n].gruppe.parent.visible) animiereFigur(figuren[n], dt, 0);
       if (sp) { unterwegs[aktiv].setzeAnteil(sp.qualitaet === 'niedrig' ? 0.5 : 1); unterwegs[aktiv].update(dt, sp); }
     },

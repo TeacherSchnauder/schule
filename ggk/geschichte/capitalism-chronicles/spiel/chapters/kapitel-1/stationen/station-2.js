@@ -177,8 +177,11 @@ export class Station2 {
       const hinweis = el('button', 'knopf still', 'Hinweis');
       const marke = el('button', 'knopf', esc(t.knopf));
       const weiter = el('button', 'knopf', esc(t.weiter)); weiter.hidden = true;
+      // Nach dem Markieren fehlte ein sichtbarer Knopf: Wer den Regler nicht bis 12 Uhr schob, kam nicht weiter.
+      // Der Knopf dreht die Uhr selbst bis zum Arbeitsende; der Regler bleibt daneben benutzbar.
+      const drehen = el('button', 'knopf', esc(t.drehen || 'Uhr bis zum Arbeitsende drehen')); drehen.hidden = true;
       const links = el('div', 'links'); links.append(hinweis);
-      f.fuss.append(links, marke, weiter);
+      f.fuss.append(links, marke, drehen, weiter);
 
       const zeige = () => {
         const h = Number(r.value), n = h * JE_STUNDE;
@@ -194,7 +197,8 @@ export class Station2 {
         tafel.setze({ stunden: h, neuwert: n, lohn: LOHN, teilung: markiert ? LOHN : null, notwendig: markiert ? 6 : null });
         if (markiert && h >= 12 && weiter.hidden) {
           rueck.className = 'rueck richtig'; rueck.textContent = t.ende;
-          weiter.hidden = false;
+          drehen.hidden = true; weiter.hidden = false;
+          if (!ui.touch) weiter.focus();
         }
       };
       r.addEventListener('input', zeige);
@@ -208,13 +212,23 @@ export class Station2 {
         if (h === 6) {
           markiert = true;
           marke.hidden = true; hinweis.hidden = true;
-          rueck.className = 'rueck richtig'; rueck.textContent = t.erfolg;
+          rueck.className = 'rueck richtig';
+          rueck.innerHTML = esc(t.erfolg) + (t.erfolgAuftrag ? ` <strong class="rot-auftrag">${esc(t.erfolgAuftrag)}</strong>` : '');
           auftrag.hidden = true;
+          drehen.hidden = false;
           zeige();
         } else {
           rueck.className = 'rueck falsch';
           rueck.textContent = (h < 6 ? t.zuFrueh : t.zuSpaet).replace('{h}', zahlText(h)).replace('{n}', zahlText(n));
         }
+      });
+      drehen.addEventListener('click', () => {
+        drehen.disabled = true;
+        const lauf = setInterval(() => {
+          r.value = String(Math.min(12, Number(r.value) + 0.5));
+          zeige();
+          if (Number(r.value) >= 12 || f.zu) clearInterval(lauf);
+        }, 180);
       });
       weiter.addEventListener('click', () => f.schliessen(true));
       zeige();
