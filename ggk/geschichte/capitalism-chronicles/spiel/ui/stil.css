@@ -648,3 +648,205 @@ blockquote.aussage { margin: 0.6em 0; padding: 0.8em 1.1em; background: var(--pa
 
 /* Kapitel I, Fabrikuhr: Arbeitsauftrag nach dem richtigen Markieren deutlich hervorheben */
 .rueck strong.rot-auftrag { display: block; margin-top: 0.4em; color: #a3271b; font-weight: 700; }
+
+/* Haushaltsbuch neu (Kapitel II): Spalte „Art“ mit Marke, Erhebungsvermerk, Spannen im Balken */
+.hbuch td.art { width: 1%; white-space: nowrap; text-align: right; }
+.hbuch td.art .marke { font-size: 0.6rem; }
+.hbuch tr.summe td, .hbuch tr.rest td { border-top: 1.5px solid rgba(43,37,32,0.35); }
+.hbuch tr.schluessel td { background: rgba(198,168,92,0.18); }
+.hbuch tr.real td { background: rgba(63,82,91,0.08); }
+.hbuch tr.margarine td { color: var(--tinte-weich); font-size: 0.92rem; }
+.hbuch p.erhebung { display: inline-block; margin: 0 0 0.3em; padding: 0.15em 0.6em; border: 1.5px dashed #8a6420; color: #6e4f14; font-weight: 600; font-size: 0.9rem; }
+.hbuch p.ohnewerte { padding: 0.6em 0.9em; background: rgba(43,37,32,0.06); border-left: 3px solid var(--messing-dunkel); }
+.simbalken.anteile .spur { overflow: visible; }
+.simbalken .spur i.spanne { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, #56646b 0 4px, rgba(86,100,107,0.35) 4px 8px); }
+
+/* G1 Arbeitsminuten bauen */
+.g1-tisch { display: flex; flex-wrap: wrap; gap: 0.6em; margin: 0.4em 0 0.8em; }
+.lohnzettel, .preisschild { display: flex; flex-direction: column; gap: 0.1em; padding: 0.5em 0.8em; min-width: 12em; flex: 1 1 12em; font-size: 0.93rem; }
+.lohnzettel { background: #f4ecd8; border: 1px solid rgba(43,37,32,0.35); box-shadow: 2px 2px 0 rgba(43,37,32,0.15); }
+.preisschild { background: #fffaf0; border: 2px solid #8a6420; border-radius: 3px; }
+.lohnzettel small, .preisschild small { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinte-weich); }
+.klein-tisch .lohnzettel { min-width: 10em; font-size: 0.85rem; }
+.g1-eingabe { display: grid; grid-template-columns: minmax(10em, 1fr) 7em 6.5em 1.5em; align-items: center; gap: 0.5em; margin: 0.35em 0; }
+.g1-eingabe input { font: inherit; padding: 0.3em 0.5em; width: 100%; box-sizing: border-box; }
+.g1-eingabe .einheit { font-size: 0.85rem; color: var(--tinte-weich); }
+.g1-eingabe .mark { font-weight: 700; }
+.g1-eingabe .mark.richtig { color: #44613f; } .g1-eingabe .mark.falsch { color: #a3271b; }
+.g1-gut { border-top: 1px solid rgba(43,37,32,0.2); padding: 0.5em 0; }
+.g1-gut-kopf .preisschild { flex-direction: row; flex-wrap: wrap; gap: 0.3em 1.2em; align-items: baseline; }
+.g1-regler { display: grid; grid-template-columns: auto 1fr auto; gap: 0.6em; align-items: center; margin-top: 0.4em; font-size: 0.9rem; }
+.g1-regler input[type=range] { width: 100%; }
+.vergleich2.klein .vh { padding: 0.3em 0.6em; }
+@media (max-width: 640px) {
+  .g1-regler { grid-template-columns: 1fr; }
+  .g1-eingabe { grid-template-columns: 1fr 6em auto 1.2em; }
+}
+.hantel { margin: 0.6em 0; }
+.hantel-legende { display: flex; flex-wrap: wrap; gap: 1.2em; font-size: 0.85rem; margin-bottom: 0.4em; }
+.hantel-legende i { display: inline-block; vertical-align: middle; margin-right: 0.3em; }
+.hantel-zeile, .hantel-achse { display: grid; grid-template-columns: minmax(6em, 7.5em) 1fr minmax(11em, 13.5em); gap: 0.6em; align-items: center; margin: 0.2em 0; font-size: 0.92rem; }
+.hantel-zeile .name small { color: var(--tinte-weich); }
+.hantel-spur, .hantel-ticks { position: relative; height: 22px; }
+.hantel-spur { background: linear-gradient(to right, rgba(43,37,32,0.08) 1px, transparent 1px) 0 0 / 22.22% 100%; border-bottom: 1px solid rgba(43,37,32,0.25); }
+.hantel-spur i { position: absolute; top: 50%; transform: translateY(-50%); }
+.hantel-spur i.verbindung { height: 2px; background: rgba(43,37,32,0.45); }
+i.annie { height: 12px; background: #56646b; border-radius: 6px; }
+.hantel-legende i.annie { width: 22px; }
+i.mary { width: 12px; height: 12px; border-radius: 50%; background: #f4ecd8; border: 2.5px solid #8f3f2c; box-sizing: border-box; }
+.hantel-spur i.mary { transform: translate(-50%, -50%); }
+i.eigen { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 9px solid #c6a85c; }
+.hantel-spur i.eigen { top: -2px; transform: translateX(-50%); }
+.hantel-ticks span { position: absolute; transform: translateX(-50%); font-size: 0.75rem; color: var(--tinte-weich); }
+.hantel .achse-titel { text-align: center; font-size: 0.82rem; color: var(--tinte-weich); margin: 0.1em 0 0; }
+@media (max-width: 560px) { .hantel-zeile, .hantel-achse { grid-template-columns: 5.5em 1fr; } .hantel-zeile .wert, .hantel-achse .wert { grid-column: 1 / -1; font-size: 0.82rem; } .hantel-achse .wert { display: none; } }
+
+/* Kernkorb, Münzen, Marktstand, Lohntüten (Kapitel II, A1 und A3) */
+.kurz-reihe { display: flex; flex-direction: column; gap: 0.35em; margin: 0.3em 0 0.6em; }
+details.kurz { background: #f8f1df; border: 1px solid rgba(85,100,107,0.55); border-left: 4px solid var(--blaugrau); border-radius: 2px; padding: 0.3em 0.7em; font-size: 0.92rem; }
+details.kurz summary { cursor: pointer; font-weight: 600; min-height: 32px; display: flex; align-items: center; gap: 0.35em; }
+details.kurz summary span { color: var(--blaugrau); font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; }
+details.kurz > div { padding: 0.2em 0 0.3em; }
+details.kurz small { color: var(--tinte-weich); }
+.kurz-muenzen { display: flex; align-items: center; gap: 0.35em; flex-wrap: wrap; font-weight: 600; }
+.muenze { width: 30px; height: 30px; flex: none; }
+.muenzen { display: inline-flex; flex-wrap: wrap; gap: 0.15em 0.5em; align-items: center; }
+.muenzreihe { display: inline-flex; align-items: center; }
+.muenzreihe .muenze { width: 24px; height: 24px; margin-right: -7px; filter: drop-shadow(1px 1px 0 rgba(43,37,32,0.25)); }
+.muenzreihe b { margin-left: 10px; font-size: 0.85rem; }
+.muenzreihe.halb { font-size: 0.85rem; color: var(--tinte-weich); }
+.muenzen .leer { color: var(--tinte-weich); font-size: 0.85rem; }
+
+.tueten { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5em, 1fr)); gap: 0.6em; margin: 0.4em 0 0.8em; }
+.tuete { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15em; text-align: left; padding: 0.6em 0.8em 0.7em; min-height: 8.5em; background: #e5d2a8; border: 1px solid #8a6a3a; border-radius: 2px 2px 6px 6px; box-shadow: 2px 3px 0 rgba(43,37,32,0.2); position: relative; }
+.tuete::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 0.9em; background: repeating-linear-gradient(90deg, #cdb582 0 6px, #d9c393 6px 12px); border-bottom: 1px dashed #8a6a3a; }
+.tuete .tuete-kopf { margin-top: 0.6em; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinte-weich); }
+.tuete small { color: var(--tinte-weich); font-size: 0.8rem; }
+.tuete .tuete-zu { margin-top: auto; font-size: 0.8rem; color: var(--messing-dunkel); font-style: italic; }
+.tuete .tuete-betrag { font-size: 1.25rem; font-weight: 600; }
+.tuete.offen { background: #f3e7c8; cursor: default; }
+.tuete.leer-tuete { background: #ddd3bd; color: var(--tinte-weich); }
+.haushaltskasse { display: flex; flex-direction: column; gap: 0.2em; padding: 0.6em 0.8em; background: #fffaf0; border: 2px solid var(--blaugrau); border-radius: 4px; min-height: 8.5em; }
+.haushaltskasse small { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blaugrau); }
+.haushaltskasse .leer { color: var(--tinte-weich); font-style: italic; }
+.kasse-posten { font-size: 0.92rem; animation: ein 0.4s ease; }
+.lohn-eingabe { border-top: 1px solid rgba(43,37,32,0.2); padding-top: 0.5em; }
+.sd-felder { display: flex; align-items: center; gap: 0.4em; margin: 0.3em 0 0.5em; font-size: 1.1rem; font-weight: 600; }
+.sd-felder input { width: 4.5em; font: inherit; padding: 0.3em 0.4em; border: 1px solid var(--tinte-weich); background: #fffdf6; border-radius: 2px; -webkit-user-select: text; user-select: text; }
+
+.kernkorb { background: #fbf5e6; border: 1px solid rgba(43,37,32,0.3); border-radius: 3px; padding: 0.5em 0.7em 0.3em; margin: 0.4em 0 0.6em; }
+.kk-titel { margin: 0 0 0.4em; font-weight: 600; font-size: 0.95rem; }
+.kk-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.4em, 1fr)); gap: 0.4em; }
+.kk-gut { display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 0.85rem; line-height: 1.2; padding: 0.2em; }
+.kk-gut svg { width: 44px; height: 44px; }
+.kk-gut span { color: var(--tinte-weich); }
+.kk-gut small { font-weight: 600; margin-top: 0.1em; }
+.fussnote { font-size: 0.7rem; color: var(--tinte-weich); margin: 0.4em 0 0; line-height: 1.3; }
+
+.geldbalken { margin: 0.5em 0 0.8em; }
+.gb-titel { margin: 0 0 0.3em; font-weight: 600; }
+.gb-titel small { font-weight: 400; color: var(--tinte-weich); margin-left: 0.5em; }
+.gb-spur { position: relative; display: flex; height: 2.1em; background: #e7dcc2; border: 1px solid rgba(43,37,32,0.4); border-radius: 2px; overflow: visible; }
+.gb-teil { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.82rem; font-weight: 600; white-space: nowrap; overflow: hidden; }
+.gb-teil.miete, .gb-farbe.miete { background: var(--ziegel); }
+.gb-teil.korb, .gb-farbe.korb { background: var(--ocker); }
+.gb-teil.rest, .gb-farbe.rest { background: var(--gruen); }
+.gb-teil.offen, .gb-farbe.offen { background: repeating-linear-gradient(45deg, #8f4f39 0 5px, #c99a86 5px 10px); }
+.gb-teil.fehlt, .gb-farbe.fehlt { background: repeating-linear-gradient(45deg, #2b2520 0 4px, #6e625a 4px 8px); }
+.gb-grenze { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 3px solid var(--tinte); }
+.gb-legende { list-style: none; padding: 0; margin: 0.4em 0 0; display: flex; flex-wrap: wrap; gap: 0.2em 1.2em; font-size: 0.88rem; }
+.gb-farbe { display: inline-block; width: 0.9em; height: 0.9em; margin-right: 0.35em; vertical-align: -0.1em; border-radius: 1px; }
+
+.korb { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.korb svg { width: 100%; max-width: 220px; height: auto; }
+.korb figcaption { font-size: 0.88rem; text-align: center; }
+.markt-kopf { display: grid; grid-template-columns: minmax(12em, 1fr) minmax(10em, 15em); gap: 0.8em; align-items: center; background: #f6ecd3; border: 1px solid rgba(43,37,32,0.3); padding: 0.5em 0.8em; border-radius: 3px; position: sticky; top: -0.2em; z-index: 2; }
+.markt-kasse p { margin: 0.05em 0; font-size: 0.92rem; }
+.markt-kasse .markt-bleibt { font-size: 1.05rem; border-top: 1px solid rgba(43,37,32,0.3); padding-top: 0.15em; margin-top: 0.2em; }
+.markt-stand { display: flex; flex-direction: column; gap: 0.35em; margin: 0.6em 0; }
+.markt-gut { display: grid; grid-template-columns: 50px 1fr auto; gap: 0.6em; align-items: center; padding: 0.35em 0.5em; background: #fffaf0; border: 1px solid rgba(138,100,32,0.5); border-radius: 3px; }
+.markt-gut.voll { background: #eef0e3; border-color: var(--gruen); }
+.markt-bild svg { width: 46px; height: 46px; }
+.markt-text { display: flex; flex-direction: column; gap: 0.1em; font-size: 0.92rem; }
+.markt-preis { font-size: 0.88rem; }
+.markt-varianten { display: flex; flex-wrap: wrap; gap: 0.3em; margin: 0.15em 0; }
+.option.klein-option { padding: 0.25em 0.55em; font-size: 0.82rem; min-height: 40px; display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
+.option.klein-option small { color: var(--tinte-weich); }
+.markt-zaehler { display: flex; align-items: center; gap: 0.35em; }
+.knopf.rund { min-width: 44px; min-height: 44px; padding: 0; font-size: 1.3rem; border-radius: 50%; }
+.knopf.rund.gesperrt { opacity: 0.45; }
+.markt-anzahl { min-width: 4.2em; text-align: center; font-size: 0.88rem; }
+.reihen-karten { display: grid; grid-template-columns: repeat(auto-fit, minmax(11em, 1fr)); gap: 0.5em; }
+.reihen-karte { text-align: left; display: flex; flex-direction: column; gap: 0.15em; min-height: 6em; }
+.reihen-karte .platz { font-family: var(--titel); font-size: 1.4rem; min-height: 1.2em; color: var(--messing-dunkel); }
+.koerbe { display: flex; flex-direction: column; gap: 0.45em; margin: 0.5em 0; }
+.koerbe-zeile { display: grid; grid-template-columns: minmax(8em, 12em) 1fr minmax(4.5em, 6em); gap: 0.6em; align-items: center; font-size: 0.92rem; }
+.koerbe-spur { position: relative; height: 30px; }
+.koerbe-spur .k-icon { position: absolute; top: 0; width: 30px; height: 30px; }
+.koerbe-spur .k-spanne { position: absolute; top: 4px; height: 22px; border: 2px dashed var(--messing-dunkel); border-radius: 3px; }
+.koerbe-zeile .wert { font-weight: 600; text-align: right; }
+.koerbe-achse { font-size: 0.75rem; color: var(--tinte-weich); }
+@media (max-width: 640px) {
+  .markt-kopf { grid-template-columns: 1fr; position: static; }
+  .markt-gut { grid-template-columns: 40px 1fr; }
+  .markt-zaehler { grid-column: 1 / -1; justify-content: flex-end; }
+  .koerbe-zeile { grid-template-columns: 1fr; }
+}
+.sogehts { display: flex; gap: 0.7em; align-items: flex-start; background: #eef0e6; border: 1px solid rgba(85,105,75,0.6); border-left: 4px solid var(--gruen); border-radius: 2px; padding: 0.45em 0.8em; margin: 0.3em 0 0.7em; font-size: 0.92rem; }
+.sogehts .sg-bild svg { width: 40px; height: 40px; }
+.sogehts ol { margin: 0.2em 0 0; padding-left: 1.3em; }
+.g1-gut.gebrauchsgut .g1-gut-kopf { display: flex; gap: 0.6em; align-items: center; }
+.g1-bild svg { width: 48px; height: 48px; }
+.hantel-spur i.annie.mary-spanne { background: #f4ecd8; border: 2.5px solid #8f3f2c; box-sizing: border-box; }
+.koerbe-spur .k-platz { position: absolute; top: 0; height: 30px; overflow: hidden; }
+.koerbe-spur .k-platz .k-icon { position: static; display: block; width: 100%; height: 30px; }
+.markt-kopf.auswertung { position: static; grid-template-columns: 1fr minmax(9em, 13em); }
+.sogehts.wirklich p { margin: 0.15em 0 0; }
+@media (max-width: 640px) { .markt-kopf.auswertung { grid-template-columns: 1fr; } }
+.gb-legende li { display: inline-flex; align-items: baseline; gap: 0.3em; }
+.gb-legende li .gb-farbe { flex: none; margin-right: 0; }
+.koerbe-spur { max-width: 245px; width: 100%; }
+
+/* Wechselstube London 1933 */
+.bank-tisch { display: grid; grid-template-columns: minmax(9em, 1fr) minmax(11em, 1.1fr) minmax(10em, 1.2fr); gap: 0.6em; align-items: stretch; margin: 0.5em 0; }
+.bank-wechsel, .bank-kasse, .kurstafel { display: flex; flex-direction: column; gap: 0.25em; padding: 0.55em 0.75em; border-radius: 3px; }
+.bank-wechsel { background: #f6efdc; border: 1px solid rgba(43,37,32,0.35); }
+.bank-kasse { background: #fffaf0; border: 2px solid var(--blaugrau); min-height: 6em; }
+.bank-wechsel small, .bank-kasse small, .kurstafel small { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinte-weich); }
+.kurstafel { background: #2b2622; color: #e9dcc0; border: 3px solid #6a5038; }
+.kurstafel small { color: #c9b896; }
+.kurstafel .kalender, .kurstafel .kurs { display: flex; flex-direction: column; }
+.kurstafel .kalender b { font-size: 1.05rem; }
+.kurstafel .kurs b { font-family: var(--titel); font-size: 1.7rem; color: #e2c98f; line-height: 1.1; }
+.kurstafel.neu, .bank-kasse.neu { animation: ein 0.5s ease; }
+.bank-kasse .leer { color: var(--tinte-weich); font-style: italic; }
+.scheinstapel { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0; }
+.scheinstapel .schein { width: 34px; height: 20px; margin: 0 -9px -3px 0; filter: drop-shadow(1px 1px 0 rgba(43,37,32,0.25)); }
+.scheinstapel b { margin-left: 12px; font-size: 0.85rem; }
+.bank-vergleich { margin: 0.4em 0 0.6em; }
+.bv-zeile { display: grid; grid-template-columns: minmax(8em, 11em) 1fr minmax(6em, 8em); gap: 0.6em; align-items: center; font-size: 0.92rem; margin: 0.25em 0; }
+.bv-spur { display: flex; height: 1.3em; background: #e7dcc2; border: 1px solid rgba(43,37,32,0.3); border-radius: 2px; overflow: hidden; }
+.bv-spur i { display: block; height: 100%; background: #7d9474; }
+.bv-spur.dk i { background: #a8826a; }
+.bv-spur.imp i.brit, .gb-farbe.brit { background: #7d9474; }
+.bv-spur.imp i.fremd, .gb-farbe.fremd { background: #a8826a; }
+.bv-zeile b { text-align: right; }
+.w-rechnen { border-top: 1px solid rgba(43,37,32,0.2); padding-top: 0.5em; }
+.w-rechnen .sd-felder input { width: 6em; }
+.wippe { display: flex; justify-content: center; }
+.wippe svg { width: 100%; max-width: 420px; height: auto; }
+.wippe svg g { transition: transform 0.5s ease; }
+.wippe-regler { max-width: 420px; margin: 0 auto 0.6em; }
+.wippe-regler input { width: 100%; min-height: 44px; accent-color: var(--messing-dunkel); }
+.wippe-jahre { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--tinte-weich); }
+.wippe-tabelle { width: 100%; max-width: 520px; margin: 0 auto 0.6em; border-collapse: collapse; font-size: 0.92rem; }
+.wippe-tabelle th, .wippe-tabelle td { padding: 0.25em 0.5em; border-bottom: 1px solid rgba(43,37,32,0.18); text-align: left; }
+.wippe-tabelle thead th { font-size: 0.8rem; color: var(--tinte-weich); }
+.importe { margin: 0.4em 0; }
+@media (max-width: 640px) {
+  .bank-tisch { grid-template-columns: 1fr; }
+  .bv-zeile { grid-template-columns: 1fr 1.4fr auto; }
+}
+/* Selbst geschriebene Notizen: fett und rot */
+.eintrag p.eigen-notiz { color: #a3271b; font-weight: 700; }
+.eigen-marke { font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase; color: #a3271b; border: 1px solid #a3271b; border-radius: 2px; padding: 0.05em 0.4em; margin-left: 0.5em; white-space: nowrap; font-family: var(--text, serif); }

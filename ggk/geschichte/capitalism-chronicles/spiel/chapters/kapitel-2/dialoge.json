@@ -78,7 +78,31 @@
     },
     {
       "wer": "lena1863",
-      "text": "Darf ich in Ihr Haushaltsbuch sehen?"
+      "text": "Wie viel hatte Ihre Familie, als die Spinnerei noch lief?"
+    },
+    {
+      "wer": "maryAlt",
+      "text": "Drei Lohntüten jeden Samstag: mein Mann, ich und der Älteste. Rechne selbst nach."
+    }
+  ],
+  "a1_markt": [
+    {
+      "wer": "maryAlt",
+      "text": "Und jetzt? Zehn Schilling vom Hilfskomitee, für fünf Leute. Die Miete schreibt der Vermieter an."
+    },
+    {
+      "wer": "maryAlt",
+      "text": "Komm mit an den Stand. Hilf mir einkaufen."
+    }
+  ],
+  "a1_buch": [
+    {
+      "wer": "maryAlt",
+      "text": "Siehst du? Für alles reicht es nicht. Hier ist mein Haushaltsbuch."
+    },
+    {
+      "wer": "lena1863",
+      "text": "Darf ich die beiden Seiten vergleichen?"
     }
   ],
   "a1_whitlow": [
@@ -136,7 +160,7 @@
     },
     {
       "wer": "annie",
-      "text": "Wir haben zwei Zimmer, eine Nähmaschine auf Raten und kürzere Schichten als Großmutter."
+      "text": "Wir haben vier Zimmer, zwei oben, zwei unten, eine Nähmaschine auf Raten und kürzere Schichten als Großmutter."
     },
     {
       "wer": "lena1910",
@@ -158,7 +182,7 @@
     },
     {
       "wer": "lena1930",
-      "text": "Vor dem Arbeitsamt steht eine lange Schlange. Fast nur Männer."
+      "text": "Vor dem Arbeitsamt steht eine lange Schlange. Männer und viele Frauen."
     }
   ],
   "a3_jack": [
@@ -179,6 +203,26 @@
       "text": "Vom Stempelgeld. Meine Urgroßmutter hätte dafür um Suppe anstehen müssen. Viel ist es trotzdem nicht."
     }
   ],
+  "a3_rechnen": [
+    {
+      "wer": "lena1930",
+      "text": "Wie kommen Sie mit zweiunddreißig Schilling aus?"
+    },
+    {
+      "wer": "jack",
+      "text": "Erst die Miete, sonst sitzen wir auf der Straße. Dann der Laden. Rechne mit, Lena."
+    }
+  ],
+  "a3_koerbe": [
+    {
+      "wer": "lena1930",
+      "text": "Wer konnte sich mehr leisten: Sie oder Ihre Urgroßmutter Mary?"
+    },
+    {
+      "wer": "jack",
+      "text": "Rate erst. Dann rechnen wir es aus."
+    }
+  ],
   "a3_arthur": [
     {
       "wer": "arthurAlt",
@@ -193,10 +237,68 @@
       "text": "Ich kann meine Aktien nehmen und zusehen. Oder kämpfen und alles verlieren. Was raten Sie mir?"
     }
   ],
+  "w_start": [
+    {
+      "wer": "imhof",
+      "text": "Willkommen zu Teil b). Bevor ihr nach Frankfurt 1948 reist, machen wir einen Umweg: London, Januar 1933."
+    },
+    {
+      "wer": "imhof",
+      "text": "Großbritannien ist der wichtigste Käufer für Butter aus Neuseeland und Dänemark. In der Krise fallen die Preise, und beide Länder greifen zu einem umstrittenen Mittel."
+    },
+    {
+      "wer": "imhof",
+      "text": "Man nennt den Streit um den britischen Buttermarkt manchmal „Butterkrieg“. Seht euch an, was dahintersteckt."
+    }
+  ],
+  "w_harris": [
+    {
+      "wer": "lena1930",
+      "text": "Sie handeln mit Butter?"
+    },
+    {
+      "wer": "harris",
+      "text": "Mit Butter aus Neuseeland, für unsere Molkereien. Hier in London zahlt man uns in englischen Pfund."
+    },
+    {
+      "wer": "harris",
+      "text": "Die Bauern zu Hause brauchen aber neuseeländische Pfund. Also gehe ich zur Bank. Komm mit zum Schalter."
+    }
+  ],
+  "w_jensen": [
+    {
+      "wer": "jensen",
+      "text": "Neuseeland hat sein Pfund billiger gemacht. Jetzt bekommen die Bauern dort für dieselbe Butter mehr Geld."
+    },
+    {
+      "wer": "jensen",
+      "text": "Unsere Bauern in Dänemark verkaufen fast alles nach England. Heute setzt Kopenhagen die Krone neu fest."
+    },
+    {
+      "wer": "lena1930",
+      "text": "Weil Neuseeland es vorgemacht hat?"
+    },
+    {
+      "wer": "jensen",
+      "text": "Das sagen die einen. Andere sagen, Kopenhagen hat eigene Gründe. Komm, wir rechnen es am Schalter aus."
+    }
+  ],
+  "w_lager": [
+    {
+      "wer": "lena1930",
+      "text": "So viel Butter. Die Bauern in Neuseeland und Dänemark bekommen jetzt mehr Geld. Aber was passiert hier in England?"
+    }
+  ],
+  "w_ende": [
+    {
+      "wer": "lena1930",
+      "text": "Zurück in den Hörsaal. In Frankfurt 1948 geht es auch um Geld und um Regeln."
+    }
+  ],
   "h_start": [
     {
       "wer": "imhof",
-      "text": "Zurück im Hörsaal. Ihr habt 85 Jahre gesehen: mehr Wohlstand, aber auch Krisen, Verlierer und einen Großkonzern."
+      "text": "Zurück im Hörsaal. In Teil a) habt ihr 85 Jahre gesehen: mehr Wohlstand, aber auch Krisen, Verlierer und einen Großkonzern."
     },
     {
       "wer": "imhof",
@@ -494,5 +596,16 @@
       "wer": "schuster",
       "text": "Fragen Sie, Herr Doktor. Aber ich habe Kundschaft. Drei Fragen, dann muss ich verkaufen."
     }
-  ]
+  ],
+  "endeTeilA": {
+    "titel": "Ende von Teil a)",
+    "absaetze": [
+      "Ihr habt Marys Familie über drei Generationen begleitet: die Baumwollnot 1863, Annie um 1910 und Jack 1930.",
+      "<b>Sichert jetzt eure Ergebnisse:</b> Übertragt die wichtigsten Notizen auf das Arbeitsblatt und tragt ein, bis wohin ihr gekommen seid. Mit „Notizen kopieren“ könnt ihr sie zusätzlich digital sichern. Spielt ihr Teil b) auf einem anderen Gerät, fügt ihr den Text dort am Anfang mit „Notizen aus Teil a) einfügen“ ein.",
+      "Teil b) beginnt im Hörsaal mit einem Abstecher nach London 1933 und dem Rollenwechsel nach Frankfurt 1948. Ihr spielt ihn in der nächsten Stunde, außer eure Lehrkraft sagt etwas anderes."
+    ]
+  },
+  "teilBStart": {
+    "text": "Teil b) beginnt hier im Hörsaal. Sprecht mit Dr. Imhof. Eure Ergebnisse aus Teil a) stehen auf eurem Arbeitsblatt."
+  }
 }

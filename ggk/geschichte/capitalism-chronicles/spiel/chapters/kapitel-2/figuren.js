@@ -16,6 +16,10 @@ export const FIG = {
   maryAlt: { groesse: 1.58, breite: 0.92, rock: 0x5a5c5e, kleid: 0x4a4e52, schuerze: 0xb9ad94, tuch: 0x8a7a68, haar: 0xa9a39a, holzschuhe: true, seed: 80 },
   annie: { groesse: 1.63, breite: 0.9, rock: 0xd9d0bb, kleid: 0x4f5a4a, schuerze: 0xd8cfb8, tuch: 0xa58e63, haar: 0x5b4231, holzschuhe: true, seed: 81 },
   jack: { groesse: 1.74, breite: 0.95, rock: 0x4b4743, rockLang: false, hose: 0x3a3836, weste: 0x55504a, haar: 0x3a2c22, hut: 'kappe', seed: 82 },
+  // London 1933 (erfunden): Vertreter neuseeländischer und dänischer Molkereien, Kassierer der Bankzweigstelle
+  harris: { groesse: 1.78, breite: 1.0, rock: 0x4a4e48, rockLang: true, hose: 0x3a3c38, weste: 0x5a5c54, haar: 0x8b6a4c, hut: 'filzhut', krawatte: 0x3a4a5a, seed: 91 },
+  jensen: { groesse: 1.7, breite: 0.94, rock: 0x3f4a5a, kleid: 0x3f4a5a, haar: 0xc9a86a, hut: 'glocke', kleidKurz: 0.3, kragen: 0xe6dcc6, seed: 92 },
+  kassierer: { groesse: 1.72, breite: 0.96, rock: 0x2b2a2c, rockLang: false, hose: 0x2b2a2c, weste: 0x3a3836, hemd: 0xe9e4d8, haar: 0x3a2c22, brille: true, krawatte: 0x2a2a30, seed: 93 },
   // Frankfurt 1948
   eucken: { groesse: 1.8, breite: 0.98, rock: 0x3a3836, hose: 0x33312f, weste: 0x4a4540, haar: 0xa9a39a, brille: true, seed: 83 },
   // Erhard um 1948/49: kräftig und rund, zurückgekämmtes dunkles Haar, dunkler Anzug mit Weste und Krawatte, Zigarre

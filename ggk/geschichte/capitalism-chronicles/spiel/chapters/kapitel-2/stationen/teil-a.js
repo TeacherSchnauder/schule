@@ -1,14 +1,39 @@
 // Kapitel II, Teil a) „Die Revolution des Wohlstands“: Hörsaal, Lancashire 1863, um 1910, um 1930, Zwischenhalt.
 // Jede Station ist eine Folge von Schritten. Ein Schritt gilt als erledigt, wenn tu() nicht false zurückgibt.
+import { el } from '../../../ui/oberflaeche.js';
 import { zuordnung } from '../../../ui/raetsel.js';
-import { haushaltsbuch, rechneKorb } from '../../../ui/haushaltsbuch.js';
+import { haushaltsbuch } from '../../../ui/haushaltsbuch.js';
 import { oeffneKapsel } from './kapsel.js';
+import { maryRechnet, jackRechnet } from './haushalt.js';
+import { kernkorbHtml, kurzHtml } from '../../../ui/korb.js';
+
+// Ende von Teil a): Kapitel II läuft über zwei Doppelstunden. Hier sichern die Gruppen ihre Ergebnisse.
+function endeTeilA(k) {
+  const { ui, daten } = k;
+  const t = daten.dialoge.endeTeilA;
+  return new Promise((fertig) => {
+    const f = ui.fenster({ titel: t.titel, schliessbar: false, beiSchliessen: () => fertig() });
+    f.inhalt.innerHTML = t.absaetze.map((p) => `<p>${p}</p>`).join('');
+    const kopieren = el('button', 'knopf', 'Notizen kopieren');
+    kopieren.addEventListener('click', () => ui.kopiere(ui.notizenText(), kopieren));
+    const weiter = el('button', 'knopf still', 'Zurück in den Hörsaal');
+    weiter.addEventListener('click', () => f.schliessen());
+    const links = el('div', 'links'); links.append(weiter);
+    f.fuss.append(links, kopieren);
+  });
+}
 
 export function stationenA(k) {
   const { ui, daten, st, szenen, spiel } = k;
   const { hoersaal, strasse, wohnung } = szenen;
   const P = strasse.punkte;
   const einmal = async (id) => { if (!st().gesehen[id]) { st().gesehen[id] = true; await k.sag(id); } };
+  // Haushaltsbuch öffnen; beim ersten Mal kommt die Karte zu den zwei Preisreihen ins Tagebuch
+  const hbuch = async (bis, knopf) => {
+    const zusatz = kernkorbHtml(daten.korb) + `<div class="kurz-reihe">${kurzHtml(daten.kurz, ['sd', 'kernkorb', 'anteil'])}</div>`;
+    await haushaltsbuch(ui, daten.haushaltsbuch, { bis, knopf, zusatz });
+    if (!st().tagebuch.includes('d_realindex')) ui.schalteFrei('d_realindex');   // meldet „Neu im Tagebuch“
+  };
 
   return [
     {
@@ -44,8 +69,10 @@ export function stationenA(k) {
         {
           szene: 'strasse', pos: P.mary, text: 'Mit Mary sprechen', tu: async () => {
             if (!k.genug('a1')) return false;
-            await k.sag('a1_mary');
-            await haushaltsbuch(ui, daten.haushaltsbuch, { bis: 1863, knopf: 'Zuklappen' });
+            if (!st().mary?.lohn) await k.sag('a1_mary');
+            if (!await maryRechnet(k)) return false;
+            await k.sag('a1_buch');
+            await hbuch(1863, 'Zuklappen');
           },
         },
         {
@@ -79,8 +106,9 @@ export function stationenA(k) {
         {
           szene: 'wohnung', pos: wohnung.punkte.annie, text: 'Mit Annie sprechen', tu: async () => {
             await k.sag('a2_annie');
-            await haushaltsbuch(ui, daten.haushaltsbuch, { bis: 1910, knopf: 'Weiter' });
-            if (!await rechneKorb(ui, daten.haushaltsbuch, 1910)) return false;
+            await hbuch(1910, 'Weiter');
+            if (!await k.minuten()) return false;
+            await k.zeige('d_vergleichbar');
             await k.zeige('d_allen'); ui.gibBeleg('beleg_allen');
             await k.zeige('d_pause');
             await k.zitat('P4');
@@ -101,7 +129,14 @@ export function stationenA(k) {
     {
       id: 'a3',
       schritte: [
-        { szene: 'strasse', pos: P.jack, text: 'Mit Jack sprechen', tu: async () => { if (!k.genug('a3')) return false; await k.sag('a3_jack'); await haushaltsbuch(ui, daten.haushaltsbuch, { bis: 1930, knopf: 'Zuklappen' }); } },
+        {
+          szene: 'strasse', pos: P.jack, text: 'Mit Jack sprechen', tu: async () => {
+            if (!k.genug('a3')) return false;
+            if (!st().jack?.kauf) await k.sag('a3_jack');
+            if (!await jackRechnet(k)) return false;
+            await hbuch(1930, 'Zuklappen');
+          },
+        },
         {
           szene: 'strasse', pos: P.tor, text: 'Mit Arthur Whitlow sprechen', tu: async () => {
             await k.sag('a3_arthur');
@@ -112,6 +147,7 @@ export function stationenA(k) {
             if (!await k.denk('a3_zwischen')) return false;
             k.fund('f_teila');
             st().a3 = 2;
+            await endeTeilA(k);
             await k.reise(1930, new Date().getFullYear(), 'Frankfurt am Main · heute', 'hoersaal');
           },
         },

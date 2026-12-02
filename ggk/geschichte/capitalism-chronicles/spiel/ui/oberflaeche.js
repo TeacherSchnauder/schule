@@ -118,7 +118,7 @@ export class Oberflaeche {
       this.titel.querySelector('.lade').hidden = true;
       k.hidden = false;
       k.innerHTML = '';
-      const neu = el('button', hatStand ? 'knopf hell' : 'knopf', hatStand ? 'Neu beginnen' : 'Spiel beginnen');
+      const neu = el('button', hatStand ? 'knopf hell' : 'knopf', hatStand ? 'Neu beginnen' : (kapitel === 2 ? 'Teil a) beginnen: Lancashire' : 'Spiel beginnen'));
       if (hatStand) {
         const weiter = el('button', 'knopf', 'Weiterspielen');
         weiter.addEventListener('click', () => { musik.einstieg(); fertig('weiter'); });
@@ -131,6 +131,12 @@ export class Oberflaeche {
         fertig('neu');
       });
       k.append(neu);
+      // Kapitel II wird in zwei Doppelstunden gespielt: Teil b) lässt sich direkt beginnen (z. B. auf einem anderen Gerät)
+      if (kapitel === 2) {
+        const b = el('button', 'knopf hell', 'Teil b) beginnen: London 1933 und Frankfurt 1948');
+        b.addEventListener('click', () => { musik.einstieg(); fertig('teilB'); });
+        k.append(b);
+      }
       // Wechsel zwischen den Kapiteln: Die Wahl gilt für diesen Tab.
       const reihe = el('div', 'kapitelreihe');
       for (const n of [1, 2, 3].filter((x) => x !== kapitel)) {
@@ -280,12 +286,12 @@ export class Oberflaeche {
     return `<div class="sichten">${sichten.map((x) => `<section class="sicht"><h4>${esc(x.kopf)}</h4>${x.herkunft ? `<p class="herkunft">${esc(x.herkunft)}</p>` : ''}<ul>${String(x.text).split('\n').map((t) => `<li>${esc(t)}</li>`).join('')}</ul></section>`).join('')}</div>`;
   }
 
-  karte({ titel, marke = null, text = '', zitat = null, quelle = null, knopf = 'Weiter', klasse = '', tabelle = null, sichten = null }) {
+  karte({ titel, marke = null, text = '', zitat = null, quelle = null, knopf = 'Weiter', klasse = '', tabelle = null, sichten = null, grafik = null }) {
     return new Promise((fertig) => {
       const kopf = marke ? el('div', '', this.markeHtml(marke)) : null;
       const f = this.fenster({ titel, schliessbar: false, kopf, klasse, beiSchliessen: () => fertig() });
       f.inhalt.innerHTML = (zitat ? `<blockquote>„${esc(zitat)}“</blockquote>` : '') +
-        text.split('\n').map((t) => t.startsWith('Zum Nachdenken:') ? `<div class="denkfrage"><span class="denk-kopf">Zum Nachdenken</span><p>${esc(t.slice(15).trim())}</p></div>` : `<p>${esc(t)}</p>`).join('') + this.sichtenHtml(sichten) + (tabelle ? tabelleHtml(tabelle) : '') +
+        text.split('\n').map((t) => t.startsWith('Zum Nachdenken:') ? `<div class="denkfrage"><span class="denk-kopf">Zum Nachdenken</span><p>${esc(t.slice(15).trim())}</p></div>` : `<p>${esc(t)}</p>`).join('') + this.sichtenHtml(sichten) + (grafik && this.grafikHtml ? this.grafikHtml(grafik) : '') + (tabelle ? tabelleHtml(tabelle) : '') +
         (quelle ? `<p class="quelle">Quelle: ${esc(quelle)}</p>` : '');
       const b = el('button', 'knopf', esc(knopf));
       b.addEventListener('click', () => f.schliessen());
@@ -390,12 +396,14 @@ export class Oberflaeche {
           ${e.zitat ? `<blockquote>„${esc(e.zitat)}“</blockquote>` : ''}
           ${String(e.text).split('\n').map((t) => `<p>${esc(t)}</p>`).join('')}
           ${this.sichtenHtml(e.sichten)}
+          ${e.grafik && this.grafikHtml ? this.grafikHtml(e.grafik) : ''}
           ${e.quelle ? `<p class="quelle">Quelle: ${esc(e.quelle)}</p>` : ''}
         </div>`).join('') : `<div class="leer">Hier steht noch nichts. Einträge kommen hinzu, während ihr die Stadt erkundet.</div>`;
       if (r === 'funde') {
         for (const [k, titel] of Object.entries(this.daten.notizTitel || {})) {
           const n = st.notizen[k];
-          if (n) liste.insertAdjacentHTML('beforeend', `<div class="eintrag"><h3><span>${esc(titel)}</span></h3><p>${esc(n)}</p></div>`);
+          if (n) liste.querySelector(':scope > .leer')?.remove();
+          if (n) liste.insertAdjacentHTML('beforeend', `<div class="eintrag"><h3><span>${esc(titel)}</span>${this.eigeneNotiz(k) ? '<span class="eigen-marke">selbst geschrieben</span>' : ''}</h3>${String(n).split('\n').map((x) => `<p${this.eigeneNotiz(k) ? ' class="eigen-notiz"' : ''}>${esc(x)}</p>`).join('')}</div>`);
         }
       }
       eintraege.forEach((e) => this.neu.delete(e.id));
@@ -427,19 +435,40 @@ export class Oberflaeche {
     z.push('', (this.daten.kapitel.reiterStadt || 'Stadt 1845').toUpperCase() + ', BEGRIFFE UND DOKUMENTE');
     for (const e of d.tagebuch.filter((x) => st.tagebuch.includes(x.id) && (x.reiter === 'begriffe' || x.reiter === 'dokumente' || x.reiter === 'stadt')))
       z.push(`- ${e.titel} [${d.marken[e.marke].name}]: ${e.zitat ? '„' + e.zitat + '“ ' : ''}${e.text}${(e.sichten || []).map((x) => ` ${x.kopf}${x.herkunft ? ' (' + x.herkunft + ')' : ''}: ${String(x.text).replace(/\n/g, ' ')}`).join('')}${e.quelle ? ' (Quelle: ' + e.quelle + ')' : ''}`);
-    for (const [k, titel] of Object.entries(d.notizTitel || {})) if (st.notizen[k]) z.push('', titel.toUpperCase(), st.notizen[k]);
+    const eigen = new Set();
+    for (const [k, titel] of Object.entries(d.notizTitel || {})) if (st.notizen[k]) { z.push('', titel.toUpperCase(), st.notizen[k]); if (this.eigeneNotiz(k)) eigen.add(z.length - 1); }
     // Abschnitte mit festen Kopfzeilen: Kapitel III liest sie beim Einfügen auf einem anderen Gerät.
     const tipps = (x) => ['p1', 'p2', 'p3'].map((p) => `${p}: ${x[p]}`).join(', ');
     if (st.tippsKapitel1) z.push('', 'TIPPS 1845', tipps(st.tippsKapitel1));
     if (st.tippsNeu) z.push('', 'TIPPS NEU', tipps(st.tippsNeu));
     if (st.sim && Object.keys(st.sim).length) z.push('', 'ENTSCHEIDUNGEN', ...Object.entries(st.sim).map(([k, v]) => `${k}: ${[].concat(v).join(', ')}`));
     if (this.notizenZusatz) z.push(...this.notizenZusatz());
-    return z.join('\n');
+    const text = z.join('\n');
+    // Zweite Fassung für Word und Co.: Selbstgeschriebenes fett und rot, Überschriften fett
+    const html = '<div style="font-family:Georgia,serif;font-size:11pt">' + z.map((zeile, i) => {
+      const h = esc(zeile).replace(/\n/g, '<br>');
+      if (eigen.has(i)) return `<b style="color:#b3261e">${h}</b>`;
+      if (zeile && zeile === zeile.toUpperCase() && /[A-ZÄÖÜ]{3}/.test(zeile)) return `<b>${h}</b>`;
+      return h;
+    }).join('<br>') + '</div>';
+    this._letzteNotizen = { text, html };
+    return text;
   }
+
+  // Selbst geschriebene Notizen (Denkpausen und andere Freitexte) werden fett und rot gezeigt
+  eigeneNotiz(k) { return !!(this.daten.denkpausen?.[k] || (this.daten.eigeneNotizen || []).includes(k)); }
 
   async kopiere(text, knopf) {
     let ok = false;
-    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { ok = false; }
+    const html = this._letzteNotizen?.text === text ? this._letzteNotizen.html : null;
+    try {
+      if (html && window.ClipboardItem && navigator.clipboard.write) {
+        await navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([text], { type: 'text/plain' }), 'text/html': new Blob([html], { type: 'text/html' }) })]);
+      } else await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch (e) {
+      try { await navigator.clipboard.writeText(text); ok = true; } catch (e2) { ok = false; }
+    }
     if (ok) { const alt = knopf.textContent; knopf.textContent = 'Kopiert'; setTimeout(() => (knopf.textContent = alt), 1800); return; }
     // Ersatz: Text zum Markieren anzeigen
     const f = this.fenster({ titel: 'Notizen kopieren' });

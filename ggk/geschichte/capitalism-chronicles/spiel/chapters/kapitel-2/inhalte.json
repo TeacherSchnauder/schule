@@ -2,7 +2,7 @@
   "kapitel": {
     "nummer": "II",
     "titel": "Das Gutachten: Gewachsen oder gebaut?",
-    "ort": "Lancashire 1863–1930 · Frankfurt am Main 1948",
+    "ort": "Teil a) Lancashire 1863–1930 · Teil b) Frankfurt am Main 1948 · je eine Doppelstunde",
     "hinweisFiktion": "Belegt sind die historischen Ereignisse auf den Karten mit der Marke „Tatsache“. Gespräche, Familien, die Firma Whitlow & Co. und alle Zahlen der Simulationen sind erfunden und gekennzeichnet. Das Titelbild ist ein KI-Stimmungsbild, keine historische Fotografie.",
     "titelbild": "assets/bilder/titel-kapitel-2.jpg",
     "ladetext": "Die Zeitreise wird vorbereitet …",
@@ -21,7 +21,8 @@
     "planHinweis": "Teil a) spielt in einer nachempfundenen Straße in Lancashire, Teil b) in einem nachempfundenen Viertel in Frankfurt am Main.",
     "tiefe": {
       "vorhersage": true,
-      "verhoer": true
+      "verhoer": true,
+      "minuten": true
     }
   },
   "marken": {
@@ -138,6 +139,18 @@
     "schuster": {
       "name": "Herr Roth, Schuhhändler",
       "fiktiv": true
+    },
+    "harris": {
+      "name": "Mr. Harris, Butterhändler aus Neuseeland",
+      "fiktiv": true
+    },
+    "jensen": {
+      "name": "Frau Jensen, Butterhändlerin aus Dänemark",
+      "fiktiv": true
+    },
+    "kassierer": {
+      "name": "Kassierer der Bank",
+      "fiktiv": true
     }
   },
   "stationen": [
@@ -175,6 +188,15 @@
       "name": "Krise und Konzentration",
       "zeit": "um 1930",
       "fund": "Wohlstand für viele, aber mit Krisen und Verlierern",
+      "gebaut": true
+    },
+    {
+      "nr": 11,
+      "id": "w",
+      "roemisch": "B0",
+      "name": "Die Wechselstube",
+      "zeit": "Januar 1933",
+      "fund": "Neuseeland und Dänemark machten ihr Geld gleich viel billiger",
       "gebaut": true
     },
     {
@@ -250,6 +272,14 @@
     "a3": [
       "Sprecht mit Jack vor dem Arbeitsamt. Die Orte mit Messingring erklären mehr; sie sind freiwillig.",
       "Sprecht mit Arthur Whitlow am Fabriktor."
+    ],
+    "w": [
+      "Sprecht mit Dr. Imhof.",
+      "Sprecht mit Mr. Harris bei den Butterkisten aus Neuseeland.",
+      "Geht mit Mr. Harris zum Bankschalter.",
+      "Sprecht mit Frau Jensen bei den dänischen Fässern.",
+      "Geht mit Frau Jensen zum Bankschalter.",
+      "Geht zum Ladetor an der Themse."
     ],
     "h": [
       "Sprecht mit Dr. Imhof."
@@ -447,6 +477,31 @@
       "titel": "Leitfrage: Gewachsen oder gebaut?",
       "text": "Teil a) Lancashire: Niemand plant, trotzdem wächst der Wohlstand. Oder?\nTeil b) Frankfurt 1948: Jemand baut Regeln. Funktioniert das?\nPlumpe sagt: Es braucht beides.",
       "quelle": "Zuspitzung des Spiels; Plumpes Sicht nach: Das kalte Herz, Rowohlt Berlin 2019, S. 613"
+    },
+    {
+      "id": "d_realindex",
+      "reiter": "dokumente",
+      "marke": "kontroverse",
+      "titel": "Zwei Preisreihen, zwei Ergebnisse",
+      "text": "Wie viel Kaufkraft ein Einkommen hat, hängt vom Preisindex ab. Für 1860 bis 1906 kommen zwei Reihen auf verschiedene Ergebnisse: Die Bank of England (nach Feinstein) auf 197, die Langzeitreihe des britischen Statistikamts ONS auf 174 (1860 = 100). Beide zeigen: 1863 sank die Kaufkraft auf etwa ein Viertel, 1906 lag sie 74 bis 97 Prozent über 1860. Für 1930 liegt nur die ONS-Reihe vor. Preisindizes sind Modelle; ihre Ergebnisse hängen von Quellen und Gewichten ab.",
+      "quelle": "Bank of England, A Millennium of Macroeconomic Data, Tabelle A47 (Feinstein); ONS, Langzeitreihe der Verbraucherpreise (CDKO). Rechnung: Haushaltseinkommen des Spiels geteilt durch den Preisindex."
+    },
+    {
+      "id": "d_minuten",
+      "reiter": "dokumente",
+      "marke": "modell",
+      "titel": "Arbeitsminuten der Mutter: Mary 1860 und Annie 1906",
+      "grafik": "minuten",
+      "text": "Wie lange musste die Mutter arbeiten? Punkt: Mary 1860. Balken: Annie 1906 (Spanne, weil die Preise von 1905 Durchschnitte sind). Unten die Nähmaschine in Arbeitstagen. Rechnung: Preis : Stundenlohn.",
+      "quelle": "Preise: Chadwick 1860 (Manchester 1859); Board of Trade 1911 (England und Wales 1905); Porto 1 d (1840–1918); Nähmaschine: Weltausstellung 1862 und Singer (Modell). Löhne: Wood 1910, Tab. 42. Rechnung: Preis : Stundenlohn."
+    },
+    {
+      "id": "d_vergleichbar",
+      "reiter": "dokumente",
+      "marke": "vereinfachung",
+      "titel": "Wie vergleichbar sind die Zahlen?",
+      "text": "Die Preise von 1859 stammen aus Manchester, die von 1905 sind Durchschnitte für England und Wales. Deshalb zeigt das Spiel für 1906 Spannen. Die Löhne sind Durchschnitte für Lancashire und Cheshire. Mary und Annie sind erfunden, ihre Löhne nicht.",
+      "quelle": "Chadwick 1860, Tab. DD; Board of Trade, Cd. 5609 (1911), S. lxiv; Wood 1910, Tab. 42."
     },
     {
       "id": "d_allen",
@@ -681,6 +736,14 @@
           "text": "Zigaretten waren ein verbreitetes Tauschmittel neben Gold, Silber und Schokolade, aber keine feste Währung.\nDer Schwarzmarkt verschwand nicht über Nacht, sondern nach und nach: mit besserer Versorgung und dem Ende der Bewirtschaftung.\nNoch Anfang der 1950er-Jahre griff die Polizei „Schieber“ auf."
         }
       ]
+    },
+    {
+      "id": "d_butterkrieg",
+      "reiter": "stadt",
+      "marke": "tatsache",
+      "titel": "Der „Butterkrieg“ 1933",
+      "text": "So nennt man manchmal den Streit um den britischen Buttermarkt. Großbritannien war der wichtigste Käufer für Butter aus Dänemark und Neuseeland. Als die Preise in der Krise fielen, hatte Australien seine Währung schon billiger gemacht (etwa 25 Prozent Aufschlag). Neuseeland zog am 20. Januar 1933 nach: Für 100 englische Pfund gab es nun 125 neuseeländische (vorher 110). Dänemark setzte am 31. Januar 1933 die Krone auf 22,50 je englisches Pfund. Beide Länder lagen danach bei etwa 80 Prozent ihres alten Werts. So bekamen ihre Bauern für dieselbe Butter mehr eigenes Geld. Ob Dänemark nur auf Neuseeland reagierte, ist umstritten: Dänemark hatte zugleich ein innenpolitisches Reformpaket beschlossen. In Großbritannien stiegen die Butterimporte, und Butter wurde billiger. Wer dabei gewann, ist nicht sicher belegt; die Verbraucher in Großbritannien bekamen billigere Butter. Fachbegriff: Eine Politik, die einem Land auf Kosten seiner Handelspartner helfen soll, heißt „beggar-thy-neighbour policy“ (etwa: „Bring deinen Nachbarn an den Bettelstab“); ein Wettlauf der Abwertungen heißt „competitive devaluation“. Ob die Abwertungen der 1930er-Jahre den Nachbarn wirklich schadeten, ist in der Forschung umstritten.",
+      "quelle": "Hansard 14.3.1933; Taranaki Daily News 20.1.1933 (Papers Past); Danmarks Nationalbank (Abildgren 2004); Kindleberger, Harvard Business Review 12 (1934); Hansard 28.6.1934 und 5.3.1936. Fachquellen sprechen von „competitive depreciation“ (Abwertungswettlauf); das Wort „Butterkrieg“ stammt aus einem Magazinartikel. Begriff: Encyclopaedia Britannica, „beggar-thy-neighbor policy“; Forschungsstand: Ljungberg, Cliometrica 18 (2024), 151–189, und Eichengreen/Sachs 1985."
     }
   ],
   "belege": [
@@ -727,10 +790,16 @@
   ],
   "notizTitel": {
     "tipps_alt": "Eure Tipps von 1845",
+    "a1_einkauf": "A1: Mit 10 Schilling einkaufen (1863)",
     "a1_denkpause": "A1: Werden die Verlierer einer Krise ersetzt?",
     "a2_zwischen": "A2: Zwischenstand zu Prognose 1",
     "a2_denkpause": "A2: Wachsen Löhne von selbst mit?",
+    "a3_budget": "A3: Jacks Wochenbudget (1930)",
+    "a3_sparen": "A3: Wo spart Jack?",
+    "a3_koerbe": "A3: Wie viele Körbe passen in den Lohn?",
     "a3_zwischen": "A3: Zwischenstand zu Prognose 2 und 3",
+    "w_wechsel": "B0: Wechselstube London 1933",
+    "w_bruecke": "B0: Regeln für das Geld",
     "b1_denkpause": "B1: Warum verschwinden Waren bei festen Preisen?",
     "b2_entwurf": "B2: Euer Entwurf der Preisfreigabe",
     "b3_denkpause": "B3: Wer kann sich die freien Preise leisten?",
@@ -750,7 +819,7 @@
     "a2_zwischen": {
       "titel": "Zwischenstand zur Zeitkapsel",
       "frage": "Prognose 1: „Die Arbeiter verelenden weiter.“ Was spricht 1910 dagegen, was hat 1845 dafür gesprochen?",
-      "hinweis": "Nutzt das Haushaltsbuch und die Zahlen von Allen.",
+      "hinweis": "Nutzt das Haushaltsbuch, eure Grafik der Arbeitsminuten und die Zahlen von Allen.",
       "min": 15
     },
     "a2_denkpause": {
@@ -794,6 +863,18 @@
       "frage": "Verschwand der Schwarzmarkt am 20. Juni? Welche Sicht stützen Frau Webers Beobachtung und die Preiskontrolle für Grundnahrungsmittel eher? Was müsstet ihr noch wissen, um es zu entscheiden?",
       "hinweis": "Stichpunkte genügen.",
       "min": 15
+    },
+    "a3_sparen": {
+      "titel": "Denkpause",
+      "frage": "Wo habt ihr bei Jack gespart, und warum gerade dort? Was hätte die Familie gegessen, wenn es Margarine und gekühltes Fleisch nicht gegeben hätte?",
+      "hinweis": "Stichpunkte genügen. Eure Notiz landet in den Notizen.",
+      "min": 15
+    },
+    "w_bruecke": {
+      "titel": "Denkpause",
+      "frage": "Neuseeland und Dänemark machten ihr Geld billiger, damit ihre Butter in England gut ankommt. Man nennt das eine beggar-thy-neighbour policy. Was bleibt übrig, wenn alle Länder so handeln? Welche Regel für das Geld würdet ihr nach dem Krieg wollen?",
+      "hinweis": "Stichpunkte genügen. Eure Notiz landet in den Notizen.",
+      "min": 15
     }
   },
   "zuordnung_a2": {
@@ -822,12 +903,11 @@
     "karten": [
       {
         "id": "k1",
-        "text": "Stoff, Tee und Brot kosten weniger Arbeitszeit als 1845.",
+        "text": "Brot, Zucker und Briefe kosten weniger Arbeitszeit als 1860.",
         "ziele": [
-          "markt",
           "beides"
         ],
-        "hinweis": "Was macht Waren billiger: ein Gesetz oder Massenproduktion?"
+        "hinweis": "Seht in eure Grafik: Ist das Brot billiger geworden oder der Lohn gestiegen?"
       },
       {
         "id": "k2",
@@ -1013,55 +1093,187 @@
   "haushaltsbuch": {
     "titel": "Haushaltsbuch von Marys Familie",
     "marke": "modell",
-    "einheitGeld": "Schilling",
-    "hinweisOffen": "Die Zahlen für dieses Jahr werden noch aus historischen Quellen zusammengestellt. Es werden bewusst keine Zahlen erfunden.",
-    "hinweisWerte": "Werte aus historischen Quellen, gerundet.",
+    "familie": "Die Familien sind erfunden (Modell, je 5 Personen). Löhne, Preise und Unterstützung sind belegte Durchschnittswerte.",
     "zeilen": [
       {
-        "id": "lohn",
-        "name": "Wochenlohn der Familie",
-        "einheit": "Schilling"
+        "id": "vater",
+        "name": "Lohn Vater (Spinner am Selfaktor)",
+        "art": "geld",
+        "marke": "tatsache"
+      },
+      {
+        "id": "mutter",
+        "name": "Lohn Mutter (Spinnerin)",
+        "art": "geld",
+        "marke": "tatsache"
+      },
+      {
+        "id": "kind",
+        "name": "Lohn ältestes Kind (kleiner Anknüpfer)",
+        "art": "geld",
+        "marke": "tatsache"
+      },
+      {
+        "id": "hilfe",
+        "name": "Unterstützung",
+        "art": "geld",
+        "marke": "tatsache"
+      },
+      {
+        "id": "summe",
+        "name": "Einkommen des Haushalts",
+        "art": "summe",
+        "marke": "modell"
       },
       {
         "id": "stunden",
         "name": "Arbeitszeit in der Woche",
-        "einheit": "Stunden"
+        "art": "stunden",
+        "marke": "tatsache"
       },
       {
         "id": "miete",
         "name": "Wochenmiete",
-        "einheit": "Schilling"
+        "art": "geld",
+        "marke": "tatsache"
       },
       {
         "id": "korb",
-        "name": "Warenkorb (Brot, Kartoffeln, Fleisch, Kohle, Stoff)",
-        "einheit": "Schilling"
+        "name": "Kernkorb für 5 Personen",
+        "art": "geld",
+        "marke": "tatsache"
+      },
+      {
+        "id": "rest",
+        "name": "Bleibt nach Miete und Kernkorb",
+        "art": "rest",
+        "marke": "modell"
       }
     ],
+    "korbInhalt": null,
+    "schluessel": "Kernkorb in % des Einkommens",
+    "real": {
+      "name": "Kaufkraft des Einkommens, 1860 = 100",
+      "marke": "kontroverse",
+      "quelle": "Haushaltseinkommen geteilt durch Preisindex. Bank of England (nach Feinstein): 1863 26, 1906 197. ONS-Langzeitreihe: 26, 174, 43 (1930). Beide Reihen weichen für 1860–1906 ab."
+    },
     "seiten": [
       {
         "jahr": 1845,
+        "reiter": "1845",
         "titel": "Mary in der Spinnerei",
         "text": "Kapitel I: zwölf Stunden am Tag in der Spinnerei, Kellerwohnungen im Viertel am Irk.",
-        "werte": null
+        "werte": null,
+        "ohneWerte": "Für 1845 sind keine verlässlichen Preise dieser Familie überliefert. Die lange Linie seit 1840 zeigt die Karte von Robert Allen."
+      },
+      {
+        "jahr": 1860,
+        "reiter": "1860",
+        "titel": "Vor der Not",
+        "text": "Mary, ihr Mann und der Älteste arbeiten bei Whitlow. Zwei Kleine sind zu Hause. Die Spinnerei läuft.",
+        "werte": {
+          "vater": 291,
+          "mutter": 108,
+          "kind": 78,
+          "hilfe": 0,
+          "stunden": 60,
+          "miete": 48,
+          "korb": 175.5
+        },
+        "real": {
+          "wert": 100
+        },
+        "quelle": "Löhne: Wood 1910, Tab. 42 (Lancashire und Cheshire, 1860). Miete und Kernkorb: Chadwick 1860, Tab. DD (Manchester 1859)."
       },
       {
         "jahr": 1863,
+        "reiter": "1863",
         "titel": "Baumwollnot",
-        "text": "Die Spinnerei steht still. Die Familie lebt von Armenhilfe und vom Pfandhaus. Ein Sohn will auswandern.",
-        "werte": null
+        "text": "Die Spinnerei steht still. Die Familie lebt von Unterstützung und vom Pfandhaus. Die Miete wird angeschrieben. Der Älteste will auswandern.",
+        "werte": {
+          "vater": 0,
+          "mutter": 0,
+          "kind": 0,
+          "hilfe": 120,
+          "hilfeSpanne": [
+            90,
+            120
+          ],
+          "stunden": 0,
+          "miete": 48,
+          "mieteGezahlt": false,
+          "korb": 175.5,
+          "korbModell": true
+        },
+        "real": {
+          "wert": 26
+        },
+        "quelle": "Unterstützung: Watts 1866, S. 262 (Durchschnitt 2 s je Kopf, März 1863); Blackburn 1 s 6 d je Kopf (Sekundärquelle). Preise 1863 = Preise 1859 (Modell)."
       },
       {
         "jahr": 1910,
+        "reiter": "um 1910",
         "titel": "Annie, Marys Enkelin",
-        "text": "Annie arbeitet an der Ringspinnmaschine. Die Wohnung hat eine Nähmaschine, ein Tischtuch und ein Bild an der Wand.",
-        "werte": null
+        "erhebung": "Zahlen von 1906 (Löhne) und Oktober 1905 (Preise, Mieten)",
+        "text": "Annie arbeitet an der Ringspinnmaschine. Vier Zimmer, eine Nähmaschine, ein Tischtuch und ein Bild an der Wand.",
+        "werte": {
+          "vater": 497,
+          "mutter": 187,
+          "kind": 144,
+          "hilfe": 0,
+          "stunden": 55.5,
+          "miete": [
+            54,
+            66
+          ],
+          "korb": [
+            135,
+            181
+          ]
+        },
+        "real": {
+          "spanne": [
+            174,
+            197
+          ]
+        },
+        "quelle": "Löhne: Wood 1910, Tab. 42 (1906). Preise und Mieten: Board of Trade, Cd. 5609, S. lxi und lxiv (England und Wales, Okt. 1905, 4 Räume)."
       },
       {
         "jahr": 1930,
+        "reiter": "1930",
         "titel": "Jack, Annies Sohn",
         "text": "Die Spinnerei ist stillgelegt. Jack bekommt Arbeitslosenunterstützung. Das Radio ist auf Raten gekauft.",
-        "werte": null
+        "namen": {
+          "hilfe": "Arbeitslosenunterstützung"
+        },
+        "werte": {
+          "vater": 0,
+          "mutter": 0,
+          "kind": 0,
+          "hilfe": 384,
+          "stunden": 0,
+          "miete": [
+            83,
+            102
+          ],
+          "mieteModell": true,
+          "korb": [
+            245.4,
+            300.7
+          ],
+          "korbMitMargarine": [
+            233.9,
+            287.7
+          ]
+        },
+        "real": {
+          "wert": 43,
+          "ca": true,
+          "vermerk": "nur eine Preisreihe"
+        },
+        "margarineHinweis": "Warum Margarine? Das klärt ihr bei Jack.",
+        "quelle": "Unterstützung: Hansard, Written Answers 7.12.1933 und 19.3.1931 (Mann 17 s, Angehörige 15 s). Preise: Ministry of Labour, abgedruckt in Hansard, HC Deb 5.3.1936 (Jahresdurchschnitt 1930, Sorten für Arbeiterhaushalte, Vereinigtes Königreich). Miete: Modell (Mieten 1905 × 1,54; Arbeitermieten 1930 laut Ministry of Labour 54 % über Juli 1914)."
       }
     ]
   },
@@ -1103,6 +1315,10 @@
       "frankfurt-november": [
         "k2-frankfurt-november-1",
         "k2-frankfurt-november-2"
+      ],
+      "london": [
+        "k2-london-1",
+        "k2-london-2"
       ]
     }
   },
@@ -1225,6 +1441,822 @@
       "schluss": "Ob jemand aus Gier oder aus guten Absichten handelt, spielt für den Erfolg am Markt keine Rolle.",
       "quelle": "Werner Plumpe, Das kalte Herz, Rowohlt Berlin 2019, S. 613 (in eigenen Worten)",
       "einordnung": "Das ist die Sicht eines Historikers, keine unbestrittene Tatsache. Achtet auf Baustein 3: Auch bei Plumpe geht es nicht ohne Politik."
+    }
+  },
+  "g1": {
+    "ortAlt": "Manchester",
+    "ortNeu": "England und Wales",
+    "achseMax": 450,
+    "achse": "Minuten Arbeit der Mutter",
+    "quelleLoehne": "Löhne: Wood 1910, Tab. 42 (Throstle and ring spinners: 1860 9 s, 1906 15 s 7 d); Arbeitszeit 60 h (1860) und 55½ h (1906).",
+    "quellePreise": "Preise: Chadwick 1860, Tab. DD (Manchester 1859); Board of Trade, Cd. 5609 (1911), S. lxiv (England und Wales, Okt. 1905; Butter: Importbutter). Porto: 1 d für einen Inlandsbrief vom 10.1.1840 bis Juni 1918 (Postal Museum; Hansard, Written Answers 14.12.1925).",
+    "lohnzettel": [
+      {
+        "wer": "Mary",
+        "jahr": 1860,
+        "beruf": "Spinnerin an der Throstle-Maschine",
+        "lohn": 108,
+        "stunden": 60
+      },
+      {
+        "wer": "Annie",
+        "jahr": 1906,
+        "beruf": "Ringspinnerin",
+        "lohn": 187,
+        "stunden": 55.5
+      }
+    ],
+    "gueter": [
+      {
+        "id": "brot",
+        "name": "Brot",
+        "menge": "4 lb",
+        "p1859": 5.5,
+        "p1905": [
+          4.5,
+          5.5
+        ],
+        "min1860": 183,
+        "min1906": [
+          80,
+          98
+        ]
+      },
+      {
+        "id": "zucker",
+        "name": "Zucker",
+        "menge": "1 lb",
+        "p1859": 5,
+        "p1905": [
+          2,
+          2
+        ],
+        "min1860": 167,
+        "min1906": [
+          36,
+          36
+        ]
+      },
+      {
+        "id": "butter",
+        "name": "Butter",
+        "menge": "1 lb",
+        "p1859": 13,
+        "p1905": [
+          12,
+          13
+        ],
+        "min1860": 433,
+        "min1906": [
+          214,
+          231
+        ]
+      },
+      {
+        "id": "brief",
+        "name": "Penny-Brief",
+        "menge": "1 Brief im Inland",
+        "p1859": 1,
+        "p1905": [
+          1,
+          1
+        ],
+        "min1860": 33,
+        "min1906": [
+          18,
+          18
+        ],
+        "jahrAlt": 1860,
+        "jahrNeu": 1906,
+        "ortAlt": "ganz Großbritannien",
+        "ortNeu": "ganz Großbritannien"
+      }
+    ],
+    "vorhersage": {
+      "id": "g1_brot",
+      "titel": "Vorhersage: Arbeitszeit für Brot",
+      "marke": "modell",
+      "frage": "Annie verdient mehr als ihre Großmutter, aber auch Brot hat seinen Preis. Wie lange muss Annie für 4 lb Brot arbeiten, verglichen mit Mary 1860?",
+      "karten": [
+        {
+          "id": "gleich",
+          "text": "etwa gleich lange"
+        },
+        {
+          "id": "halb",
+          "text": "etwa halb so lange"
+        },
+        {
+          "id": "viertel",
+          "text": "etwa ein Viertel so lange"
+        }
+      ]
+    },
+    "rechnen": {
+      "titel": "Arbeitsminuten bauen: Brot",
+      "auftrag": "Rechnet selbst: Wie viele Minuten musste die Mutter für 4 lb Brot arbeiten? Für 1905 dürft ihr den billigsten oder den teuersten Preis nehmen.",
+      "fragen": [
+        {
+          "id": "a",
+          "frage": "a) Marys Stundenlohn 1860",
+          "einheit": "d je Stunde",
+          "von": 1.75,
+          "bis": 1.85,
+          "loesung": 1.8
+        },
+        {
+          "id": "b",
+          "frage": "b) Minuten für 4 lb Brot 1860",
+          "einheit": "Minuten",
+          "von": 180,
+          "bis": 186,
+          "loesung": 183
+        },
+        {
+          "id": "c",
+          "frage": "c) Annies Stundenlohn 1906",
+          "einheit": "d je Stunde",
+          "von": 3.35,
+          "bis": 3.45,
+          "loesung": 3.4
+        },
+        {
+          "id": "d",
+          "frage": "d) Minuten für 4 lb Brot 1905",
+          "einheit": "Minuten",
+          "von": 78,
+          "bis": 100,
+          "loesung": 80
+        }
+      ],
+      "hilfen": [
+        "Stundenlohn = Wochenlohn : Wochenstunden.",
+        "Minuten = Preis : Stundenlohn × 60."
+      ],
+      "falsch": "Die mit ✗ markierten Zahlen stimmen noch nicht. Rechnet in Pence.",
+      "erfolg": "Mary brauchte 183 Minuten für 4 lb Brot. Annie brauchte je nach Preis 80 bis 98 Minuten.",
+      "loesung": "a) 108 d : 60 h = 1,8 d · b) 5½ d : 1,8 d × 60 = 183 Minuten · c) 187 d : 55½ h = 3,4 d · d) 4½ d : 3,37 d × 60 = 80 Minuten bis 5½ d : 3,37 d × 60 = 98 Minuten.",
+      "befund": "Annie brauchte 80 bis 98 statt 183 Minuten, also etwa halb so lange."
+    },
+    "schaetzen": {
+      "titel": "Arbeitsminuten bauen: Zucker, Butter, Penny-Brief und Nähmaschine",
+      "auftrag": "Marys Werte von 1860 stehen fest. Schätzt mit dem Regler, wie lange Annie 1906 arbeiten musste. Seht dazu auf die Preisschilder und die Lohnzettel.",
+      "hinweis": "Schätzungen werden nicht bewertet.",
+      "ohneWertung": "Schätzungen werden nicht bewertet. Vergleicht: Bei welchem Gut lagt ihr weit daneben, und warum?"
+    },
+    "diagramm": {
+      "titel": "Eure Grafik: Arbeitsminuten der Mutter",
+      "text": "Punkt: Mary 1860. Balken: Annie 1906 als Spanne, wenn die Preise von 1905 Durchschnitte sind. Kleines Dreieck: eure Werte. Unten die Nähmaschine in Arbeitstagen.",
+      "unterschrift": "Preise: Chadwick 1860 (Manchester 1859); Board of Trade 1911 (England und Wales 1905); Porto 1 d (1840–1918); Nähmaschine: Weltausstellung 1862 und Singer (Modell). Löhne: Wood 1910, Tab. 42. Rechnung: Preis : Stundenlohn."
+    },
+    "analyse": [
+      {
+        "id": "g1_warum",
+        "titel": "Warum ist Brot schneller verdient?",
+        "marke": "modell",
+        "stufe1": {
+          "frage": "Warum muss Annie für Brot kürzer arbeiten als Mary?",
+          "richtig": "a",
+          "optionen": [
+            {
+              "id": "a",
+              "text": "Weil Annies Lohn viel höher ist, das Brot kostet fast gleich viel.",
+              "rueck": ""
+            },
+            {
+              "id": "b",
+              "text": "Weil das Brot viel billiger geworden ist, der Lohn blieb fast gleich.",
+              "rueck": "Seht auf die Preisschilder: 5½ d und 4½–5½ d liegen nah beieinander."
+            },
+            {
+              "id": "c",
+              "text": "Weil Annies Woche kürzer ist, deshalb ist jede Stunde mehr wert.",
+              "rueck": "Die Woche ist nur etwa 8 % kürzer. Das erklärt nicht, warum Annie nur halb so lange braucht."
+            }
+          ]
+        },
+        "stufe2": {
+          "frage": "Welche Angabe stützt eure Antwort?",
+          "richtig": "a",
+          "optionen": [
+            {
+              "id": "a",
+              "text": "Brot kostete 1859 5½ d und 1905 4½–5½ d, der Lohn stieg von 9 s auf 15 s 7 d.",
+              "rueck": ""
+            },
+            {
+              "id": "b",
+              "text": "Brot kostete 1905 nur noch halb so viel wie 1859, der Lohn blieb bei 9 s.",
+              "rueck": "Das stimmt nicht: Seht auf das Preisschild und den Lohnzettel von 1906."
+            },
+            {
+              "id": "c",
+              "text": "Die Woche sank von 60 auf 55½ Stunden, der Wochenlohn blieb bei 9 s.",
+              "rueck": "Die Stunden stimmen, der Lohn nicht: Annie verdient 15 s 7 d."
+            }
+          ]
+        },
+        "erfolg": "Genau: Der Lohn der Mutter stieg um etwa drei Viertel, der Brotpreis kaum.",
+        "loesung": "Antwort: Annies Lohn ist viel höher, das Brot kostet fast gleich viel. Begründung: Brot 5½ d (1859) und 4½–5½ d (1905); Lohn 9 s (1860) und 15 s 7 d (1906).",
+        "hilfen": [
+          "Vergleicht zuerst die beiden Preisschilder für Brot.",
+          "Vergleicht dann die beiden Lohnzettel.",
+          "Was hat sich stärker verändert: der Preis oder der Lohn?"
+        ]
+      },
+      {
+        "id": "g1_ausnahme",
+        "titel": "Welches Gut ist die Ausnahme?",
+        "marke": "modell",
+        "stufe1": {
+          "frage": "Bei welchem Lebensmittel oder Gut (ohne Nähmaschine) kommt der Gewinn vor allem vom niedrigeren Preis?",
+          "richtig": "a",
+          "optionen": [
+            {
+              "id": "a",
+              "text": "beim Zucker",
+              "rueck": ""
+            },
+            {
+              "id": "b",
+              "text": "beim Penny-Brief",
+              "rueck": "Das Porto blieb 1 d. Hier kommt der Gewinn nur vom Lohn."
+            },
+            {
+              "id": "c",
+              "text": "beim Brot",
+              "rueck": "Brot kostete 1905 4½–5½ d, 1859 5½ d. Der Preis blieb fast gleich."
+            }
+          ]
+        },
+        "stufe2": {
+          "frage": "Welche Angabe stützt eure Antwort?",
+          "richtig": "a",
+          "optionen": [
+            {
+              "id": "a",
+              "text": "Der Zuckerpreis fiel auf weniger als die Hälfte, Brot, Butter und Porto blieben fast gleich.",
+              "rueck": ""
+            },
+            {
+              "id": "b",
+              "text": "Das Porto fiel auf weniger als die Hälfte, Brot, Butter und Zucker blieben fast gleich.",
+              "rueck": "Seht auf das Preisschild Penny-Brief: 1 d und 1 d."
+            },
+            {
+              "id": "c",
+              "text": "Beim Zucker stieg der Lohn stärker als bei den anderen Gütern, die Preise blieben gleich.",
+              "rueck": "Der Lohn ist für alle Güter derselbe. Es kommt auf den Preis an."
+            }
+          ]
+        },
+        "erfolg": "Bei Brot, Butter und Penny-Brief kam der Gewinn fast nur vom höheren Lohn. Beim Zucker und bei der Nähmaschine fiel zusätzlich der Preis. Ob Löhne von selbst steigen, prüft ihr gleich in der Denkpause.",
+        "loesung": "Antwort: beim Zucker. Begründung: Zucker fiel von 5 d auf 2 d, Brot, Butter und Porto kosteten fast gleich viel.",
+        "hilfen": [
+          "Seht nur auf die Preisschilder, nicht auf die Minuten.",
+          "Bei welchem Gut ist der Preis von 1905 viel kleiner als der von 1859?"
+        ]
+      }
+    ],
+    "gebrauchsgut": {
+      "id": "naehmaschine",
+      "name": "Nähmaschine",
+      "menge": "für die Familie, mit Gestell",
+      "pAlt": [
+        1920,
+        2400
+      ],
+      "pNeu": [
+        1008,
+        1260
+      ],
+      "jahrAlt": 1862,
+      "jahrNeu": "um 1906",
+      "tage1860": [
+        107,
+        133
+      ],
+      "tage1906": [
+        32,
+        40
+      ],
+      "achseMax": 150,
+      "start": 120,
+      "marke": "modell",
+      "quelle": "1862: Katalog der Weltausstellung London 1862, Klasse VII (britische Familien-Nähmaschinen auf Gestell: Smith £8, Ferrabee £10, Guinness £10; Abschrift fiddlebase.com). Um 1906: Singer-Listenpreis £5 5 s (Godley 2006, für 1879) und „ab £4 4 s“ (Singer-Anzeige 1891); nach Godley blieben die Singer-Preise in Europa bis 1914 fast gleich. Modell: Für 1906 gibt es keinen eigenen Beleg.",
+      "auftrag": "Ein Gebrauchsgut zum Schluss: Wie viele Arbeitstage musste die Mutter für eine Nähmaschine arbeiten? Marys Wert steht fest. Schätzt Annies Wert.",
+      "befund": "Mary hätte 107 bis 133 Arbeitstage gebraucht, Annie nur 32 bis 40. Bei der Nähmaschine stieg nicht nur der Lohn, auch der Preis fiel auf etwa die Hälfte."
+    },
+    "sogehts": {
+      "titel": "So geht's am Beispiel Zucker",
+      "schritte": [
+        "Marys Stundenlohn: 108 d : 60 Stunden = 1,8 d je Stunde.",
+        "1 lb Zucker kostet 5 d. 5 d : 1,8 d = 2,78 Stunden.",
+        "2,78 Stunden × 60 = 167 Minuten. So lange arbeitete Mary für 1 lb Zucker."
+      ]
+    }
+  },
+  "kurz": {
+    "sd": {
+      "titel": "s und d: altes britisches Geld",
+      "text": "<b>d</b> = Penny (Mehrzahl Pence), von lateinisch <i>denarius</i>. <b>s</b> = Schilling, von lateinisch <i>solidus</i>. <b>12 d = 1 s</b>, <b>20 s = 1 £</b> (Pfund) = 240 d. Beispiel: 24 s 3 d = 24 Schilling und 3 Pence = 291 d. <small>So rechnete Großbritannien bis 1971.</small>"
+    },
+    "kernkorb": {
+      "titel": "Was ist der Kernkorb?",
+      "text": "Die Lebensmittel, die eine Familie mit 5 Personen in einer Woche braucht. Die Mengen stammen aus einer Haushaltsrechnung von 1859 (David Chadwick, Manchester). Das Spiel kauft denselben Korb zu den Preisen jedes Jahres. So sieht man, wie viel vom Einkommen er kostet. <small>Kohle, Tee, Seife und Kleidung fehlen, weil Preise für 1905 nicht belegt sind.</small>"
+    },
+    "anteil": {
+      "titel": "Anteil in Prozent",
+      "text": "Anteil = Ausgabe : Einkommen × 100. Beispiel 1860: Kernkorb 175,5 d : Einkommen 477 d × 100 = 36,8 %. Je kleiner der Anteil, desto mehr Geld bleibt für anderes übrig."
+    },
+    "stundenlohn": {
+      "titel": "Stundenlohn und Arbeitsminuten",
+      "text": "<b>Stundenlohn</b> = Wochenlohn : Wochenstunden. <b>Arbeitsminuten</b> = Preis : Stundenlohn × 60. Die Arbeitsminuten zeigen, wie lange jemand für eine Ware arbeiten muss. So kann man Jahre mit ganz anderen Preisen und Löhnen vergleichen."
+    },
+    "arbeitstag": {
+      "titel": "Arbeitstage",
+      "text": "Ein Arbeitstag ist hier ein Sechstel der Arbeitswoche: bei Mary 1860 10 Stunden (60 : 6), bei Annie 1906 9¼ Stunden (55½ : 6). Arbeitstage = Preis : Stundenlohn : Stunden am Tag."
+    },
+    "substitution": {
+      "titel": "Substitutionsgut",
+      "text": "Butter und Margarine erfüllen denselben Zweck: Man streicht sie aufs Brot. Güter, die sich im Gebrauch ersetzen können, heißen <b>Substitutionsgüter</b>. Wird das eine im Verhältnis teurer, kaufen Haushalte mehr vom anderen. <small>Vereinfachung: Butter und Margarine sind kein vollkommener Ersatz, sie unterscheiden sich in Geschmack und Ansehen. Was Jacks Familie wirklich kaufte, ist nicht überliefert.</small>"
+    },
+    "beggar": {
+      "titel": "Beggar-thy-neighbour policy",
+      "text": "Eine Politik, mit der ein Land seine Wirtschaftsprobleme auf Kosten anderer Länder lösen will, heißt in der Volkswirtschaftslehre <b>beggar-thy-neighbour policy</b> (etwa: „Bring deinen Nachbarn an den Bettelstab“). Mittel sind Zölle, Einfuhrquoten oder eine Abwertung der eigenen Währung. Machen mehrere Länder ihr Geld nacheinander billiger, spricht man von einem <b>Abwertungswettlauf</b> (englisch: competitive devaluation). <small>Schon Adam Smith kritisierte 1776 die Lehre, ein Land gewinne, wenn es seine Nachbarn arm macht. Ob die Abwertungen der 1930er-Jahre den Nachbarn wirklich schadeten, ist umstritten: Eine Studie zu 14 Industrieländern 1929–1939 fand nur wenige und kurze Schäden (Ljungberg, Cliometrica 2024).</small>"
+    }
+  },
+  "korb": {
+    "titel": "Der Kernkorb: Lebensmittel für 5 Personen und eine Woche",
+    "fussnote": "Mengen nach Chadwick 1860, Tab. DD (Manchester 1859): Brot 32 lb, Mehl 6 lb, Kartoffeln 40 lb, Rindfleisch 5 lb, Speck 2 lb, Milch 7 quart, Zucker 3 lb, Butter 1 lb. 1 lb (Pfund) = 454 g; 1 quart = 1,14 l. Umrechnung gerundet.",
+    "gueter": [
+      {
+        "id": "brot",
+        "name": "Brot",
+        "heute": "8 Laibe, zusammen 14,5 kg",
+        "einheit": "Laib (1,8 kg)",
+        "n": 8,
+        "p1859": 5.5,
+        "p1930": 8.5
+      },
+      {
+        "id": "mehl",
+        "name": "Mehl",
+        "heute": "2,7 kg",
+        "einheit": "Tüte (2,7 kg)",
+        "n": 1,
+        "p1859": 10,
+        "p1930": 13.0714
+      },
+      {
+        "id": "kartoffeln",
+        "name": "Kartoffeln",
+        "heute": "18,1 kg",
+        "einheit": "Sack (9 kg)",
+        "n": 2,
+        "p1859": 12,
+        "p1930": 16.4286
+      },
+      {
+        "id": "fleisch",
+        "name": "Rindfleisch",
+        "heute": "2,3 kg",
+        "einheit": "Stück (454 g)",
+        "n": 5,
+        "p1859": 6.5
+      },
+      {
+        "id": "speck",
+        "name": "Speck",
+        "heute": "0,9 kg",
+        "einheit": "Stück (454 g)",
+        "n": 2,
+        "p1859": 8,
+        "p1930": 16
+      },
+      {
+        "id": "milch",
+        "name": "Milch",
+        "heute": "8 Liter",
+        "einheit": "Kanne (1,14 l)",
+        "n": 7,
+        "p1859": 3,
+        "p1930": 6.25
+      },
+      {
+        "id": "zucker",
+        "name": "Zucker",
+        "heute": "1,4 kg",
+        "einheit": "Tüte (454 g)",
+        "n": 3,
+        "p1859": 5,
+        "p1930": 2.75
+      },
+      {
+        "id": "butter",
+        "name": "Butter",
+        "heute": "450 g",
+        "einheit": "Stück (454 g)",
+        "n": 1,
+        "p1859": 13
+      }
+    ],
+    "quelle1859": "Preise: Chadwick 1860, Tab. DD (Manchester 1859). 1863 gelten im Modell dieselben Preise.",
+    "quelle1930": "Preise: Ministry of Labour, Jahresdurchschnitt 1930, Sorten für Arbeiterhaushalte, abgedruckt in Hansard, HC Deb 5.3.1936. Mehl und Kartoffeln auf die Kernkorb-Menge umgerechnet."
+  },
+  "mary": {
+    "lohn": {
+      "titel": "1860: Marys Lohntüten",
+      "auftrag": "Vor der Not: Es ist Samstag, Zahltag bei Whitlow. Öffnet die drei Lohntüten und zählt zusammen, was die Familie in der Woche verdient.",
+      "tueten": [
+        {
+          "wer": "Vater",
+          "beruf": "Spinner am Selfaktor",
+          "d": 291
+        },
+        {
+          "wer": "Mary",
+          "beruf": "Spinnerin an der Throstle-Maschine",
+          "d": 108
+        },
+        {
+          "wer": "der Älteste, 13 Jahre",
+          "beruf": "kleiner Anknüpfer (little piecer)",
+          "d": 78
+        }
+      ],
+      "frage": "Wie viel verdient die Familie zusammen in einer Woche?",
+      "loesung": {
+        "s": 39,
+        "d": 9
+      },
+      "loesungText": "24 s 3 d + 9 s + 6 s 6 d = 39 s 9 d (477 d).",
+      "hilfen": [
+        "Zählt erst die Pence: 3 d + 0 d + 6 d.",
+        "Dann die Schillinge: 24 s + 9 s + 6 s.",
+        "Sind es 12 Pence oder mehr, wird daraus ein Schilling."
+      ],
+      "falsch": "Rechnet Schillinge und Pence getrennt zusammen.",
+      "umrechnen": "Der Betrag stimmt, aber schreibt ihn in s und d: 12 d sind 1 s, also müssen die Pence unter 12 bleiben.",
+      "erfolg": "Die Familie verdient 39 s 9 d in der Woche, gut 1 £ 19 s.",
+      "quelle": "Löhne: Wood 1910, Tab. 42 (Lancashire und Cheshire, 1860). Die Familie ist erfunden, die Löhne sind Durchschnitte der Berufe."
+    },
+    "geld1860": {
+      "titel": "1860: Wohin geht das Geld?",
+      "text": "Zuerst die Miete, dann der Kernkorb. Was übrig bleibt, reicht für Kohle, Tee, Seife, Kleidung und ein wenig Rücklage.",
+      "quelle": "Miete und Kernkorb: Chadwick 1860, Tab. DD (Manchester 1859). Rechnung: Modell."
+    },
+    "not": {
+      "titel": "1863: Die Spinnerei steht still",
+      "text": "Seit Monaten kommt keine Baumwolle aus Amerika. Die Lohntüten bleiben leer. Das Hilfskomitee zahlt Unterstützung: etwa 2 s je Kopf, für die Familie 10 s in der Woche. Die Miete zahlen die Komitees nicht.",
+      "hilfe": 120,
+      "quelle": "Unterstützung: Watts 1866, S. 262 (Durchschnitt 2 s je Kopf, März 1863); Blackburn 1 s 6 d je Kopf (Sekundärquelle). Miete: McCready, S. 131 f."
+    },
+    "markt": {
+      "titel": "1863: Mit 10 Schilling einkaufen",
+      "lage": "Marktstand neben der Suppenküche. Mary hat die Unterstützung für diese Woche bekommen: 10 s. Die Miete wird angeschrieben.",
+      "auftrag": "Kauft mit Mary für die Familie ein. Der volle Kernkorb kostet 14 s 7½ d. Ihr entscheidet, was in den Korb kommt.",
+      "budgetText": "Unterstützung für die Woche",
+      "budget": 120,
+      "fertig": "Fertig eingekauft",
+      "fussText": "Hier gibt es kein Richtig oder Falsch.",
+      "auswertung": "Der volle Kernkorb kostet 14 s 7½ d (175½ d). Die Unterstützung von 10 s reicht für höchstens zwei Drittel davon (68 %). Die Miete von 4 s wird angeschrieben: Die Schulden wachsen jede Woche.",
+      "wirklich": "Was die Familien wirklich aßen: vor allem Suppe aus der Suppenküche und Brot. Fleisch kam kaum in Frage, Tee, Zucker und Käse nur selten.",
+      "wirklichQuelle": "McCready, The Cotton Famine in Lancashire, 1863, S. 130–132 (nach dem Reisetagebuch von Harrison)."
+    }
+  },
+  "jack": {
+    "budget": {
+      "titel": "1930: Jacks Wochenbudget",
+      "lage": "Jack ist arbeitslos. Für ihn, seine Frau und drei kleine Kinder bekommt er 32 s Arbeitslosenunterstützung in der Woche.",
+      "auftrag": "Die Miete ist schon abgezogen. Füllt jetzt den Kernkorb mit den Preisen von 1930. Bei Fleisch und Butter könnt ihr zwischen Sorten wählen.",
+      "budgetText": "Arbeitslosenunterstützung",
+      "budget": 384,
+      "miete": {
+        "d": 102,
+        "text": "Miete (Modell, höchster Wert der Spanne)"
+      },
+      "varianten": {
+        "fleisch": [
+          {
+            "id": "rippe_brit",
+            "name": "britisch, Rippe",
+            "preis": 16.5
+          },
+          {
+            "id": "flanke_brit",
+            "name": "britisch, Flanke",
+            "preis": 9
+          },
+          {
+            "id": "rippe_gek",
+            "name": "gekühlt, Rippe",
+            "preis": 10.5
+          },
+          {
+            "id": "flanke_gek",
+            "name": "gekühlt, Flanke",
+            "preis": 5.75
+          }
+        ],
+        "butter": [
+          {
+            "id": "frisch",
+            "name": "Butter, frisch",
+            "preis": 20.25,
+            "ersetzt": true
+          },
+          {
+            "id": "gesalzen",
+            "name": "Butter, gesalzen",
+            "preis": 18.75,
+            "ersetzt": true
+          },
+          {
+            "id": "margarine",
+            "name": "Margarine",
+            "preis": 7.25,
+            "ersetzt": true
+          }
+        ]
+      },
+      "fertig": "Fertig eingekauft",
+      "fussText": "Hier gibt es kein Richtig oder Falsch.",
+      "quelle": "Unterstützung: Hansard, Written Answers 19.3.1931 (17 s + 15 s für Frau und drei Kinder). Preise: Ministry of Labour 1930, in Hansard, HC Deb 5.3.1936. Miete: Modell (Mieten 1905 × 1,54).",
+      "auswertung": "Der ganze Kernkorb kostet 1930 je nach Sorte 20 s 5½ d bis 25 s 0¾ d. Nach der Miete bleiben Jack 23 s 6 d. Mit teurem Fleisch und frischer Butter reicht es nicht; mit billigeren Sorten bleibt etwas übrig.",
+      "frage": "Wo habt ihr gespart, und warum gerade dort?"
+    },
+    "reihe": {
+      "titel": "Wie viele Körbe passen in den Lohn?",
+      "frage": "Wie oft kann jede Familie den Kernkorb von ihrem Wocheneinkommen kaufen? Ordnet: 1 = die meisten Körbe.",
+      "karten": [
+        {
+          "id": "m1860",
+          "text": "<b>Mary 1860</b><small>drei Löhne, Spinnerei läuft</small>"
+        },
+        {
+          "id": "m1863",
+          "text": "<b>Mary 1863</b><small>Unterstützung in der Baumwollnot</small>"
+        },
+        {
+          "id": "a1906",
+          "text": "<b>Annie 1906</b><small>drei Löhne, Spinnerei läuft</small>"
+        },
+        {
+          "id": "j1930",
+          "text": "<b>Jack 1930</b><small>Arbeitslosenunterstützung</small>"
+        }
+      ],
+      "werte": [
+        {
+          "id": "m1860",
+          "name": "Mary 1860",
+          "einkommen": 477,
+          "korb": [
+            175.5,
+            175.5
+          ],
+          "koerbe": [
+            2.7,
+            2.7
+          ]
+        },
+        {
+          "id": "m1863",
+          "name": "Mary 1863",
+          "einkommen": 120,
+          "korb": [
+            175.5,
+            175.5
+          ],
+          "koerbe": [
+            0.7,
+            0.7
+          ]
+        },
+        {
+          "id": "a1906",
+          "name": "Annie 1906",
+          "einkommen": 828,
+          "korb": [
+            135,
+            181
+          ],
+          "koerbe": [
+            4.6,
+            6.1
+          ]
+        },
+        {
+          "id": "j1930",
+          "name": "Jack 1930",
+          "einkommen": 384,
+          "korb": [
+            245.4,
+            300.7
+          ],
+          "koerbe": [
+            1.3,
+            1.6
+          ]
+        }
+      ],
+      "max": 7,
+      "erklaerung": "Körbe = Wocheneinkommen : Preis des Kernkorbs im selben Jahr. Spannen, weil die Preise 1905 und 1930 Durchschnitte verschiedener Sorten sind.",
+      "befund": "Jack ist arbeitslos und kann trotzdem etwa doppelt so viele Körbe kaufen wie Marys Familie 1863. Mit drei Löhnen 1860 waren es aber mehr, und Annies Familie 1906 kam auf etwa doppelt so viele wie 1860.",
+      "quelle": "Einkommen und Kernkorb: siehe Haushaltsbuch (Wood 1910; Chadwick 1860; Board of Trade 1911; Hansard 1931 und 1936). Rechnung: Modell."
+    }
+  },
+  "wechselstube": {
+    "nz": {
+      "titel": "Bankschalter: Neuseeland, Januar 1933",
+      "marke": "tatsache",
+      "lage": "Mr. Harris verkauft eine Ladung neuseeländische Butter. In London wird er in englischen Pfund (Pfund Sterling) bezahlt: 100 £. Die Bauern zu Hause brauchen neuseeländische Pfund.",
+      "auftrag": "Tauscht die 100 englischen Pfund am Schalter. Dann blättert ihr den Kalender einen Tag weiter und tauscht noch einmal.",
+      "betrag": 100,
+      "waehrung": "NZ-Pfund",
+      "zeichen": "£ NZ",
+      "tage": [
+        {
+          "datum": "19. Januar 1933",
+          "kurs": 110
+        },
+        {
+          "datum": "20. Januar 1933",
+          "kurs": 125
+        }
+      ],
+      "frage": "Wie viele englische Pfund sind 100 neuseeländische Pfund ab dem 20. Januar noch wert?",
+      "loesung": 80,
+      "toleranz": 0.5,
+      "einheit": "englische Pfund",
+      "hilfen": [
+        "Am Schalter gilt: 125 NZ-Pfund = 100 englische Pfund.",
+        "Rechnet: 100 : 125 × 100."
+      ],
+      "erfolg": "100 : 125 × 100 = 80. Das neuseeländische Pfund ist nur noch 80 % des englischen Pfunds wert. Für dieselbe Ladung Butter bekommen die Bauern 15 NZ-Pfund mehr.",
+      "loesungText": "100 : 125 × 100 = 80 englische Pfund.",
+      "quelle": "Kurs: Hansard, HC Deb 14.3.1933, vol 275 c1764; Taranaki Daily News 20.1.1933 (vorher £110, ab 20.1.1933 £125 NZ für £100 Sterling)."
+    },
+    "dk": {
+      "titel": "Bankschalter: Dänemark, 31. Januar 1933",
+      "marke": "tatsache",
+      "lage": "Frau Jensen verkauft dänische Butter. Auch sie bekommt in London 100 englische Pfund. Heute setzt Kopenhagen die Krone neu fest: 22,50 Kronen für 1 Pfund.",
+      "auftrag": "Tauscht die 100 englischen Pfund. Vergleicht mit der alten Parität: Damals galten 18,16 Kronen für 1 Pfund.",
+      "betrag": 100,
+      "waehrung": "Kronen",
+      "paritaet": 18.16,
+      "kurs": 22.5,
+      "datum": "31. Januar 1933",
+      "frage": "Wie viel Prozent ihres alten Werts gegenüber dem englischen Pfund hat die Krone jetzt noch?",
+      "loesung": 80.7,
+      "toleranz": 0.5,
+      "einheit": "%",
+      "hilfen": [
+        "Früher bekam man für 1 Pfund 18,16 Kronen, jetzt 22,50 Kronen.",
+        "Rechnet: 18,16 : 22,50 × 100."
+      ],
+      "erfolg": "18,16 : 22,50 × 100 = 80,7 %. Neuseeland und Dänemark stehen jetzt beide bei etwa 80 % ihres alten Werts gegenüber dem englischen Pfund.",
+      "loesungText": "18,16 : 22,50 × 100 = 80,7 %.",
+      "quelle": "Kurs: Danmarks Nationalbank, Chronologie (Abildgren, Working Paper 12/2004): ab 31.1.1933 22,50 Kronen je Pfund. Alte Parität: 18,16 Kronen je Pfund (Goldparität beider Währungen)."
+    },
+    "vorhersage": {
+      "id": "w_markt",
+      "titel": "Vorhersage: der Londoner Buttermarkt",
+      "marke": "modell",
+      "frage": "Händler aus Neuseeland und Dänemark bekommen für dieselbe Butter jetzt mehr eigenes Geld. Was erwartet ihr auf dem britischen Buttermarkt?",
+      "karten": [
+        {
+          "id": "mehr",
+          "text": "Es kommt mehr Butter ins Land, sie wird billiger."
+        },
+        {
+          "id": "weniger",
+          "text": "Es kommt weniger Butter ins Land, sie wird teurer."
+        },
+        {
+          "id": "gleich",
+          "text": "Es ändert sich kaum etwas."
+        }
+      ]
+    },
+    "wippe": {
+      "titel": "Die Butter-Margarine-Wippe",
+      "marke": "tatsache",
+      "auftrag": "Schiebt den Regler durch die Jahre. Links Butter, rechts Margarine: Die schwerere Seite zeigt, wovon man im Land mehr aß.",
+      "jahre": [
+        {
+          "jahr": 1930,
+          "butterPreis": 20.25,
+          "margPreis": 7.25,
+          "butter": 18.6,
+          "margarine": 11.8
+        },
+        {
+          "jahr": 1931,
+          "butterPreis": 17.25,
+          "margPreis": 7,
+          "butter": 20.6,
+          "margarine": 10.3
+        },
+        {
+          "jahr": 1932,
+          "butterPreis": 16.25,
+          "margPreis": 6.75,
+          "butter": 21.0,
+          "margarine": 9.2
+        },
+        {
+          "jahr": 1933,
+          "butterPreis": 14.25,
+          "margPreis": 6.25,
+          "butter": 23.3,
+          "margarine": 8.4
+        },
+        {
+          "jahr": 1934,
+          "butterPreis": 13.25,
+          "margPreis": 5.5,
+          "butter": 25.2,
+          "margarine": 7.9
+        }
+      ],
+      "importe": {
+        "titel": "Butterimporte nach Großbritannien (Mio. cwt; 1 cwt = 50,8 kg)",
+        "werte": [
+          {
+            "jahr": 1930,
+            "gesamt": 6.82,
+            "britisch": 3.07,
+            "fremd": 3.75
+          },
+          {
+            "jahr": 1933,
+            "gesamt": 8.83,
+            "britisch": 4.66,
+            "fremd": 4.18
+          }
+        ]
+      },
+      "befund": "Die Importe stiegen von 1930 bis 1933 um etwa 30 %. Butter wurde billiger, und zwar schneller als Margarine. Man aß mehr Butter und weniger Margarine.",
+      "hinweis": "Die Zahlen gelten für das ganze Vereinigte Königreich. Für Lancashire nehmen wir an, dass es ähnlich war. Der Butterpreis fiel schon 1930 bis 1932, also vor den Abwertungen vom Januar 1933, und danach weiter.",
+      "quelle": "Preise (Sorten für Arbeiterhaushalte, Jahresdurchschnitt je lb): Ministry of Labour, in Hansard, HC Deb 5.3.1936, vol 309. Importe: Hansard 28.6.1934 (1933 vorläufig). Verbrauch je Kopf (lb): Zeitungsabdrucke von Reden des Unilever-Vorsitzenden D’Arcy Cooper und von Berichten des Imperial Economic Committee (Auckland Star 27.6.1934; Evening Post 7.6.1937); Fassungen weichen bis 0,8 lb ab, die Richtung ist gleich.",
+      "kurz": [
+        "beggar"
+      ]
+    },
+    "auswahl": {
+      "id": "w_sicher",
+      "titel": "Was zeigen die Zahlen sicher?",
+      "marke": "tatsache",
+      "stufe1": {
+        "frage": "Was zeigen die Zahlen sicher?",
+        "richtig": "a",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Als Butter billiger wurde, aß man im Land mehr Butter und weniger Margarine.",
+            "rueck": ""
+          },
+          {
+            "id": "b",
+            "text": "Die Abwertung in Neuseeland allein hat den Butterpreis in England gesenkt.",
+            "rueck": "Der Preis fiel schon 1930 bis 1932, also vor der Abwertung vom Januar 1933. Eine einzige Ursache ist nicht bewiesen."
+          },
+          {
+            "id": "c",
+            "text": "Auch die Arbeiterfamilien in Lancashire aßen mehr Butter als Margarine.",
+            "rueck": "Für Lancashire und für Arbeiterfamilien gibt es keine eigenen Zahlen. Das Spiel nimmt es nur an."
+          }
+        ]
+      },
+      "stufe2": {
+        "frage": "Welche Angabe stützt eure Antwort?",
+        "richtig": "a",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Je Kopf: Butter von 18,6 auf 25,2 lb, Margarine von 11,8 auf 7,9 lb (1930–1934).",
+            "rueck": ""
+          },
+          {
+            "id": "b",
+            "text": "Der Butterpreis blieb bis Januar 1933 gleich und fiel erst danach.",
+            "rueck": "Seht auf die Wippe: 1930 kostete Butter 1 s 8¼ d, 1932 nur noch 1 s 4¼ d."
+          },
+          {
+            "id": "c",
+            "text": "Haushaltsbücher aus Lancashire zeigen ab 1933 mehr Butter im Korb.",
+            "rueck": "Solche Haushaltsbücher liegen dem Spiel nicht vor."
+          }
+        ]
+      },
+      "erfolg": "Genau. Die Wippe kippte zur Butter. Warum genau, ist nicht bewiesen: Preise, Einkommen, Zölle und Werbung wirken zusammen.",
+      "loesung": "Antwort: Als Butter billiger wurde, aß man mehr Butter und weniger Margarine. Begründung: Verbrauch je Kopf 1930–1934 Butter 18,6 → 25,2 lb, Margarine 11,8 → 7,9 lb.",
+      "hilfen": [
+        "Was steht wirklich in den Zahlen, und was wäre schon eine Erklärung?",
+        "Für welches Gebiet gelten die Zahlen?"
+      ]
     }
   }
 }

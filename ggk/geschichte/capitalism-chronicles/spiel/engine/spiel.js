@@ -8,6 +8,24 @@ import { musik } from './musik.js';
 const TEMPO = 4.3;          // Gehgeschwindigkeit in m/s
 const RADIUS = 0.36;        // Körperradius für Hindernisse
 const _v = new THREE.Vector3();
+const _o = new THREE.Vector3(), _unten = new THREE.Vector3(0, -1, 0), _n = new THREE.Vector3();
+const RING_NAH = 7.5;       // ab dieser Entfernung erscheinen Messingringe schwach am Boden
+
+// Messingring: breiter Reif mit feinem Außenrand, über dem Boden gezeichnet
+function baueMessingring(hell) {
+  const g = new THREE.Group();
+  const mat = (farbe, op) => new THREE.MeshBasicMaterial({ color: farbe, transparent: true, opacity: op, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, side: THREE.DoubleSide });
+  const reif = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.68, 48), mat(hell ? 0xf0c862 : 0xd8b45a, 0.9));
+  const rand = new THREE.Mesh(new THREE.RingGeometry(0.74, 0.79, 48), mat(0x8a6a2a, 0.85));
+  const glanz = new THREE.Mesh(new THREE.CircleGeometry(0.5, 40), mat(0xf6e2a8, hell ? 0.22 : 0.1));
+  for (const m of [glanz, reif, rand]) { m.rotation.x = -Math.PI / 2; m.renderOrder = 3; g.add(m); }
+  g.userData.teile = [glanz, reif, rand];
+  g.userData.basis = [hell ? 0.22 : 0.1, 0.9, 0.85];
+  g.visible = false;
+  return g;
+}
+function setzeDeckkraft(ring, f) { ring.userData.teile.forEach((m, i) => { m.material.opacity = ring.userData.basis[i] * f; }); }
+const sichtbar = (o) => { for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; };
 const _w = new THREE.Vector3();
 const _ziel = new THREE.Vector3();
 
@@ -57,9 +75,13 @@ export class Spiel {
     mg.scale(1, 1.5, 1);
     this.marker = new THREE.Mesh(mg, new THREE.MeshBasicMaterial({ color: 0xe0b860 }));
     this.marker.visible = false;
-    this.ring = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.7, 24), new THREE.MeshBasicMaterial({ color: 0xe0b860, transparent: true, opacity: 0.75, depthWrite: false }));
-    this.ring.rotation.x = -Math.PI / 2;
-    this.ring.visible = false;
+    // Messingringe am Boden: der Ring des erreichbaren Ziels (hell, pulsierend) und schwächere Ringe für Ziele in der Nähe.
+    // Die Höhe des Bodens wird je Ort einmal ermittelt (Gehweg, Stufen), damit der Ring nicht im Pflaster verschwindet.
+    this.ring = baueMessingring(true);
+    this.ringe = new THREE.Group();
+    this._ringPool = [];
+    this._bodenCache = new Map();
+    this._ray = new THREE.Raycaster();
     this.ziel = null;
 
     this.qualitaet = this.stand.qualitaet || (this.touch ? 'mittel' : 'hoch');
@@ -123,7 +145,8 @@ export class Spiel {
     // Raummusik: Kapitel können den Schlüssel verfeinern (z. B. Jahr der Straße in Kapitel II).
     musik.raum(this.musikSchluessel ? this.musikSchluessel(name) : name);
     const s = this.szene;
-    s.add(this.marx.gruppe, this.engels.gruppe, this.marker, this.ring);
+    s.add(this.marx.gruppe, this.engels.gruppe, this.marker, this.ring, this.ringe);
+    this._bodenCache.clear();
     this.engels.gruppe.visible = !this.ohneBegleiter;
     this.kam.sprung = true;
   }
@@ -210,15 +233,57 @@ export class Spiel {
     else if (code === 'KeyM') this.ui.oeffneStadtplan();
   }
 
+  // Schwache Messingringe für Ziele in der Nähe (nicht für das gerade erreichbare Ziel): je näher, desto deutlicher.
+  _naheRinge(nah, best) {
+    this.ringe.visible = true;
+    nah.sort((a, b) => a.d - b.d);
+    let n = 0;
+    for (const { i, p, d } of nah) {
+      if (i === best || n >= 6) continue;
+      let r = this._ringPool[n];
+      if (!r) { r = baueMessingring(false); this._ringPool.push(r); this.ringe.add(r); }
+      r.visible = true;
+      r.position.set(p.x, this._boden(p.x, p.z) + 0.03, p.z);
+      const f = Math.max(0, Math.min(1, (RING_NAH - d) / (RING_NAH - i.radius)));
+      setzeDeckkraft(r, 0.25 + 0.6 * f);
+      n++;
+    }
+    for (let k = n; k < this._ringPool.length; k++) this._ringPool[k].visible = false;
+  }
+
+  // Höhe der sichtbaren, waagerechten Bodenfläche unter einem Ring (Gehweg, Bordstein, Podest); 0, wenn nichts gefunden
+  _boden(x, z) {
+    const key = `${this.szeneName}:${x.toFixed(1)}:${z.toFixed(1)}`;
+    if (this._bodenCache.has(key)) return this._bodenCache.get(key);
+    const eigene = new Set([this.ringe, this.ring, this.marker, this.marx.gruppe, this.engels.gruppe]);
+    const ziele = this.szene.children.filter((o) => !eigene.has(o) && !o.isLight);
+    let y = 0;
+    this._ray.far = 1.1;
+    for (const [dx, dz] of [[0.6, 0], [-0.6, 0], [0, 0.6], [0, -0.6]]) {
+      this._ray.set(_o.set(x + dx, 0.8, z + dz), _unten);
+      for (const h of this._ray.intersectObjects(ziele, true)) {
+        if (h.point.y > 0.45 || !sichtbar(h.object)) continue;
+        if (h.face) { _n.copy(h.face.normal).transformDirection(h.object.matrixWorld); if (Math.abs(_n.y) < 0.7) continue; }
+        y = Math.max(y, h.point.y);
+        break;
+      }
+    }
+    this._bodenCache.set(key, y);
+    return y;
+  }
+
   _interaktion() {
-    if (this.blockiert || this.kam.fest) { this.naechste = null; this.ui.versteckeHinweis(); this.ring.visible = false; return; }
+    if (this.blockiert || this.kam.fest) { this.naechste = null; this.ui.versteckeHinweis(); this.ring.visible = false; this.ringe.visible = false; return; }
     let best = null, bd = 1e9;
+    const nah = [];
     for (const i of this.interaktionen) {
       if (i.szene !== this.szeneName || !i.wenn()) continue;
       const p = typeof i.pos === 'function' ? i.pos() : i.pos;
       const d = Math.hypot(p.x - this.pos.x, p.z - this.pos.z);
       if (d < i.radius && d < bd) { best = i; bd = d; }
+      if (d < RING_NAH) nah.push({ i, p, d });
     }
+    this._naheRinge(nah, best);
     this.naechste = best;
     if (best) {
       const p = typeof best.pos === 'function' ? best.pos() : best.pos;
@@ -227,9 +292,10 @@ export class Spiel {
       const sy = (-_v.y * 0.5 + 0.5) * window.innerHeight;
       this.ui.zeigeHinweis(best.text, sx, sy, _v.z < 1);
       this.ring.visible = true;
-      this.ring.position.set(p.x, 0.06, p.z);
+      this.ring.position.set(p.x, this._boden(p.x, p.z) + 0.03, p.z);
       const s = 1 + Math.sin(this.zeit * 4) * 0.06;
-      this.ring.scale.set(s, s, s);
+      this.ring.scale.set(s, 1, s);
+      setzeDeckkraft(this.ring, 0.85 + Math.sin(this.zeit * 4) * 0.15);
     } else {
       this.ui.versteckeHinweis();
       this.ring.visible = false;

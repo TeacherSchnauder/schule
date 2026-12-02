@@ -10,8 +10,10 @@ import { vorhersageFestlegen, vorhersageAbgleich, vorhersageText } from '../../u
 import { verhoer, verhoerText } from '../../ui/verhoer.js';
 import { zeitreise } from '../../ui/zeitreise.js';
 import { zitatplatz, pruefeZitate } from '../../ui/zitatplatz.js';
+import { arbeitsminuten, arbeitsminutenText, hantelHtml } from '../../ui/arbeitsminuten.js';
 import { simulation, rundenSimulation, freigabe, historisch } from '../../ui/simulation.js';
 import { baueHoersaal } from './hoersaal.js';
+import { baueLondon } from './london.js';
 import { baueStrasseA } from './welt-a.js';
 import { baueWohnung } from './wohnung.js';
 import { baueFrankfurt } from './welt-b.js';
@@ -19,14 +21,16 @@ import { baueBuero } from './buero.js';
 import { FIG } from './figuren.js';
 import { stationenA } from './stationen/teil-a.js';
 import { stationenB } from './stationen/teil-b.js';
+import { stationW } from './stationen/wechselstube.js';
+import { einfuegenFenster } from './stationen/einfuegen.js';
 import { stationEpilog } from './stationen/epilog.js';
 
 const PI = Math.PI;
-export const REIHENFOLGE = ['a0', 'a1', 'a2', 'a3', 'h', 'b1', 'b2', 'b3', 'b4', 'b5', 'e'];
+export const REIHENFOLGE = ['a0', 'a1', 'a2', 'a3', 'w', 'h', 'b1', 'b2', 'b3', 'b4', 'b5', 'e'];
 
 // Zusätzliche Felder im Spielstand von Kapitel II
 export const standZusatz = () => ({
-  a0: 0, a1: 0, a2: 0, a3: 0, h: 0, b1: 0, b2: 0, b3: 0, b4: 0, b5: 0, e: 0,
+  a0: 0, a1: 0, a2: 0, a3: 0, w: 0, h: 0, b1: 0, b2: 0, b3: 0, b4: 0, b5: 0, e: 0,
   wo: 'hoersaal', innen: null,
   tippsKapitel1: null, tippsNeu: null, sim: {}, b5Aus: null,
   vorhersagen: {}, verhoere: {}, schalter: {}, tiefe2: {},
@@ -44,8 +48,8 @@ export async function ladeDaten() {
 
 export function baueKapitel(spiel, ui, daten) {
   spiel.ohneBegleiter = true;
-  const hoersaal = baueHoersaal(), strasse = baueStrasseA(), wohnung = baueWohnung(), frankfurt = baueFrankfurt(), buero = baueBuero();
-  const szenen = { hoersaal, strasse, wohnung, frankfurt, buero };
+  const hoersaal = baueHoersaal(), strasse = baueStrasseA(), wohnung = baueWohnung(), frankfurt = baueFrankfurt(), buero = baueBuero(), london = baueLondon();
+  const szenen = { hoersaal, strasse, wohnung, frankfurt, buero, london };
   // Musik je Raum und Zeit: Straße nach Jahr, Frankfurt nach Zeitschicht
   spiel.musikSchluessel = (name) => name === 'strasse' ? `strasse-${strasse.jahr}` : name === 'frankfurt' ? `frankfurt-${frankfurt.schicht}` : name;
   const st = () => spiel.stand;
@@ -63,6 +67,7 @@ export function baueKapitel(spiel, ui, daten) {
       wohnung: { szene: wohnung.szene, get sonne() { return wohnung.sonne; } },
       frankfurt: { szene: frankfurt.szene, sonne: frankfurt.sonne, folgeSonne: frankfurt.folgeSonne },
       buero: { szene: buero.szene, get sonne() { return buero.sonne; } },
+      london: { szene: london.szene, get sonne() { return london.sonne; } },
     },
     bereiche: {
       hoersaal: { flaechen: [hoersaal.flaeche], hindernisse: hoersaal.hindernisse, kamera: { abstand: 5.4, grenzen: hoersaal.grenzen } },
@@ -70,6 +75,7 @@ export function baueKapitel(spiel, ui, daten) {
       wohnung: { flaechen: [wohnung.flaeche], hindernisse: wohnung.hindernisse, kamera: { abstand: 4.4, grenzen: wohnung.grenzen } },
       frankfurt: { flaechen: frankfurt.flaechen, hindernisse: frankfurt.hindernisse, dynamisch: frankfurt.leute, kamera: { abstand: 6.6, grenzen: frankfurt.grenzen } },
       buero: { flaechen: [buero.flaeche], hindernisse: buero.hindernisse, kamera: { abstand: 4.6, grenzen: buero.grenzen } },
+      london: { flaechen: [london.flaeche], hindernisse: london.hindernisse, kamera: { abstand: 5.0, grenzen: london.grenzen } },
     },
     titelKamera: { pos: new THREE.Vector3(5.5, 4.6, 5.5), ziel: new THREE.Vector3(-1, 1.6, -5), fokus: new THREE.Vector3(0, 0, 0) },
     update(dt, t, sp) { szenen[sp.szeneName].update(dt, t, sp); },
@@ -81,6 +87,7 @@ export function baueKapitel(spiel, ui, daten) {
     s1863: { szene: 'strasse', figur: 'lena1863', jahr: 1863, pos: strasse.punkte.start },
     s1910: { szene: 'strasse', figur: 'lena1910', jahr: 1910, pos: strasse.punkte.start },
     s1930: { szene: 'strasse', figur: 'lena1930', jahr: 1930, pos: strasse.punkte.start },
+    london: { szene: 'london', figur: 'lena1930', pos: { ...london.punkte.eintritt, ry: PI } },
     fMaerz: { szene: 'frankfurt', figur: 'miksch', schicht: 'maerz', pos: frankfurt.punkte.start },
     fJuni: { szene: 'frankfurt', figur: 'miksch', schicht: 'juni', pos: frankfurt.punkte.start },
     fNov: { szene: 'frankfurt', figur: 'miksch', schicht: 'november', pos: frankfurt.punkte.start },
@@ -115,6 +122,9 @@ export function baueKapitel(spiel, ui, daten) {
     if (z.a3 < stationen.a3.schritte.length) {
       hoersaal.zeigeLeinwand([['Kapitel I: Die Anklage', 'h'], ['I   Zwei Städte in einer', 't'], ['II  Mehrwert', 't'], ['III Akkumulation', 't'], ['IV  Verelendung, Ursache strittig', 't'], ['V   Drei Prognosen in der Zeitkapsel', 't']]);
       hoersaal.zeigeTafel([['Marx 1845: drei Prognosen', 'h'], ...P.map((p, i) => [`${i + 1}. ${p.titel}`, 't']), ...(z.a0 >= 3 ? [['Gewachsen oder gebaut?', 'h']] : [])]);
+    } else if (z.w < stationen.w.schritte.length) {
+      hoersaal.zeigeLeinwand([['London, Januar 1933', 'h'], ['Teil b) beginnt mit einem Umweg', 't'], ['Butter, Pfund und Kronen', 't'], ['', 't'], ['Danach: Frankfurt 1948', 't']]);
+      hoersaal.zeigeTafel([['Wer macht die Regeln fürs Geld?', 'h'], ['Neuseeland: Pfund', 't'], ['Dänemark: Krone', 't'], ['Großbritannien: Pfund Sterling', 't']]);
     } else if (z.e === 0 && z.b4 < stationen.b4.schritte.length) {
       hoersaal.zeigeLeinwand([['Frankfurt am Main, 1948', 'h'], ['Teil b) The Architects of Prosperity', 't'], ['Eure Rolle: Leonhard Miksch (1901–1950)', 't'], ['Volkswirt, Schüler Walter Euckens,', 't'], ['Mitarbeiter Ludwig Erhards', 't']]);
       hoersaal.zeigeTafel([['Wer setzt der Macht Grenzen?', 'h'], ['Plumpe:', 't'], ['  Die Politik muss den Rahmen sichern.', 't'], ['Freiburger Schule:', 't'], ['  So sieht dieser Rahmen aus.', 't']]);
@@ -135,7 +145,7 @@ export function baueKapitel(spiel, ui, daten) {
     // Karte aus dem Tagebuch zeigen und freischalten
     zeige: async (id) => {
       const e = eintrag(id), neu = !st().tagebuch.includes(id);
-      await ui.karte({ titel: e.titel, marke: e.marke, text: e.text, sichten: e.sichten, quelle: e.quelle, knopf: neu ? 'Ins Tagebuch' : 'Weiter' });
+      await ui.karte({ titel: e.titel, marke: e.marke, text: e.text, sichten: e.sichten, grafik: e.grafik, quelle: e.quelle, klasse: e.grafik ? 'breit' : '', knopf: neu ? 'Ins Tagebuch' : 'Weiter' });
       ui.schalteFrei(id);
     },
     zitat: async (id) => {
@@ -177,6 +187,12 @@ export function baueKapitel(spiel, ui, daten) {
       return e;
     },
     historisch: (id) => historisch(ui, daten.simulationen[id]),
+    // G1 „Arbeitsminuten bauen“ (Station A2); Schalter aus: nur das fertige Diagramm
+    async minuten() {
+      const ok = await arbeitsminuten(ui, daten.g1, ablage('g1'), { aktiv: tiefeAktiv('minuten'), tagebuch: () => ui.schalteFrei('d_minuten'), kurz: daten.kurz });
+      spiel.sichere();
+      return ok;
+    },
     // Baustein A ohne Wertung: Vorhersage vor dem Gang zur Ladenzeile, Abgleich am Schuhladen
     async vorhersage() {
       const v = daten.tiefe.vorhersage_b3, a = ablage('vorhersagen');
@@ -232,7 +248,7 @@ export function baueKapitel(spiel, ui, daten) {
 
   // ------------------------------------------------------------ Stationen und Ablauf
   const stationen = {};
-  for (const s of [...stationenA(k), ...stationenB(k), stationEpilog(k)]) stationen[s.id] = s;
+  for (const s of [...stationenA(k), stationW(k), ...stationenB(k), stationEpilog(k)]) stationen[s.id] = s;
   const fertig = (id) => st()[id] >= stationen[id].schritte.length || (id === 'b5' && !b5Aktiv());
   const aktuell = () => { const id = REIHENFOLGE.find((x) => !fertig(x)); return id ? stationen[id] : null; };
   const TUER = { strasse: () => strasse.punkte.haustuer, wohnung: () => wohnung.punkte.tuer, frankfurt: () => frankfurt.punkte.buero, buero: () => buero.punkte.tuer };
@@ -314,37 +330,42 @@ export function baueKapitel(spiel, ui, daten) {
   };
 
   // Lehrkraft: Sprung zu einer Station; alles davor gilt als erledigt
-  const START = { a0: ['hoersaal'], a1: ['s1863'], a2: ['s1910'], a3: ['s1930'], h: ['hoersaal'], b1: ['fMaerz'], b2: ['fJuni', 'buero'], b3: ['fJuni', 'buero'], b4: ['fNov'], b5: ['fNov', 'buero'], e: ['hoersaal'] };
-  const sprung = (id) => async () => {
+  const START = { a0: ['hoersaal'], a1: ['s1863'], a2: ['s1910'], a3: ['s1930'], w: ['hoersaal'], h: ['hoersaal'], b1: ['fMaerz'], b2: ['fJuni', 'buero'], b3: ['fJuni', 'buero'], b4: ['fNov'], b5: ['fNov', 'buero'], e: ['hoersaal'] };
+  // ohneTipps: Schüler beginnen Teil b) auf einem neuen Gerät; dann keine Beispiel-Tipps eintragen
+  const sprung = (id, { ohneTipps = false } = {}) => async () => {
     spiel.sperre(); await ui.blende(true);
     const z = st(), n = REIHENFOLGE.indexOf(id);
     REIHENFOLGE.forEach((x, i) => { z[x] = i < n ? stationen[x].schritte.length : 0; });
     z.funde = daten.stationen.filter((d) => REIHENFOLGE.indexOf(d.id) < n).map((d) => d.nr);
-    if (!z.tippsKapitel1) z.tippsKapitel1 = { p1: 'ja', p2: 'teils', p3: 'nein' };
+    if (!z.tippsKapitel1 && !ohneTipps) z.tippsKapitel1 = { p1: 'ja', p2: 'teils', p3: 'nein' };
     if (n > 0 && !z.belege.includes('beleg_buch')) z.belege.push('beleg_tipps', 'beleg_buch');
     buero.zeige(id === 'b4' || id === 'b5' ? [] : []);
     geh(...START[id]);
     ui.setzeSiegel(); spiel.sichere();
     await ui.blende(false); spiel.entsperre();
   };
-  const NAMEN = { h: 'Zwischenhalt: Rollenwechsel' };
+  const NAMEN = { h: 'Zwischenhalt: Rollenwechsel', w: 'Teil b) Start: Wechselstube London 1933' };
   ui.lehrkraft = {
     spruenge: [
       ...REIHENFOLGE.map((id) => ({ name: NAMEN[id] || (() => { const d = daten.stationen.find((x) => x.id === id); return `${d.roemisch}: ${d.name}`; })(), tu: sprung(id) })),
+      { name: 'Notizen aus Teil a) einfügen', tu: async () => { spiel.sperre(); await einfuegenFenster(ui, daten, st, { titel: 'Notizen aus Teil a) einfügen' }); spiel.entsperre(); ui.setzeSiegel(); aktualisiere(); spiel.sichere(); } },
       // Nur für die Lehrkraft (z. B. schnelle Gruppen): Spielstand sichern, dann Kapitel III öffnen
       { name: 'Kapitel III öffnen', tu: () => { spiel.sichere(); window.location.href = new URL('kapitel-3.html', window.location.href).href; } },
     ],
     schalter: [
       { name: 'Station B5 (Kartellfall) spielen', an: () => b5Aktiv(), tu: () => { st().b5Aus = b5Aktiv(); spiel.sichere(); aktualisiere(); } },
-      ...[['vorhersage', 'Vorhersage Schaufenster (Station B3)'], ['verhoer', 'Verhör mit Herrn Roth (Station B3)']]
+      ...[['minuten', 'Arbeitsminuten bauen (Station A2)'], ['vorhersage', 'Vorhersage Schaufenster (Station B3)'], ['verhoer', 'Verhör mit Herrn Roth (Station B3)']]
         .map(([n, name]) => ({ name, an: () => tiefeAktiv(n), tu: () => { st().schalter = { ...(st().schalter || {}), [n]: !tiefeAktiv(n) }; spiel.sichere(); } })),
     ],
   };
+  // Grafiken in Tagebuchkarten (d_minuten): Hantel-Diagramm mit den eigenen Werten der Gruppe
+  ui.grafikHtml = (name) => (name === 'minuten' ? hantelHtml(daten.g1, st().g1?.schaetzungen || {}, st().g1?.eingaben?.d ?? null) : '');
   // Vorhersage und Verhör für „Notizen kopieren“
   ui.notizenZusatz = () => {
     const s = st(), z = [], v = daten.tiefe.vorhersage_b3, vh = daten.tiefe.verhoer_b3;
     if (s.vorhersagen?.[v.id]?.wert) z.push('', 'VORHERSAGE', '- ' + vorhersageText(v, s.vorhersagen[v.id]));
     z.push(...verhoerText(vh, s.verhoere?.[vh.id]));
+    z.push(...arbeitsminutenText(daten.g1, s.g1));
     return z;
   };
 
@@ -365,6 +386,21 @@ export function baueKapitel(spiel, ui, daten) {
       zeigeHoersaal();
     },
     async beginne(wahl) {
+      // Teil b) direkt beginnen (zweite Doppelstunde, z. B. auf einem anderen Gerät): Start im Hörsaal beim Rollenwechsel
+      if (wahl === 'teilB') {
+        if (REIHENFOLGE.slice(REIHENFOLGE.indexOf('w')).some((x) => (st()[x] || 0) > 0)) return this.beginne('weiter');
+        const teilAHier = (st().a3 || 0) >= stationen.a3.schritte.length;   // Teil a) auf diesem Gerät fertig gespielt?
+        ui.blendeTitel();
+        spiel.zustand = 'spiel';
+        ui.canvas.classList.remove('sepia');
+        await sprung('w', { ohneTipps: true })();
+        spiel.kam.sprung = true;
+        ui.zeigeHud(); aktualisiere(); spiel.sichere();
+        // Anderes Gerät: Notizen aus Teil a) einfügen (Knopf), sonst ohne Notizen weiter
+        if (!teilAHier) { spiel.sperre(); await einfuegenFenster(ui, daten, st); spiel.entsperre(); ui.setzeSiegel(); aktualisiere(); spiel.sichere(); }
+        ui.melde(daten.dialoge.teilBStart.text);
+        return;
+      }
       if (wahl === 'weiter') {
         geh(st().wo, st().innen);
         await ui.blende(true);
