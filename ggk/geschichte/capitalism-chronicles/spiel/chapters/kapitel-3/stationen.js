@@ -3,6 +3,7 @@ import { el, esc } from '../../ui/oberflaeche.js';
 import { rechenblatt } from '../../ui/raetsel.js';
 import { waehleRolle } from '../../ui/rollen.js';
 import { importDialog, importiereText, ausStand, ausText, fuegeHinzu } from '../../ui/akte.js';
+import { leseSteckbriefe, steckbriefZeilen, WEGE } from '../kapitel-2/stationen/steckbrief.js';
 import { befragung } from '../../ui/befragung.js';
 import { werkbank, vorleseSeiten, alsText, vorlesekarte } from '../../ui/werkbank.js';
 import { lorenzRegler, statistikwand, mehrfachwahl, vermoegensregler } from '../../ui/statistik.js';
@@ -66,15 +67,30 @@ export function baueStationen(k) {
           const opt = { fundNamen: {}, tippNamen: daten.tippNamen, prognosen: daten.prognosen };
           const gefunden = { 1: ausStand(1, k.leseStandVon(1), { ...opt, fundNamen: daten.fruehereFunde['1'] }), 2: ausStand(2, k.leseStandVon(2), { ...opt, fundNamen: daten.fruehereFunde['2'] }) };
           let ausTextN = 0;
+          const texte = [];
           const neu = await importDialog(ui, {
             gefunden, texte: daten.import,
-            beiText: (t) => { const e = ausText(importiereText(t), opt); if (e.length) ausTextN += e.length; return e; },
+            beiText: (t) => { texte.push(t); const e = ausText(importiereText(t), opt); if (e.length) ausTextN += e.length; return e; },
           });
           fuegeHinzu(st().akte, neu);
           st().importiert = [gefunden[1].length ? 'geraet1' : '', gefunden[2].length ? 'geraet2' : '', ausTextN ? 'text' : ''].filter(Boolean).join('+') || 'keine';
           if (!neu.length) await ui.karte({ titel: 'Akte angelegt', text: daten.import.ohne });
           else ui.melde(`Akte angelegt: <b>${neu.length} Einträge</b> aus Kapitel I und II`);
           if (st().kurz) k.sichereKurz();
+          // Drei Wege 1948: Steckbriefe aus Kapitel II b) als Einstieg (vom selben Gerät oder aus eingefügtem Text)
+          const s2 = k.leseStandVon(2) || {};
+          const briefe = {};
+          for (const sb of [s2.steckbrief, s2.partner, ...texte.flatMap((t) => leseSteckbriefe(t))]) if (sb?.weg && sb.felder && !briefe[sb.weg]) briefe[sb.weg] = sb;
+          if (Object.keys(briefe).length) {
+            st().steckbriefe = briefe;
+            const liste = ['west', 'sbz'].filter((w) => briefe[w]);
+            const fehlt = ['west', 'sbz'].find((w) => !briefe[w]);
+            await ui.karte({
+              titel: 'Eure Steckbriefe aus Kapitel II b)', marke: 'position', klasse: 'breit',
+              text: [...liste.flatMap((w) => [...steckbriefZeilen(briefe[w]), '']), fehlt ? `Es fehlt der Steckbrief vom ${WEGE[fehlt].name} (${WEGE[fehlt].ort}). Fügt die Notizen eurer Partnerin oder eures Partners ein, damit ihr beide Wege im Tribunal nutzen könnt.` : 'Ihr habt beide Wege von 1948. Nutzt sie im Tribunal: Welche Ordnung setzte wem Grenzen, und wer durfte mitreden?'].join('\n').replace(/\n{2,}/g, '\n'),
+              knopf: 'Weiter',
+            });
+          }
           await ui.karte({ titel: daten.spielregeln.titel, text: daten.spielregeln.text, knopf: 'Verstanden' });
           ui.schalteFrei('b_regeln');
           await k.sag('t0_akte');

@@ -159,6 +159,19 @@ export function stationenA(k) {
         {
           szene: 'hoersaal', pos: hoersaal.punkte.imhof, text: 'Mit Dr. Imhof sprechen', tu: async () => {
             await k.sag('h_start');
+            // Drei Wege 1948: Partnerarbeit, die Lehrkraft teilt die Wege zu
+            if (!st().weg) { st().weg = await k.wegWahl(); ui.setzeSiegel(); k.spiel.sichere(); }
+            if (st().weg === 'sbz') {
+              await k.sag('h_sbz');
+              await k.zeige('p_leuschner');
+              await k.sag('h_sbz_warum');
+              await k.zeige('d_spielregel_sbz');
+              st().h = 1;
+              await k.reise(new Date().getFullYear(), 1948, 'Berlin · Sowjetsektor · Juni 1948', 'hoersaal');
+              await k.sag('sbz_ankunft');
+              return;
+            }
+            await k.sag('h_west');
             await k.zeige('p_miksch');
             await k.sag('h_warum');
             await k.zeige('d_spielregel');

@@ -306,11 +306,7 @@
     },
     {
       "wer": "imhof",
-      "text": "Freiburger Ökonomen haben genau ausgearbeitet, wie dieser Rahmen aussehen soll. Um das zu verstehen, wechselt ihr die Rolle."
-    },
-    {
-      "wer": "imhof",
-      "text": "Ihr spielt jetzt Leonhard Miksch, einen Mitarbeiter Ludwig Erhards. Frankfurt am Main, Frühjahr 1948."
+      "text": "Freiburger Ökonomen haben genau ausgearbeitet, wie dieser Rahmen aussehen soll. Zur selben Zeit planten andere in Berlin eine ganz andere Ordnung. Ihr teilt euch jetzt auf."
     }
   ],
   "h_warum": [
@@ -607,5 +603,37 @@
   },
   "teilBStart": {
     "text": "Teil b) beginnt hier im Hörsaal. Sprecht mit Dr. Imhof. Eure Ergebnisse aus Teil a) stehen auf eurem Arbeitsblatt."
-  }
+  },
+  "h_west": [
+    {
+      "wer": "imhof",
+      "text": "Ihr spielt jetzt Leonhard Miksch, einen Mitarbeiter Ludwig Erhards. Frankfurt am Main, Frühjahr 1948."
+    }
+  ],
+  "h_sbz": [
+    {
+      "wer": "imhof",
+      "text": "Ihr spielt jetzt Bruno Leuschner, einen Planer der Deutschen Wirtschaftskommission. Berlin, Sowjetsektor, Sommer 1948."
+    }
+  ],
+  "h_sbz_warum": [
+    {
+      "wer": "lena",
+      "text": "Warum gerade Leuschner?"
+    },
+    {
+      "wer": "imhof",
+      "text": "Er schrieb die Pläne nicht allein, aber er saß dort, wo sie entstanden. Wie Miksch steht er für die vielen, die eine neue Ordnung ausarbeiten."
+    }
+  ],
+  "sbz_ankunft": [
+    {
+      "wer": "leuschner",
+      "text": "Berlin, Juni 1948. Die Stadt liegt in Trümmern, und sie ist in vier Sektoren geteilt."
+    },
+    {
+      "wer": "leuschner",
+      "text": "(Testversion Stufe 1: Die Berliner Szene folgt in Stufe 2. Die Stationen S1 bis S5 sind hier im Hörsaal als Platzhalter.)"
+    }
+  ]
 }

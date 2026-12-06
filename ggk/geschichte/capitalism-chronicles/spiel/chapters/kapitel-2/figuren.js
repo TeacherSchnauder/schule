@@ -7,6 +7,8 @@ export const FIG = {
   lena1930: { groesse: 1.68, breite: 0.9, rock: 0x6b5a47, kleid: 0x6b5a47, haar: 0x5b3a26, hut: 'glocke', kleidKurz: 0.34, seed: 74 },
   // Spielfigur Teil b)
   miksch: { groesse: 1.76, breite: 0.98, rock: 0x5a5a58, hose: 0x4a4a48, weste: 0x4a4a48, hemd: 0xe6e0d0, halstuch: 0x3a2f2a, haar: 0x3a2c22, hut: 'filzhut', brille: true, seed: 75 },
+  // Weg SBZ (Drei Wege 1948): Bruno Leuschner, Planer der Deutschen Wirtschaftskommission
+  leuschner: { groesse: 1.74, breite: 0.96, rock: 0x4a4438, rockLang: false, hose: 0x3e3a34, hemd: 0xe4ddcc, krawatte: 0x5a2e2a, haar: 0x2e241c, seed: 93 },
   // Hörsaal
   imhof: { groesse: 1.7, breite: 0.92, rock: 0x2f3a4a, rockLang: false, hose: 0x2a2c30, hemd: 0xe9e4d8, halstuch: 0xe9e4d8, haar: 0xa9a39a, brille: true, seed: 76 },
   // Lancashire

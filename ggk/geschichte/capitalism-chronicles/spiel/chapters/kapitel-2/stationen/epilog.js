@@ -27,7 +27,7 @@ function schluss(k) {
   const { ui, daten, st } = k;
   return new Promise((fertig) => {
     const f = ui.fenster({ titel: 'Ende von Kapitel II', schliessbar: false, beiSchliessen: () => fertig() });
-    f.inhalt.innerHTML = `<p>Ihr habt das Gutachten gehört: 85 Jahre Lancashire mit Werner Plumpe und das Jahr 1948 mit der Freiburger Schule.</p>
+    f.inhalt.innerHTML = `<p>${st().weg === 'sbz' ? 'Ihr habt das Gutachten gehört: 85 Jahre Lancashire mit Werner Plumpe. Das Jahr 1948 habt ihr in Berlin mit der Deutschen Wirtschaftskommission erlebt, eure Partnerin oder euer Partner in Frankfurt mit der Freiburger Schule.' : st().partner ? 'Ihr habt das Gutachten gehört: 85 Jahre Lancashire mit Werner Plumpe und das Jahr 1948 in Frankfurt mit der Freiburger Schule. Eure Partnerin oder euer Partner war in Berlin.' : 'Ihr habt das Gutachten gehört: 85 Jahre Lancashire mit Werner Plumpe und das Jahr 1948 mit der Freiburger Schule.'}</p>
       <div class="tabelle"><table><thead><tr><th>Prognose</th><th>Tipp 1845</th><th>Tipp heute</th></tr></thead><tbody>
       ${daten.kapsel.prognosen.map((p) => `<tr><td>${esc(p.titel)}</td><td>${esc(k.tippText(st().tippsKapitel1?.[p.id]))}</td><td>${esc(k.tippText(st().tippsNeu?.[p.id]))}</td></tr>`).join('')}</tbody></table></div>
       <p><b>Sichert jetzt eure Ergebnisse:</b> Übertragt eure Tipps und die wichtigsten Notizen auf das Arbeitsblatt. Mit „Notizen kopieren“ könnt ihr sie zusätzlich digital sichern, zum Beispiel für ein anderes Gerät.</p>
@@ -47,7 +47,13 @@ export function stationEpilog(k) {
   return {
     id: 'e',
     schritte: [
-      { szene: 'hoersaal', pos: H.tafel, text: 'Die Bilanz ansehen', tu: async () => { if (!await bilanz(ui, daten.bilanz)) return false; } },
+      {
+        szene: 'hoersaal', pos: H.tafel, text: 'Die Bilanz ansehen', tu: async () => {
+          // Drei Wege 1948: zuerst Steckbrief sichern und mit dem Partner tauschen
+          if (!await k.steckbriefRunde()) return false;
+          if (!await bilanz(ui, daten.bilanz)) return false;
+        },
+      },
       {
         szene: 'hoersaal', pos: H.imhof, text: 'Mit Dr. Imhof sprechen', tu: async () => {
           await k.sag('e_plumpe');

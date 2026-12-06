@@ -22,7 +22,10 @@
     "tiefe": {
       "vorhersage": true,
       "verhoer": true,
-      "minuten": true
+      "minuten": true,
+      "wegKurz": false,
+      "einzel": false,
+      "uhr": true
     }
   },
   "marken": {
@@ -151,6 +154,10 @@
     "kassierer": {
       "name": "Kassierer der Bank",
       "fiktiv": true
+    },
+    "leuschner": {
+      "name": "Bruno Leuschner",
+      "fiktiv": false
     }
   },
   "stationen": [
@@ -206,7 +213,8 @@
       "name": "Die Trümmerstadt",
       "zeit": "März 1948",
       "fund": "Ohne Preise und gutes Geld keine Waren",
-      "gebaut": true
+      "gebaut": true,
+      "weg": "west"
     },
     {
       "nr": 6,
@@ -215,7 +223,8 @@
       "name": "Das Gesetz entwerfen",
       "zeit": "Juni 1948",
       "fund": "Eine Wettbewerbsordnung braucht Regeln",
-      "gebaut": true
+      "gebaut": true,
+      "weg": "west"
     },
     {
       "nr": 7,
@@ -224,7 +233,8 @@
       "name": "Der Tag X",
       "zeit": "20./21. Juni 1948",
       "fund": "Freie Preise füllen die Schaufenster, aber nicht jedes Portemonnaie",
-      "gebaut": true
+      "gebaut": true,
+      "weg": "west"
     },
     {
       "nr": 8,
@@ -233,7 +243,8 @@
       "name": "Der heiße Herbst",
       "zeit": "November 1948",
       "fund": "Freiheit hat soziale Kosten",
-      "gebaut": true
+      "gebaut": true,
+      "weg": "west"
     },
     {
       "nr": 9,
@@ -242,7 +253,58 @@
       "name": "Macht begrenzen",
       "zeit": "Ausblick bis 1957",
       "fund": "Eine Marktwirtschaft braucht Regeln, und Regeln haben Gewinner und Verlierer",
-      "gebaut": true
+      "gebaut": true,
+      "weg": "west"
+    },
+    {
+      "nr": 12,
+      "id": "s1",
+      "roemisch": "S1",
+      "name": "Trümmerstadt Berlin",
+      "zeit": "Juni 1948",
+      "fund": "Platzhalter: Inhalt folgt in Stufe 2",
+      "gebaut": false,
+      "weg": "sbz"
+    },
+    {
+      "nr": 13,
+      "id": "s2",
+      "roemisch": "S2",
+      "name": "Land und Fabrik",
+      "zeit": "1945/46",
+      "fund": "Platzhalter: Inhalt folgt in Stufe 2",
+      "gebaut": false,
+      "weg": "sbz"
+    },
+    {
+      "nr": 14,
+      "id": "s3",
+      "roemisch": "S3",
+      "name": "Tag X Ost",
+      "zeit": "Juni/August 1948",
+      "fund": "Platzhalter: Inhalt folgt in Stufe 2",
+      "gebaut": false,
+      "weg": "sbz"
+    },
+    {
+      "nr": 15,
+      "id": "s4",
+      "roemisch": "S4",
+      "name": "Der Plan und die Norm",
+      "zeit": "Juli–November 1948",
+      "fund": "Platzhalter: Inhalt folgt in Stufe 2",
+      "gebaut": false,
+      "weg": "sbz"
+    },
+    {
+      "nr": 16,
+      "id": "s5",
+      "roemisch": "S5",
+      "name": "Wer darf mitreden?",
+      "zeit": "1945–1948",
+      "fund": "Platzhalter: Inhalt folgt in Stufe 2",
+      "gebaut": false,
+      "weg": "sbz"
     },
     {
       "nr": 10,
@@ -313,6 +375,21 @@
       "Seht euch an der Tafel die Bilanz der drei Prognosen an.",
       "Sprecht mit Dr. Imhof über Plumpes Fazit und seine Kritiker.",
       "Legt am Pult eure neuen Tipps in die Zeitkapsel."
+    ],
+    "s1": [
+      "Platzhalter: Station S1 „Trümmerstadt Berlin“ im Hörsaal ansehen."
+    ],
+    "s2": [
+      "Platzhalter: Station S2 „Land und Fabrik“ im Hörsaal ansehen."
+    ],
+    "s3": [
+      "Platzhalter: Station S3 „Tag X Ost“ im Hörsaal ansehen."
+    ],
+    "s4": [
+      "Platzhalter: Station S4 „Der Plan und die Norm“ im Hörsaal ansehen."
+    ],
+    "s5": [
+      "Platzhalter: Station S5 „Wer darf mitreden?“ im Hörsaal ansehen."
     ]
   },
   "infopunkte": [
@@ -744,6 +821,21 @@
       "titel": "Der „Butterkrieg“ 1933",
       "text": "So nennt man manchmal den Streit um den britischen Buttermarkt. Großbritannien war der wichtigste Käufer für Butter aus Dänemark und Neuseeland. Als die Preise in der Krise fielen, hatte Australien seine Währung schon billiger gemacht (etwa 25 Prozent Aufschlag). Neuseeland zog am 20. Januar 1933 nach: Für 100 englische Pfund gab es nun 125 neuseeländische (vorher 110). Dänemark setzte am 31. Januar 1933 die Krone auf 22,50 je englisches Pfund. Beide Länder lagen danach bei etwa 80 Prozent ihres alten Werts. So bekamen ihre Bauern für dieselbe Butter mehr eigenes Geld. Ob Dänemark nur auf Neuseeland reagierte, ist umstritten: Dänemark hatte zugleich ein innenpolitisches Reformpaket beschlossen. In Großbritannien stiegen die Butterimporte, und Butter wurde billiger. Wer dabei gewann, ist nicht sicher belegt; die Verbraucher in Großbritannien bekamen billigere Butter. Fachbegriff: Eine Politik, die einem Land auf Kosten seiner Handelspartner helfen soll, heißt „beggar-thy-neighbour policy“ (etwa: „Bring deinen Nachbarn an den Bettelstab“); ein Wettlauf der Abwertungen heißt „competitive devaluation“. Ob die Abwertungen der 1930er-Jahre den Nachbarn wirklich schadeten, ist in der Forschung umstritten.",
       "quelle": "Hansard 14.3.1933; Taranaki Daily News 20.1.1933 (Papers Past); Danmarks Nationalbank (Abildgren 2004); Kindleberger, Harvard Business Review 12 (1934); Hansard 28.6.1934 und 5.3.1936. Fachquellen sprechen von „competitive depreciation“ (Abwertungswettlauf); das Wort „Butterkrieg“ stammt aus einem Magazinartikel. Begriff: Encyclopaedia Britannica, „beggar-thy-neighbor policy“; Forschungsstand: Ljungberg, Cliometrica 18 (2024), 151–189, und Eichengreen/Sachs 1985."
+    },
+    {
+      "id": "p_leuschner",
+      "reiter": "personen",
+      "marke": "tatsache",
+      "titel": "Bruno Leuschner (1910–1965)",
+      "text": "Geboren in Rixdorf bei Berlin, seit 1931 in der KPD. Nach 1933 arbeitete er im Untergrund, wurde 1936 verhaftet und saß danach im Zuchthaus und in den Konzentrationslagern Sachsenhausen und Mauthausen, bis er 1945 befreit wurde. Danach leitete er die Wirtschaftsabteilungen von KPD und SED. Ab Juni 1947 arbeitete er in der Deutschen Wirtschaftskommission (DWK), ab März 1948 als stellvertretender Vorsitzender für Planung. Von 1952 bis 1961 leitete er die Staatliche Plankommission der DDR.",
+      "quelle": "Hermann Weber, „Leuschner, Bruno“, in: Neue Deutsche Biographie 14 (1985), S. 378 f."
+    },
+    {
+      "id": "d_spielregel_sbz",
+      "reiter": "dokumente",
+      "marke": "erfunden",
+      "titel": "Spielregel für den Weg SBZ",
+      "text": "Ihr spielt eine historische Person. Was Leuschner im Spiel sagt und entscheidet, ist erfunden, gestützt auf Dokumente der Zeit. Das Spiel stellt ihn weder als Vorbild noch als Täter dar: Ihr prüft seinen Weg. Was auf Karten mit der Marke „Tatsache“ steht, ist belegt."
     }
   ],
   "belege": [
@@ -2257,6 +2349,85 @@
         "Was steht wirklich in den Zahlen, und was wäre schon eine Erklärung?",
         "Für welches Gebiet gelten die Zahlen?"
       ]
+    }
+  },
+  "dreiWege": {
+    "wahl": {
+      "titel": "Welchen Weg geht ihr?",
+      "text": "1948 war nicht entschieden, welche Wirtschaftsordnung Deutschland bekommt. Ihr teilt euch auf: Eure Lehrkraft hat euch einen Weg zugeteilt. Ihr spielt ihn allein, eure Partnerin oder euer Partner spielt den anderen. Am Ende tauscht ihr eure Steckbriefe.",
+      "hinweis": "Wählt genau den Weg, den eure Lehrkraft euch genannt hat. Ihr könnt ihn danach nicht mehr wechseln.",
+      "wege": {
+        "west": {
+          "titel": "Weg West: Frankfurt am Main 1948",
+          "text": "Ihr seid Leonhard Miksch, Mitarbeiter Ludwig Erhards in der Verwaltung für Wirtschaft."
+        },
+        "sbz": {
+          "titel": "Weg SBZ: Berlin 1948",
+          "text": "Ihr seid Bruno Leuschner, Planer der Deutschen Wirtschaftskommission im Sowjetsektor."
+        }
+      }
+    },
+    "steckbrief": {
+      "auftrag": "Fasst euren Weg für eure Partnerin oder euren Partner zusammen. Schreibt zu jeder Frage mindestens einen Stichpunkt. Die Knöpfe geben Vorschläge, ihr könnt sie ändern.",
+      "vorschlaege": {
+        "west": {
+          "wollte": [
+            "CDU 1947: Kohle und Stahl der Allgemeinheit",
+            "SPD: Planung und Gemeinwirtschaft",
+            "Miksch und Erhard: Wettbewerb mit Regeln"
+          ],
+          "durfte": [
+            "Wirtschaftsrat und Landtage",
+            "Die Besatzungsmächte konnten Gesetze stoppen (NRW 1948)"
+          ]
+        },
+        "sbz": {
+          "wollte": [
+            "KPD 1945: Privateigentum erlaubt",
+            "SED 1948: Plan und Volkseigentum",
+            "CDU-Ost: weder Kapitalismus noch Kollektivismus"
+          ],
+          "durfte": [
+            "SMAD und SED",
+            "Wer widersprach, wurde abgesetzt (Hermes 1945, Kaiser 1947)"
+          ]
+        }
+      }
+    },
+    "tausch": {
+      "auftrag": "Tauscht jetzt eure Steckbriefe: Tippt auf „Meinen Steckbrief kopieren“ und schickt den Text eurer Partnerin oder eurem Partner (zum Beispiel über eine Mail an euch selbst oder ein geteiltes Dokument). Fügt dann deren Steckbrief hier ein.",
+      "einzel": "Eure Lehrkraft hat das Spiel ohne Partner eingestellt. Im Epilog bekommt ihr kurze Karten zum anderen Weg (sie folgen in Stufe 3 der Testversion).",
+      "nurEinfuegen": "Fügt den Steckbrief eurer Partnerin oder eures Partners ein.",
+      "gleicherWeg": "Achtung: Dieser Steckbrief stammt vom selben Weg wie eurer. Fragt eure Lehrkraft, wer eure Partnerin oder euer Partner ist.",
+      "keinSteckbrief": "In diesem Text steht kein Steckbrief. Euer Partner soll auf „Meinen Steckbrief kopieren“ tippen und den Text noch einmal schicken.",
+      "ohnePartner": "Ihr habt noch keinen Steckbrief eingelesen. Ohne ihn fehlt euch im Epilog der andere Weg. Ihr könnt ihn später über das Tagebuch oder die Lehrkraft einfügen."
+    }
+  },
+  "platzhalterSBZ": {
+    "s1": {
+      "knopf": "Station S1 ansehen",
+      "titel": "S1 Trümmerstadt Berlin (Juni 1948) – Platzhalter",
+      "text": "Hier entsteht in Stufe 2 die Station in der Berliner Straße im Sowjetsektor: Kartenstelle, Kartengruppen nach dem Verordnungsblatt von 1946, Tagesmengen vor der Blockade, Schwarzmarkt."
+    },
+    "s2": {
+      "knopf": "Station S2 ansehen",
+      "titel": "S2 Land und Fabrik (Akten 1945/46) – Platzhalter",
+      "text": "Hier entsteht in Stufe 2 die Aktenstation im Büro der Deutschen Wirtschaftskommission: KPD-Aufruf vom 11.6.1945, Bodenreform mit der Gegenstimme von Andreas Hermes, Zahlen-Detektiv zum Volksentscheid in Sachsen 1946."
+    },
+    "s3": {
+      "knopf": "Station S3 ansehen",
+      "titel": "S3 Tag X Ost (Juni/August 1948) – Platzhalter",
+      "text": "Hier entsteht in Stufe 2: Wandkalender Juni 1948, Kupons auf alte Scheine kleben (70 Mark Kopfquote), Vergleich mit Frankfurt, das Angebot der SMAD an West-Berliner im August 1948."
+    },
+    "s4": {
+      "knopf": "Station S4 ansehen",
+      "titel": "S4 Der Plan und die Norm (Juli–November 1948) – Platzhalter",
+      "text": "Hier entsteht in Stufe 2: Zweijahrplan, Hennecke-Rechnung (24,4 m³ bei 6,3 m³ Norm), Preisrätsel im ersten HO-Laden vom 15.11.1948, Gegenstimmen, Plan gegen Wirklichkeit (Lebensmittelkarten bis 1958)."
+    },
+    "s5": {
+      "knopf": "Station S5 ansehen",
+      "titel": "S5 Wer darf mitreden? (1945–1948) – Platzhalter",
+      "text": "Hier entsteht in Stufe 2: die CDU im Osten von Hermes über Kaiser bis Nuschke, Urabstimmung der Berliner SPD 1946, Bitterfelder Beschlüsse, der Gutachter Thomas Piketty. Danach geht es zurück in den Hörsaal."
     }
   }
 }

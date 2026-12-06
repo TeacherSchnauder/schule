@@ -850,3 +850,16 @@ details.kurz small { color: var(--tinte-weich); }
 /* Selbst geschriebene Notizen: fett und rot */
 .eintrag p.eigen-notiz { color: #a3271b; font-weight: 700; }
 .eigen-marke { font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase; color: #a3271b; border: 1px solid #a3271b; border-radius: 2px; padding: 0.05em 0.4em; margin-left: 0.5em; white-space: nowrap; font-family: var(--text, serif); }
+/* Drei Wege 1948: Weg-Wahl, Steckbrief, Austausch */
+.wegwahl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em; margin: 0.6em 0; }
+.wegknopf { display: flex; flex-direction: column; gap: 0.35em; text-align: left; padding: 0.9em 1em; min-height: 44px; border: 2px solid var(--tinte-weich); border-radius: 4px; background: var(--papier-hell); color: var(--tinte); font: inherit; cursor: pointer; }
+.wegknopf b { font-size: 1.05rem; }
+.wegknopf span { font-size: 0.92rem; color: var(--tinte-weich); }
+.wegknopf:hover, .wegknopf:focus-visible { border-color: var(--tinte); background: var(--papier-dunkel); }
+.steckfeld { margin: 0.7em 0; }
+.steckfeld > b { display: block; margin-bottom: 0.25em; }
+.steckfeld textarea { width: 100%; box-sizing: border-box; min-height: 3.2em; }
+.vorschlaege { display: flex; flex-wrap: wrap; gap: 0.3em; margin: 0.2em 0 0.35em; }
+.knopf.klein { font-size: 0.82rem; padding: 0.3em 0.7em; min-height: 36px; }
+pre.steckbrief { white-space: pre-wrap; font-family: var(--text, serif); font-size: 0.9rem; background: var(--papier-hell); border-left: 3px solid var(--tinte-weich); padding: 0.6em 0.8em; margin: 0.5em 0; user-select: text; -webkit-user-select: text; }
+@media (max-width: 640px) { .wegwahl { grid-template-columns: 1fr; } }

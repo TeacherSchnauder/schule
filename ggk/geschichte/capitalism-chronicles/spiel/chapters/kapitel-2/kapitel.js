@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { Pfad } from '../../engine/pfad.js';
 import { baueFigur } from '../../engine/figur.js';
 import { leseStandVon } from '../../engine/speicher.js';
-import { esc } from '../../ui/oberflaeche.js';
+import { el, esc } from '../../ui/oberflaeche.js';
 import { notiz, rechenblatt, zuordnung } from '../../ui/raetsel.js';
 import { vorhersageFestlegen, vorhersageAbgleich, vorhersageText } from '../../ui/vorhersage.js';
 import { verhoer, verhoerText } from '../../ui/verhoer.js';
@@ -22,6 +22,8 @@ import { FIG } from './figuren.js';
 import { stationenA } from './stationen/teil-a.js';
 import { stationenB } from './stationen/teil-b.js';
 import { stationW } from './stationen/wechselstube.js';
+import { stationenSBZ } from './stationen/teil-b-sbz.js';
+import { wegWahl, steckbriefFenster, tauschFenster, steckbriefZeilen, FRAGEN, WEGE } from './stationen/steckbrief.js';
 import { einfuegenFenster } from './stationen/einfuegen.js';
 import { stationEpilog } from './stationen/epilog.js';
 
@@ -30,7 +32,8 @@ export const REIHENFOLGE = ['a0', 'a1', 'a2', 'a3', 'w', 'h', 'b1', 'b2', 'b3', 
 
 // Zusätzliche Felder im Spielstand von Kapitel II
 export const standZusatz = () => ({
-  a0: 0, a1: 0, a2: 0, a3: 0, w: 0, h: 0, b1: 0, b2: 0, b3: 0, b4: 0, b5: 0, e: 0,
+  a0: 0, a1: 0, a2: 0, a3: 0, w: 0, h: 0, b1: 0, b2: 0, b3: 0, b4: 0, b5: 0, s1: 0, s2: 0, s3: 0, s4: 0, s5: 0, e: 0,
+  weg: null, steckbrief: null, partner: null, uhr: {},
   wo: 'hoersaal', innen: null,
   tippsKapitel1: null, tippsNeu: null, sim: {}, b5Aus: null,
   vorhersagen: {}, verhoere: {}, schalter: {}, tiefe2: {},
@@ -57,6 +60,10 @@ export function baueKapitel(spiel, ui, daten) {
   // Tiefe-Update: Bausteine, die die Lehrkraft abschalten kann (Vorgabe in inhalte.json → kapitel.tiefe)
   const tiefeAktiv = (n) => { const s = st().schalter || {}; return n in s ? s[n] : daten.kapitel.tiefe?.[n] !== false; };
   const ablage = (n) => { st()[n] ??= {}; return st()[n]; };
+  // Drei Wege 1948: Teil b) verzweigt nach der Weg-Wahl im Hörsaal (fehlt sie, gilt der Weg West)
+  const WEG_IDS = { west: ['b1', 'b2', 'b3', 'b4', 'b5'], sbz: ['s1', 's2', 's3', 's4', 's5'] };
+  const ALLE_IDS = ['a0', 'a1', 'a2', 'a3', 'w', 'h', ...WEG_IDS.west, ...WEG_IDS.sbz, 'e'];
+  const reihenfolge = () => ['a0', 'a1', 'a2', 'a3', 'w', 'h', ...WEG_IDS[st().weg === 'sbz' ? 'sbz' : 'west'], 'e'];
 
   const welt = {
     pfade: { a: new Pfad([[0, 0], [0, -10]]) },   // Kapitel II hat keine Schienenstrecke; überall wird frei gegangen
@@ -125,6 +132,12 @@ export function baueKapitel(spiel, ui, daten) {
     } else if (z.w < stationen.w.schritte.length) {
       hoersaal.zeigeLeinwand([['London, Januar 1933', 'h'], ['Teil b) beginnt mit einem Umweg', 't'], ['Butter, Pfund und Kronen', 't'], ['', 't'], ['Danach: Frankfurt 1948', 't']]);
       hoersaal.zeigeTafel([['Wer macht die Regeln fürs Geld?', 'h'], ['Neuseeland: Pfund', 't'], ['Dänemark: Krone', 't'], ['Großbritannien: Pfund Sterling', 't']]);
+    } else if (!z.weg && z.e === 0 && z.h < stationen.h.schritte.length) {
+      hoersaal.zeigeLeinwand([['1948: Zwei Wege', 'h'], ['Frankfurt: Leonhard Miksch', 't'], ['Berlin: Bruno Leuschner', 't'], ['', 't'], ['Ihr teilt euch auf.', 't']]);
+      hoersaal.zeigeTafel([['Wer setzt der Macht Grenzen?', 'h'], ['Plumpe:', 't'], ['  Die Politik muss den Rahmen sichern.', 't'], ['Aber welcher Rahmen?', 't']]);
+    } else if (z.weg === 'sbz' && z.e === 0 && z.s5 < stationen.s5.schritte.length) {
+      hoersaal.zeigeLeinwand([['Berlin, Sowjetsektor, 1948', 'h'], ['Teil b) Weg SBZ', 't'], ['Eure Rolle: Bruno Leuschner (1910–1965)', 't'], ['Planer der Deutschen', 't'], ['Wirtschaftskommission (DWK)', 't']]);
+      hoersaal.zeigeTafel([['Wer setzt der Macht Grenzen?', 'h'], ['Wer wollte was?', 't'], ['Wer durfte entscheiden?', 't'], ['Was wurde daraus?', 't'], ['Welche Gegenstimme gab es?', 't']]);
     } else if (z.e === 0 && z.b4 < stationen.b4.schritte.length) {
       hoersaal.zeigeLeinwand([['Frankfurt am Main, 1948', 'h'], ['Teil b) The Architects of Prosperity', 't'], ['Eure Rolle: Leonhard Miksch (1901–1950)', 't'], ['Volkswirt, Schüler Walter Euckens,', 't'], ['Mitarbeiter Ludwig Erhards', 't']]);
       hoersaal.zeigeTafel([['Wer setzt der Macht Grenzen?', 'h'], ['Plumpe:', 't'], ['  Die Politik muss den Rahmen sichern.', 't'], ['Freiburger Schule:', 't'], ['  So sieht dieser Rahmen aus.', 't']]);
@@ -244,13 +257,29 @@ export function baueKapitel(spiel, ui, daten) {
     },
     reise: (von, bis, ort, ziel, innen = null) => zeitreise(ui, { von, bis, ort }, async () => { geh(ziel, innen); spiel.sichere(); }),
     fund(id) { ui.schalteFrei(id); },
+    wegWahl: () => wegWahl(ui, daten.dreiWege.wahl),
+    // Steckbrief am Ende des Wegs und Austausch mit dem Partner (am Anfang des Epilogs)
+    async steckbriefRunde() {
+      const z = st(), weg = z.weg === 'sbz' ? 'sbz' : 'west';
+      if (!z.steckbrief?.felder) {
+        const v = daten.tiefe.vorhersage_b3, vh = z.vorhersagen?.[v.id];
+        const vorhersage = weg === 'west' && vh?.wert ? vorhersageText(v, vh) : '';
+        const funde = daten.stationen.filter((d) => WEG_IDS[weg].includes(d.id) && z.funde.includes(d.nr)).map((d) => `Station ${d.roemisch} (${d.name}): ${d.fund}`);
+        const e = await steckbriefFenster(ui, { weg, def: daten.dreiWege.steckbrief, alt: {}, vorschlaege: daten.dreiWege.steckbrief.vorschlaege[weg], funde, vorhersage });
+        if (!e) return false;
+        z.steckbrief = { weg, felder: e.felder, vorhersage, funde };
+        z.weg = weg; spiel.sichere();
+      }
+      if (!z.partner) { await tauschFenster(ui, { st, def: daten.dreiWege.tausch, einzel: tiefeAktiv('einzel') }); spiel.sichere(); }
+      return true;
+    },
   };
 
   // ------------------------------------------------------------ Stationen und Ablauf
   const stationen = {};
-  for (const s of [...stationenA(k), stationW(k), ...stationenB(k), stationEpilog(k)]) stationen[s.id] = s;
+  for (const s of [...stationenA(k), stationW(k), ...stationenB(k), ...stationenSBZ(k), stationEpilog(k)]) stationen[s.id] = s;
   const fertig = (id) => st()[id] >= stationen[id].schritte.length || (id === 'b5' && !b5Aktiv());
-  const aktuell = () => { const id = REIHENFOLGE.find((x) => !fertig(x)); return id ? stationen[id] : null; };
+  const aktuell = () => { const id = reihenfolge().find((x) => !fertig(x)); return id ? stationen[id] : null; };
   const TUER = { strasse: () => strasse.punkte.haustuer, wohnung: () => wohnung.punkte.tuer, frankfurt: () => frankfurt.punkte.buero, buero: () => buero.punkte.tuer };
   function aktualisiere() {
     const s = aktuell();
@@ -323,20 +352,27 @@ export function baueKapitel(spiel, ui, daten) {
     return aus;
   };
 
+  ui.stationFilter = (s) => reihenfolge().includes(s.id);
   // Zeitleiste statt Stadtplan
   ui.planFn = () => {
     const a = aktuell();
-    return `<div class="zeitleiste">${daten.stationen.map((s) => `<div class="zl ${st().funde.includes(s.nr) ? 'fertig' : ''} ${a && a.id === s.id ? 'jetzt' : ''}"><b>${esc(s.zeit)}</b><span>${esc(s.roemisch)} ${esc(s.name)}</span></div>`).join('')}</div>`;
+    const r = reihenfolge();
+    return `<div class="zeitleiste">${daten.stationen.filter((s) => r.includes(s.id)).map((s) => `<div class="zl ${st().funde.includes(s.nr) ? 'fertig' : ''} ${a && a.id === s.id ? 'jetzt' : ''}"><b>${esc(s.zeit)}</b><span>${esc(s.roemisch)} ${esc(s.name)}</span></div>`).join('')}</div>`;
   };
 
   // Lehrkraft: Sprung zu einer Station; alles davor gilt als erledigt
-  const START = { a0: ['hoersaal'], a1: ['s1863'], a2: ['s1910'], a3: ['s1930'], w: ['hoersaal'], h: ['hoersaal'], b1: ['fMaerz'], b2: ['fJuni', 'buero'], b3: ['fJuni', 'buero'], b4: ['fNov'], b5: ['fNov', 'buero'], e: ['hoersaal'] };
+  const START = { a0: ['hoersaal'], a1: ['s1863'], a2: ['s1910'], a3: ['s1930'], w: ['hoersaal'], h: ['hoersaal'], b1: ['fMaerz'], b2: ['fJuni', 'buero'], b3: ['fJuni', 'buero'], b4: ['fNov'], b5: ['fNov', 'buero'], s1: ['hoersaal'], s2: ['hoersaal'], s3: ['hoersaal'], s4: ['hoersaal'], s5: ['hoersaal'], e: ['hoersaal'] };
   // ohneTipps: Schüler beginnen Teil b) auf einem neuen Gerät; dann keine Beispiel-Tipps eintragen
   const sprung = (id, { ohneTipps = false } = {}) => async () => {
     spiel.sperre(); await ui.blende(true);
-    const z = st(), n = REIHENFOLGE.indexOf(id);
-    REIHENFOLGE.forEach((x, i) => { z[x] = i < n ? stationen[x].schritte.length : 0; });
-    z.funde = daten.stationen.filter((d) => REIHENFOLGE.indexOf(d.id) < n).map((d) => d.nr);
+    const z = st();
+    if (WEG_IDS.sbz.includes(id)) z.weg = 'sbz';
+    else if (WEG_IDS.west.includes(id)) z.weg = 'west';
+    else if (id !== 'e') z.weg = null;   // Sprung vor die Weg-Wahl: neu wählen
+    const r = reihenfolge(), n = r.indexOf(id);
+    ALLE_IDS.forEach((x) => { z[x] = r.includes(x) && r.indexOf(x) < n ? stationen[x].schritte.length : 0; });
+    z.funde = daten.stationen.filter((d) => r.includes(d.id) && r.indexOf(d.id) < n).map((d) => d.nr);
+    if (id !== 'e') { z.steckbrief = null; z.partner = null; }
     if (!z.tippsKapitel1 && !ohneTipps) z.tippsKapitel1 = { p1: 'ja', p2: 'teils', p3: 'nein' };
     if (n > 0 && !z.belege.includes('beleg_buch')) z.belege.push('beleg_tipps', 'beleg_buch');
     buero.zeige(id === 'b4' || id === 'b5' ? [] : []);
@@ -344,15 +380,45 @@ export function baueKapitel(spiel, ui, daten) {
     ui.setzeSiegel(); spiel.sichere();
     await ui.blende(false); spiel.entsperre();
   };
-  const NAMEN = { h: 'Zwischenhalt: Rollenwechsel', w: 'Teil b) Start: Wechselstube London 1933' };
+  const NAMEN = { h: 'Zwischenhalt: Rollenwechsel und Weg-Wahl', w: 'Teil b) Start: Wechselstube London 1933' };
+  const wegName = (id) => (WEG_IDS.west.includes(id) ? 'West · ' : WEG_IDS.sbz.includes(id) ? 'SBZ · ' : '');
+  // Stationsuhr: misst lokal die aktive Zeit je Station (Pausen über 10 Minuten zählen nicht)
+  let letzteAktion = Date.now(), ticks = 0;
+  for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, () => { letzteAktion = Date.now(); }, { passive: true });
+  setInterval(() => {
+    if (!tiefeAktiv('uhr') || spiel.zustand !== 'spiel' || document.hidden || Date.now() - letzteAktion > 600000) return;
+    const s = aktuell(); if (!s) return;
+    const u = (st().uhr ??= {}), e = (u[s.id] ??= { sek: 0, von: Date.now() });
+    e.sek += 15; e.bis = Date.now();
+    if (++ticks % 4 === 0) spiel.sichere();
+  }, 15000);
+  const uhrFenster = () => new Promise((fertig) => {
+    const u = st().uhr || {}, zeilen = ALLE_IDS.filter((id) => u[id]?.sek).map((id) => {
+      const d = daten.stationen.find((x) => x.id === id), name = NAMEN[id] || `${d.roemisch}: ${d.name}`;
+      return [`${wegName(id)}${name}`, Math.round(u[id].sek / 60)];
+    });
+    const summe = zeilen.reduce((a, x) => a + x[1], 0);
+    const f = ui.fenster({ titel: 'Stationsuhr (nur für die Lehrkraft)', klasse: 'breit', beiSchliessen: () => fertig() });
+    f.inhalt.innerHTML = `<p class="klein">Aktive Spielzeit je Station auf diesem Gerät, in Minuten. Gezählt wird, solange das Spiel sichtbar ist und in den letzten 10 Minuten eine Eingabe kam. Die Zeit bis zum Erreichen einer Station zählt zu dieser Station.</p>` +
+      (zeilen.length ? `<div class="tabelle"><table><thead><tr><th>Station</th><th>Minuten</th></tr></thead><tbody>${zeilen.map(([n, m]) => `<tr><td>${esc(n)}</td><td>${m}</td></tr>`).join('')}<tr><td><b>Summe</b></td><td><b>${summe}</b></td></tr></tbody></table></div>` : '<p>Noch keine Zeiten gemessen.</p>');
+    const kop = el('button', 'knopf still', 'Zeiten kopieren');
+    kop.addEventListener('click', () => ui.kopiere(['STATIONSUHR KAPITEL II', ...zeilen.map(([n, m]) => `${n}: ${m} min`), `Summe: ${summe} min`].join('\n'), kop));
+    const ok = el('button', 'knopf', 'Schließen'); ok.addEventListener('click', () => f.schliessen());
+    f.fuss.append(kop, ok);
+  });
+
   ui.lehrkraft = {
     spruenge: [
-      ...REIHENFOLGE.map((id) => ({ name: NAMEN[id] || (() => { const d = daten.stationen.find((x) => x.id === id); return `${d.roemisch}: ${d.name}`; })(), tu: sprung(id) })),
+      ...ALLE_IDS.map((id) => ({ name: wegName(id) + (NAMEN[id] || (() => { const d = daten.stationen.find((x) => x.id === id); return `${d.roemisch}: ${d.name}`; })()), tu: sprung(id) })),
+      { name: 'Steckbrief des Partners einfügen', tu: async () => { spiel.sperre(); await tauschFenster(ui, { st, def: daten.dreiWege.tausch, nurEinfuegen: true }); spiel.entsperre(); spiel.sichere(); } },
+      { name: 'Stationsuhr anzeigen', tu: async () => { spiel.sperre(); await uhrFenster(); spiel.entsperre(); } },
       { name: 'Notizen aus Teil a) einfügen', tu: async () => { spiel.sperre(); await einfuegenFenster(ui, daten, st, { titel: 'Notizen aus Teil a) einfügen' }); spiel.entsperre(); ui.setzeSiegel(); aktualisiere(); spiel.sichere(); } },
       // Nur für die Lehrkraft (z. B. schnelle Gruppen): Spielstand sichern, dann Kapitel III öffnen
       { name: 'Kapitel III öffnen', tu: () => { spiel.sichere(); window.location.href = new URL('kapitel-3.html', window.location.href).href; } },
     ],
     schalter: [
+      ...[['wegKurz', 'Weg kurz (Drei Wege 1948, wirkt ab Stufe 2)'], ['einzel', 'Einzelspieler: ohne Partner-Steckbrief'], ['uhr', 'Stationsuhr misst']]
+        .map(([n, name]) => ({ name, an: () => tiefeAktiv(n), tu: () => { st().schalter = { ...(st().schalter || {}), [n]: !tiefeAktiv(n) }; spiel.sichere(); } })),
       { name: 'Station B5 (Kartellfall) spielen', an: () => b5Aktiv(), tu: () => { st().b5Aus = b5Aktiv(); spiel.sichere(); aktualisiere(); } },
       ...[['minuten', 'Arbeitsminuten bauen (Station A2)'], ['vorhersage', 'Vorhersage Schaufenster (Station B3)'], ['verhoer', 'Verhör mit Herrn Roth (Station B3)']]
         .map(([n, name]) => ({ name, an: () => tiefeAktiv(n), tu: () => { st().schalter = { ...(st().schalter || {}), [n]: !tiefeAktiv(n) }; spiel.sichere(); } })),
@@ -366,6 +432,9 @@ export function baueKapitel(spiel, ui, daten) {
     if (s.vorhersagen?.[v.id]?.wert) z.push('', 'VORHERSAGE', '- ' + vorhersageText(v, s.vorhersagen[v.id]));
     z.push(...verhoerText(vh, s.verhoere?.[vh.id]));
     z.push(...arbeitsminutenText(daten.g1, s.g1));
+    // Steckbriefe (Drei Wege 1948): eigener zuerst, die vier Antworten sind selbst geschrieben (rot und fett)
+    if (s.steckbrief?.felder) { z.push(''); for (const zeile of steckbriefZeilen(s.steckbrief)) z.push(FRAGEN.some(([, f]) => zeile.startsWith(f + ':')) ? { text: zeile, eigen: true } : zeile); }
+    if (s.partner?.felder) z.push('', ...steckbriefZeilen(s.partner));
     return z;
   };
 
@@ -388,7 +457,7 @@ export function baueKapitel(spiel, ui, daten) {
     async beginne(wahl) {
       // Teil b) direkt beginnen (zweite Doppelstunde, z. B. auf einem anderen Gerät): Start im Hörsaal beim Rollenwechsel
       if (wahl === 'teilB') {
-        if (REIHENFOLGE.slice(REIHENFOLGE.indexOf('w')).some((x) => (st()[x] || 0) > 0)) return this.beginne('weiter');
+        if (ALLE_IDS.slice(ALLE_IDS.indexOf('w')).some((x) => (st()[x] || 0) > 0)) return this.beginne('weiter');
         const teilAHier = (st().a3 || 0) >= stationen.a3.schritte.length;   // Teil a) auf diesem Gerät fertig gespielt?
         ui.blendeTitel();
         spiel.zustand = 'spiel';

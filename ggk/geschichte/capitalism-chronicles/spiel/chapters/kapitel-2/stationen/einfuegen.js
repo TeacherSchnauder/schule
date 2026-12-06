@@ -9,7 +9,7 @@ export function uebernimmNotizen(text, daten, st) {
   if (!/CAPITALISM CHRONICLES\s*[–-]\s*Kapitel\s+II\b/i.test(t)) return null;
   const s = st();
   const notizKopf = Object.fromEntries(Object.entries(daten.notizTitel || {}).map(([k, v]) => [v.toUpperCase(), k]));
-  const feste = ['FUNDE', 'BELEGE', 'TIPPS 1845', 'TIPPS NEU', 'ENTSCHEIDUNGEN', 'VORHERSAGE', 'ARBEITSMINUTEN DER MUTTER (G1)'];
+  const feste = ['FUNDE', 'BELEGE', 'TIPPS 1845', 'TIPPS NEU', 'ENTSCHEIDUNGEN', 'VORHERSAGE', 'ARBEITSMINUTEN DER MUTTER (G1)', 'STECKBRIEF WEG WEST', 'STECKBRIEF WEG SBZ'];   // Steckbriefe liest nur der Austausch (steckbrief.js)
   const istKopf = (z) => notizKopf[z] || feste.includes(z) || z === stadtKopf || /^VERHÖR\b/.test(z);
   const stadtKopf = (daten.kapitel.reiterStadt || 'Stadt 1845').toUpperCase() + ', BEGRIFFE UND DOKUMENTE';
   const abschnitte = {};

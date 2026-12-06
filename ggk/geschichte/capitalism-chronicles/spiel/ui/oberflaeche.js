@@ -177,7 +177,8 @@ export class Oberflaeche {
   // ---------------------------------------------------------------- Spielanzeige
   setzeSiegel() {
     const funde = this.spiel.stand.funde;
-    this.siegelEl.innerHTML = this.daten.stationen.map((s) =>
+    // stationFilter: Kapitel mit Verzweigung (Kapitel II, Drei Wege 1948) zeigen nur die Stationen ihres Wegs
+    this.siegelEl.innerHTML = this.daten.stationen.filter((s) => !this.stationFilter || this.stationFilter(s)).map((s) =>
       `<i class="${funde.includes(s.nr) ? 'voll' : ''}" title="${esc(s.name)}">${s.roemisch}</i>`).join('');
   }
 
@@ -442,7 +443,8 @@ export class Oberflaeche {
     if (st.tippsKapitel1) z.push('', 'TIPPS 1845', tipps(st.tippsKapitel1));
     if (st.tippsNeu) z.push('', 'TIPPS NEU', tipps(st.tippsNeu));
     if (st.sim && Object.keys(st.sim).length) z.push('', 'ENTSCHEIDUNGEN', ...Object.entries(st.sim).map(([k, v]) => `${k}: ${[].concat(v).join(', ')}`));
-    if (this.notizenZusatz) z.push(...this.notizenZusatz());
+    // Zusatzzeilen: Text oder { text, eigen } (selbst Geschriebenes wird in der Word-Fassung rot und fett)
+    if (this.notizenZusatz) for (const x of this.notizenZusatz()) { if (x && typeof x === 'object') { z.push(x.text); if (x.eigen) eigen.add(z.length - 1); } else z.push(x); }
     const text = z.join('\n');
     // Zweite Fassung für Word und Co.: Selbstgeschriebenes fett und rot, Überschriften fett
     const html = '<div style="font-family:Georgia,serif;font-size:11pt">' + z.map((zeile, i) => {
