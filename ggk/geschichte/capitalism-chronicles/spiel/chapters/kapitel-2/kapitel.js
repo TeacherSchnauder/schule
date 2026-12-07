@@ -1,5 +1,6 @@
 // Kapitel II – Das Gutachten: Gewachsen oder gebaut?
 // Verbindet Szenen, Daten und Stationen mit dem Spielkern. Texte und Zahlen liegen in den JSON-Dateien dieses Ordners.
+import { balkenHtml } from '../../ui/schlange.js';
 import * as THREE from 'three';
 import { Pfad } from '../../engine/pfad.js';
 import { baueFigur } from '../../engine/figur.js';
@@ -18,6 +19,7 @@ import { baueStrasseA } from './welt-a.js';
 import { baueWohnung } from './wohnung.js';
 import { baueFrankfurt } from './welt-b.js';
 import { baueBuero } from './buero.js';
+import { baueBerlin, baueDWK } from './berlin.js';
 import { FIG } from './figuren.js';
 import { stationenA } from './stationen/teil-a.js';
 import { stationenB } from './stationen/teil-b.js';
@@ -45,16 +47,16 @@ export async function ladeDaten() {
     if (!r.ok) throw new Error(`${name} konnte nicht geladen werden (${r.status}).`);
     return r.json();
   };
-  const [inhalte, dialoge, simulationen, zitate, tiefe] = await Promise.all([lade('inhalte.json'), lade('dialoge.json'), lade('simulationen.json'), lade('zitate-plumpe.json'), lade('tiefe.json')]);
-  return { ...inhalte, dialoge, simulationen, zitate: pruefeZitate(zitate), tiefe };
+  const [inhalte, dialoge, simulationen, zitate, tiefe, sbz] = await Promise.all([lade('inhalte.json'), lade('dialoge.json'), lade('simulationen.json'), lade('zitate-plumpe.json'), lade('tiefe.json'), lade('sbz.json')]);
+  return { ...inhalte, dialoge, simulationen, zitate: pruefeZitate(zitate), tiefe, sbz };
 }
 
 export function baueKapitel(spiel, ui, daten) {
   spiel.ohneBegleiter = true;
-  const hoersaal = baueHoersaal(), strasse = baueStrasseA(), wohnung = baueWohnung(), frankfurt = baueFrankfurt(), buero = baueBuero(), london = baueLondon();
-  const szenen = { hoersaal, strasse, wohnung, frankfurt, buero, london };
+  const hoersaal = baueHoersaal(), strasse = baueStrasseA(), wohnung = baueWohnung(), frankfurt = baueFrankfurt(), buero = baueBuero(), london = baueLondon(), berlin = baueBerlin(), dwk = baueDWK();
+  const szenen = { hoersaal, strasse, wohnung, frankfurt, buero, london, berlin, dwk };
   // Musik je Raum und Zeit: Straße nach Jahr, Frankfurt nach Zeitschicht
-  spiel.musikSchluessel = (name) => name === 'strasse' ? `strasse-${strasse.jahr}` : name === 'frankfurt' ? `frankfurt-${frankfurt.schicht}` : name;
+  spiel.musikSchluessel = (name) => name === 'strasse' ? `strasse-${strasse.jahr}` : name === 'frankfurt' ? `frankfurt-${frankfurt.schicht}` : name === 'berlin' ? `berlin-${berlin.schicht}` : name;
   const st = () => spiel.stand;
   const b5Aktiv = () => (st().b5Aus === null ? daten.kapitel.b5Aktiv !== false : !st().b5Aus);
   // Tiefe-Update: Bausteine, die die Lehrkraft abschalten kann (Vorgabe in inhalte.json → kapitel.tiefe)
@@ -75,6 +77,8 @@ export function baueKapitel(spiel, ui, daten) {
       frankfurt: { szene: frankfurt.szene, sonne: frankfurt.sonne, folgeSonne: frankfurt.folgeSonne },
       buero: { szene: buero.szene, get sonne() { return buero.sonne; } },
       london: { szene: london.szene, get sonne() { return london.sonne; } },
+      berlin: { szene: berlin.szene, sonne: berlin.sonne, folgeSonne: berlin.folgeSonne },
+      dwk: { szene: dwk.szene, get sonne() { return dwk.sonne; } },
     },
     bereiche: {
       hoersaal: { flaechen: [hoersaal.flaeche], hindernisse: hoersaal.hindernisse, kamera: { abstand: 5.4, grenzen: hoersaal.grenzen } },
@@ -83,6 +87,8 @@ export function baueKapitel(spiel, ui, daten) {
       frankfurt: { flaechen: frankfurt.flaechen, hindernisse: frankfurt.hindernisse, dynamisch: frankfurt.leute, kamera: { abstand: 6.6, grenzen: frankfurt.grenzen } },
       buero: { flaechen: [buero.flaeche], hindernisse: buero.hindernisse, kamera: { abstand: 4.6, grenzen: buero.grenzen } },
       london: { flaechen: [london.flaeche], hindernisse: london.hindernisse, kamera: { abstand: 5.0, grenzen: london.grenzen } },
+      berlin: { flaechen: berlin.flaechen, hindernisse: berlin.hindernisse, dynamisch: berlin.leute, kamera: { abstand: 6.6, grenzen: berlin.grenzen } },
+      dwk: { flaechen: [dwk.flaeche], hindernisse: dwk.hindernisse, kamera: { abstand: 4.4, grenzen: dwk.grenzen } },
     },
     titelKamera: { pos: new THREE.Vector3(5.5, 4.6, 5.5), ziel: new THREE.Vector3(-1, 1.6, -5), fokus: new THREE.Vector3(0, 0, 0) },
     update(dt, t, sp) { szenen[sp.szeneName].update(dt, t, sp); },
@@ -98,6 +104,8 @@ export function baueKapitel(spiel, ui, daten) {
     fMaerz: { szene: 'frankfurt', figur: 'miksch', schicht: 'maerz', pos: frankfurt.punkte.start },
     fJuni: { szene: 'frankfurt', figur: 'miksch', schicht: 'juni', pos: frankfurt.punkte.start },
     fNov: { szene: 'frankfurt', figur: 'miksch', schicht: 'november', pos: frankfurt.punkte.start },
+    bJuni: { szene: 'berlin', figur: 'leuschner', bschicht: 'juni', pos: berlin.punkte.start },
+    bNov: { szene: 'berlin', figur: 'leuschner', bschicht: 'november', pos: berlin.punkte.start },
   };
   let figurName = null;
   const setzeFigur = (name) => { if (figurName !== name) { spiel.wechsleFigur(FIG[name]); figurName = name; } };
@@ -106,6 +114,7 @@ export function baueKapitel(spiel, ui, daten) {
     st().wo = ORTE[key] ? key : 'hoersaal'; st().innen = innen;
     if (o.jahr) { strasse.setze(o.jahr); wohnung.setze(o.jahr); }
     if (o.schicht) { frankfurt.setze(o.schicht); if (o.schicht === 'juni' && st().b3 < 1) frankfurt.setzeLaeden(0); }
+    if (o.bschicht) berlin.setze(o.bschicht);
     if (o.szene === 'hoersaal') zeigeHoersaal();
     setzeFigur(o.figur);
     if (innen) {
@@ -116,9 +125,11 @@ export function baueKapitel(spiel, ui, daten) {
   };
   const hinein = async (raum) => { const r = szenen[raum]; await spiel.wechsleSzene(raum, raum, r.punkte.eintritt.x, r.punkte.eintritt.z, PI); st().innen = raum; spiel.sichere(); aktualisiere(); };
   const hinaus = async () => {
-    const aussen = spiel.szeneName === 'wohnung' ? ['strasse', strasse.punkte.haustuer] : ['frankfurt', frankfurt.punkte.buero];
+    const aussen = spiel.szeneName === 'wohnung' ? ['strasse', strasse.punkte.haustuer] : spiel.szeneName === 'dwk' ? ['berlin', berlin.punkte.dwk] : ['frankfurt', frankfurt.punkte.buero];
     const s = aussen[0] === 'strasse' ? -1 : 1;
-    await spiel.wechsleSzene(aussen[0], aussen[0], aussen[1].x + s * 1.1, aussen[1].z, s * PI / 2);
+    // Berlin: Blick die Straße hinunter, sonst stünde die Kamera im Gebäude der DWK
+    if (aussen[0] === 'berlin') await spiel.wechsleSzene('berlin', 'berlin', aussen[1].x + 1.6, aussen[1].z, PI);
+    else await spiel.wechsleSzene(aussen[0], aussen[0], aussen[1].x + s * 1.1, aussen[1].z, s * PI / 2);
     st().innen = null; spiel.sichere(); aktualisiere();
   };
 
@@ -152,13 +163,14 @@ export function baueKapitel(spiel, ui, daten) {
   const eintrag = (id) => daten.tagebuch.find((x) => x.id === id);
   let station2 = null;
   const k = {
-    spiel, ui, daten, st, szenen, geh, hinein, FIG, b5Aktiv, zeigeHoersaal, tippText, leseStandVon,
+    spiel, ui, daten, st, szenen, geh, hinein, FIG, b5Aktiv, zeigeHoersaal, tippText, leseStandVon, ablage,
+    wegKurz: () => tiefeAktiv('wegKurz'),
     figur: () => figurName,
     sag: (id) => ui.dialog(daten.dialoge[id]),
     // Karte aus dem Tagebuch zeigen und freischalten
     zeige: async (id) => {
       const e = eintrag(id), neu = !st().tagebuch.includes(id);
-      await ui.karte({ titel: e.titel, marke: e.marke, text: e.text, sichten: e.sichten, grafik: e.grafik, quelle: e.quelle, klasse: e.grafik ? 'breit' : '', knopf: neu ? 'Ins Tagebuch' : 'Weiter' });
+      await ui.karte({ titel: e.titel, marke: e.marke, text: e.text, sichten: e.sichten, grafik: e.grafik, tabelle: e.tabelle, kurz: e.kurz, foto: e.foto, quelle: e.quelle, klasse: e.grafik || e.tabelle || e.foto ? 'breit' : '', knopf: neu ? 'Ins Tagebuch' : 'Weiter' });
       ui.schalteFrei(id);
     },
     zitat: async (id) => {
@@ -263,7 +275,9 @@ export function baueKapitel(spiel, ui, daten) {
       const z = st(), weg = z.weg === 'sbz' ? 'sbz' : 'west';
       if (!z.steckbrief?.felder) {
         const v = daten.tiefe.vorhersage_b3, vh = z.vorhersagen?.[v.id];
-        const vorhersage = weg === 'west' && vh?.wert ? vorhersageText(v, vh) : '';
+        // Weg SBZ: beide Festlegungen ohne Wertung (KPD 1945, Entscheidung August 1948)
+        const sbzV = () => ['vh_kpd', 'vh_smad'].map((n) => { const d = daten.sbz[n], a = z.vorhersagen?.[d.id]; return a?.wert ? `${d.titel.replace(/^S\d: /, '')} ${d.karten.find((x) => x.id === a.wert)?.text || ''}` : ''; }).filter(Boolean).join(' · ');
+        const vorhersage = weg === 'west' ? (vh?.wert ? vorhersageText(v, vh) : '') : sbzV();
         const funde = daten.stationen.filter((d) => WEG_IDS[weg].includes(d.id) && z.funde.includes(d.nr)).map((d) => `Station ${d.roemisch} (${d.name}): ${d.fund}`);
         const e = await steckbriefFenster(ui, { weg, def: daten.dreiWege.steckbrief, alt: {}, vorschlaege: daten.dreiWege.steckbrief.vorschlaege[weg], funde, vorhersage });
         if (!e) return false;
@@ -280,7 +294,7 @@ export function baueKapitel(spiel, ui, daten) {
   for (const s of [...stationenA(k), stationW(k), ...stationenB(k), ...stationenSBZ(k), stationEpilog(k)]) stationen[s.id] = s;
   const fertig = (id) => st()[id] >= stationen[id].schritte.length || (id === 'b5' && !b5Aktiv());
   const aktuell = () => { const id = reihenfolge().find((x) => !fertig(x)); return id ? stationen[id] : null; };
-  const TUER = { strasse: () => strasse.punkte.haustuer, wohnung: () => wohnung.punkte.tuer, frankfurt: () => frankfurt.punkte.buero, buero: () => buero.punkte.tuer };
+  const TUER = { strasse: () => strasse.punkte.haustuer, wohnung: () => wohnung.punkte.tuer, frankfurt: () => frankfurt.punkte.buero, buero: () => buero.punkte.tuer, berlin: () => berlin.punkte.dwk, dwk: () => dwk.punkte.tuer };
   function aktualisiere() {
     const s = aktuell();
     if (!s) { spiel.setzeZiel('Kapitel II ist abgeschlossen. Eure Notizen findet ihr im Tagebuch.'); return; }
@@ -361,7 +375,7 @@ export function baueKapitel(spiel, ui, daten) {
   };
 
   // Lehrkraft: Sprung zu einer Station; alles davor gilt als erledigt
-  const START = { a0: ['hoersaal'], a1: ['s1863'], a2: ['s1910'], a3: ['s1930'], w: ['hoersaal'], h: ['hoersaal'], b1: ['fMaerz'], b2: ['fJuni', 'buero'], b3: ['fJuni', 'buero'], b4: ['fNov'], b5: ['fNov', 'buero'], s1: ['hoersaal'], s2: ['hoersaal'], s3: ['hoersaal'], s4: ['hoersaal'], s5: ['hoersaal'], e: ['hoersaal'] };
+  const START = { a0: ['hoersaal'], a1: ['s1863'], a2: ['s1910'], a3: ['s1930'], w: ['hoersaal'], h: ['hoersaal'], b1: ['fMaerz'], b2: ['fJuni', 'buero'], b3: ['fJuni', 'buero'], b4: ['fNov'], b5: ['fNov', 'buero'], s1: ['bJuni'], s2: ['bJuni', 'dwk'], s3: ['bJuni', 'dwk'], s4: ['bNov', 'dwk'], s5: ['bNov'], e: ['hoersaal'] };
   // ohneTipps: Schüler beginnen Teil b) auf einem neuen Gerät; dann keine Beispiel-Tipps eintragen
   const sprung = (id, { ohneTipps = false } = {}) => async () => {
     spiel.sperre(); await ui.blende(true);
@@ -417,7 +431,7 @@ export function baueKapitel(spiel, ui, daten) {
       { name: 'Kapitel III öffnen', tu: () => { spiel.sichere(); window.location.href = new URL('kapitel-3.html', window.location.href).href; } },
     ],
     schalter: [
-      ...[['wegKurz', 'Weg kurz (Drei Wege 1948, wirkt ab Stufe 2)'], ['einzel', 'Einzelspieler: ohne Partner-Steckbrief'], ['uhr', 'Stationsuhr misst']]
+      ...[['wegKurz', 'Weg kurz (Drei Wege 1948: Zusatzkarten im Weg SBZ aus)'], ['einzel', 'Einzelspieler: ohne Partner-Steckbrief'], ['uhr', 'Stationsuhr misst']]
         .map(([n, name]) => ({ name, an: () => tiefeAktiv(n), tu: () => { st().schalter = { ...(st().schalter || {}), [n]: !tiefeAktiv(n) }; spiel.sichere(); } })),
       { name: 'Station B5 (Kartellfall) spielen', an: () => b5Aktiv(), tu: () => { st().b5Aus = b5Aktiv(); spiel.sichere(); aktualisiere(); } },
       ...[['minuten', 'Arbeitsminuten bauen (Station A2)'], ['vorhersage', 'Vorhersage Schaufenster (Station B3)'], ['verhoer', 'Verhör mit Herrn Roth (Station B3)']]
@@ -425,7 +439,7 @@ export function baueKapitel(spiel, ui, daten) {
     ],
   };
   // Grafiken in Tagebuchkarten (d_minuten): Hantel-Diagramm mit den eigenen Werten der Gruppe
-  ui.grafikHtml = (name) => (name === 'minuten' ? hantelHtml(daten.g1, st().g1?.schaetzungen || {}, st().g1?.eingaben?.d ?? null) : '');
+  ui.grafikHtml = (name) => (typeof name === 'object' ? balkenHtml(name) : name === 'minuten' ? hantelHtml(daten.g1, st().g1?.schaetzungen || {}, st().g1?.eingaben?.d ?? null) : '');
   // Vorhersage und Verhör für „Notizen kopieren“
   ui.notizenZusatz = () => {
     const s = st(), z = [], v = daten.tiefe.vorhersage_b3, vh = daten.tiefe.verhoer_b3;
@@ -444,11 +458,14 @@ export function baueKapitel(spiel, ui, daten) {
     bereite() {
       ui.siegelEl.classList.add('viele');
       ui.portraits = portraits();
+      ui.portraits.leuschnerE = ui.portraits.leuschner;   // gleiche Figur, Spieltext gekennzeichnet
       registriereStationen(); registriereInfos();
       tuer('t_haus', 'strasse', strasse.punkte.haustuer, 'In die Wohnung gehen', () => hinein('wohnung'));
       tuer('t_wohnung', 'wohnung', wohnung.punkte.tuer, 'Hinaus auf die Straße', hinaus);
       tuer('t_amt', 'frankfurt', frankfurt.punkte.buero, 'In die Verwaltung gehen', () => hinein('buero'));
       tuer('t_buero', 'buero', buero.punkte.tuer, 'Hinaus auf die Straße', hinaus);
+      tuer('t_dwk', 'berlin', berlin.punkte.dwk, 'In die Wirtschaftskommission gehen', () => hinein('dwk'));
+      tuer('t_dwk_aus', 'dwk', dwk.punkte.tuer, 'Hinaus auf die Straße', hinaus);
       spiel.aktiviereSzene('hoersaal');
       setzeFigur('lena');
       spiel.inBereich('hoersaal', hoersaal.punkte.eintritt.x, hoersaal.punkte.eintritt.z, PI);

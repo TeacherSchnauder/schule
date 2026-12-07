@@ -8,6 +8,13 @@ export const FIG = {
   // Spielfigur Teil b)
   miksch: { groesse: 1.76, breite: 0.98, rock: 0x5a5a58, hose: 0x4a4a48, weste: 0x4a4a48, hemd: 0xe6e0d0, halstuch: 0x3a2f2a, haar: 0x3a2c22, hut: 'filzhut', brille: true, seed: 75 },
   // Weg SBZ (Drei Wege 1948): Bruno Leuschner, Planer der Deutschen Wirtschaftskommission
+  // Weg SBZ, erfunden: Frau Lehmann (Kartenstelle), Herr Voigt (Redakteur der Neuen Zeit), Verkäuferin im HO-Laden
+  lehmann: { groesse: 1.62, breite: 0.94, rock: 0x6b6458, kleid: 0x5b5a50, tuch: 0x7a6a56, haar: 0x4a3a2c, kleidKurz: 0.3, seed: 94 },
+  voigt: { groesse: 1.78, breite: 0.95, rock: 0x3f4650, rockLang: true, hose: 0x3a3a38, hemd: 0xe6e0d0, krawatte: 0x2b3440, haar: 0x6b5a47, hut: 'filzhut', brille: true, seed: 95 },
+  polizist: { groesse: 1.8, breite: 0.98, rock: 0x2c3546, rockLang: true, hose: 0x2c3546, hut: 'kappe', hutFarbe: 0x232a38, haar: 0x4a3a2c, seed: 97 },
+  polizist2: { groesse: 1.76, breite: 1.0, rock: 0x2c3546, rockLang: true, hose: 0x2c3546, hut: 'kappe', hutFarbe: 0x232a38, haar: 0x6b5a47, seed: 98 },
+  polizist3: { groesse: 1.82, breite: 0.96, rock: 0x2c3546, rockLang: true, hose: 0x2c3546, hut: 'kappe', hutFarbe: 0x232a38, haar: 0x2e241c, seed: 99 },
+  verkaeuferin: { groesse: 1.64, breite: 0.92, rock: 0x4a4e58, kleid: 0x4a4e58, schuerze: 0xe4ddcc, haar: 0x2e241c, kleidKurz: 0.28, seed: 96 },
   leuschner: { groesse: 1.74, breite: 0.96, rock: 0x4a4438, rockLang: false, hose: 0x3e3a34, hemd: 0xe4ddcc, krawatte: 0x5a2e2a, haar: 0x2e241c, seed: 93 },
   // Hörsaal
   imhof: { groesse: 1.7, breite: 0.92, rock: 0x2f3a4a, rockLang: false, hose: 0x2a2c30, hemd: 0xe9e4d8, halstuch: 0xe9e4d8, haar: 0xa9a39a, brille: true, seed: 76 },

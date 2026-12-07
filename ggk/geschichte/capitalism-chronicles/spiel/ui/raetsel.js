@@ -109,7 +109,7 @@ export function rechenblatt(ui, { titel, angaben = [], fragen }) {
       const fr = fragen[i];
       const x = leseZahl(input.value);
       if (Number.isNaN(x)) { rueck.className = 'rueck falsch'; rueck.textContent = 'Tragt eine Zahl ein, zum Beispiel 4 oder 0,5.'; return; }
-      if (Math.abs(x - fr.loesung) < 1e-6) {
+      if (Math.abs(x - fr.loesung) <= (fr.toleranz || 1e-6)) {
         geloest = true;
         rueck.className = 'rueck richtig'; rueck.textContent = 'Richtig. ' + fr.weg;
         input.disabled = true; pruefen.disabled = true; h.knopf.hidden = true;
@@ -150,8 +150,14 @@ export function zuordnung(ui, def) {
     weiter.addEventListener('click', () => f.schliessen(true));
 
     // feste, aber gemischte Reihenfolge der Karten
+    // def.mischen: zufällig, aber nie genau in der Reihenfolge der Felder (sonst wäre die Lösung abzulesen)
     const n = def.karten.length;
-    const karten = n === 4 ? [def.karten[2], def.karten[0], def.karten[3], def.karten[1]]
+    const feldReihe = def.felder.map((x) => x.id);
+    const wieFelder = (ks) => ks.every((k, i) => k.ziele?.[0] === feldReihe[i]);
+    let karten;
+    if (def.mischen) { let v = 0; do { karten = mische([...def.karten]); } while (n > 1 && wieFelder(karten) && ++v < 20); }
+    else karten = n === 4 ? [def.karten[2], def.karten[0], def.karten[3], def.karten[1]]
+      : n === 3 ? [def.karten[2], def.karten[0], def.karten[1]]
       : def.karten.map((k, i) => [k, (i * 7 + 3) % n]).sort((a, c) => a[1] - c[1]).map((x) => x[0]);
     let wahl = null, offen = karten.length;
     const felder = {};
@@ -309,14 +315,27 @@ export function notiz(ui, def, vorgabe = '') {
   return new Promise((fertig) => {
     const f = ui.fenster({ titel: def.titel, beiSchliessen: (w) => fertig(typeof w === 'string' ? w : null) });
     f.inhalt.append(el('p', 'auftrag', esc(def.frage)));
-    const t = el('textarea'); t.value = vorgabe; t.maxLength = 900;
+    // Denkhilfen: Teilfragen als Liste, Satzanfänge als Knöpfe (fügen den Anfang in das Feld ein)
+    if (def.impulse?.length) f.inhalt.append(el('ul', 'impulse', def.impulse.map((x) => `<li>${esc(x)}</li>`).join('')));
+    const t = el('textarea'); t.value = vorgabe; t.maxLength = 1200;
+    if (def.satzanfaenge?.length) {
+      const leiste = el('div', 'satzanfaenge', '<small>Satzanfänge zum Antippen:</small>');
+      for (const s of def.satzanfaenge) {
+        const k = el('button', 'knopf klein still', esc(s));
+        k.addEventListener('click', () => { t.value = (t.value.trim() ? t.value.trimEnd() + '\n' : '') + s + ' '; t.focus(); t.setSelectionRange(t.value.length, t.value.length); });
+        leiste.append(k);
+      }
+      f.inhalt.append(leiste);
+    }
     const rueck = el('div', 'rueck');
     f.inhalt.append(t, el('p', 'klein', esc(def.hinweis)), rueck);
     const ok = el('button', 'knopf', 'Notiz sichern');
     f.fuss.append(ok);
     ok.addEventListener('click', () => {
       const text = t.value.trim();
-      if (text.length < (def.min || 1)) { rueck.className = 'rueck falsch'; rueck.textContent = def.zuKurz || 'Schreibt mindestens einen Stichpunkt zu jeder der beiden Fragen.'; return; }
+      // Nur eingefügte Satzanfänge ohne eigenen Text zählen nicht
+      const eigen = (def.satzanfaenge || []).reduce((s, x) => s.split(x).join(''), text).replace(/\s+/g, ' ').trim();
+      if (text.length < (def.min || 1) || (def.satzanfaenge?.length && eigen.length < Math.min(def.min || 1, 15))) { rueck.className = 'rueck falsch'; rueck.textContent = def.zuKurz || 'Schreibt mindestens einen Stichpunkt zu jeder der beiden Fragen.'; return; }
       f.schliessen(text);
     });
     if (!ui.touch) t.focus();

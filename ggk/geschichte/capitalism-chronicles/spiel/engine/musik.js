@@ -227,6 +227,38 @@ class Musik {
     k.audio.play().catch(() => {});
   }
 
+  // Radio im Spiel (Sprecher): nur bei eingeschalteter Musik. Die Raummusik hält an, bis die Meldung vorbei ist.
+  // Ergebnis: Promise → true (gehört) oder false (Musik aus, nichts gespielt).
+  sprich(name) {
+    if (!this.wahl.an) return Promise.resolve(false);
+    this.entsperre();
+    const k = this.signalKanal; if (!k) return Promise.resolve(false);
+    clearTimeout(this.uhr); this.uhr = null;
+    this._stoppe(this.laeuft, 0.6); this.laeuft = null;
+    this.sprichtGerade = true;
+    return new Promise((fertig) => {
+      let fertigGemeldet = false;
+      const ende = () => {
+        if (fertigGemeldet) return; fertigGemeldet = true;
+        k.audio.removeEventListener('ended', ende); this.sprichtGerade = false;
+        if (this.wahl.an) this._weiter(true);
+        fertig(true);
+      };
+      this._sprichEnde = ende;
+      k.audio.src = new URL(`${name}.mp3`, ORDNER).href;
+      if (k.gain) k.gain.gain.value = Math.max(0.3, this.wahl.lautst); else k.audio.volume = Math.max(0.3, this.wahl.lautst);
+      k.audio.addEventListener('ended', ende);
+      k.audio.play().catch(() => ende());
+    });
+  }
+
+  // Radio vorzeitig ausschalten
+  schweige() {
+    if (!this.sprichtGerade || !this.signalKanal) return;
+    this.signalKanal.audio.pause();
+    this._sprichEnde?.();
+  }
+
   // Zustand für Tests und Fehlersuche
   zustand() {
     return { an: this.wahl.an, lautst: this.wahl.lautst, signale: this.wahl.signale, raum: this.wunsch, titel: this.laeuft?.name || null,

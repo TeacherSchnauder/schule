@@ -1,0 +1,800 @@
+{
+  "rationen": {
+    "titel": "S1: Reicht die Karte?",
+    "angaben": [
+      "Tagesmengen in Berlin vor der Blockade: Gruppe I etwa 2 498 kcal · Gruppe II etwa 1 999 kcal · Gruppe III etwa 1 608 kcal (Magee 1952)",
+      "Richtwerte heute für 25- bis 50-Jährige (DGE): Frau mit wenig Bewegung etwa 1 800 kcal · Mann mit wenig Bewegung etwa 2 300 kcal · Mann, körperlich aktiv, etwa 3 000 kcal",
+      "Nur zum Vergleich: Die heutigen Richtwerte gelten für gesunde Menschen von heute."
+    ],
+    "fragen": [
+      {
+        "frage": "Frau Lehmann sitzt im Büro. Wie viele kcal fehlen ihr laut Karte III jeden Tag bis zum Richtwert von 1 800 kcal?",
+        "einheit": "kcal",
+        "loesung": 192,
+        "weg": "1 800 − 1 608 = 192 kcal. Das klingt wenig, aber es fehlt jeden Tag.",
+        "fehler": {
+          "3408": "Ihr habt addiert. Gefragt ist der Unterschied.",
+          "-192": "Andersherum: Bedarf minus Karte."
+        },
+        "sonst": "Zieht die Kalorien von Karte III vom Richtwert ab.",
+        "hilfen": [
+          "Richtwert 1 800 kcal, Karte III 1 608 kcal."
+        ]
+      },
+      {
+        "frage": "Wie viele kcal fehlen ihr in einem Monat mit 30 Tagen?",
+        "einheit": "kcal",
+        "loesung": 5760,
+        "weg": "192 × 30 = 5 760 kcal. Das ist mehr, als ihre Karte für drei volle Tage hergibt (3 × 1 608 = 4 824 kcal). Wer nur von der Karte lebte, nahm ab.",
+        "fehler": {
+          "192": "Das ist ein Tag. Gefragt ist der Monat.",
+          "48240": "Das ist die ganze Monatsration. Gefragt ist, was fehlt."
+        },
+        "sonst": "Nehmt den Fehlbetrag eines Tages mal 30.",
+        "hilfen": [
+          "Pro Tag fehlen 192 kcal."
+        ]
+      },
+      {
+        "frage": "Ein Maurer (Karte II) arbeitet körperlich hart. Wie viel Prozent der 3 000 kcal eines aktiven Mannes deckt seine Karte? Rundet auf ganze Prozent.",
+        "einheit": "%",
+        "loesung": 67,
+        "toleranz": 0.4,
+        "weg": "1 999 : 3 000 × 100 ≈ 67 %. Ein Drittel fehlte. Darum hamsterten, tauschten und kauften die Menschen auf dem Schwarzmarkt.",
+        "fehler": {
+          "150": "Ihr habt umgekehrt geteilt. Die Karte gehört nach oben.",
+          "83": "Das wäre Karte I (2 498 kcal). Der Maurer hat Karte II."
+        },
+        "sonst": "Teilt 1 999 durch 3 000 und nehmt das Ergebnis mal 100.",
+        "hilfen": [
+          "Karte II: 1 999 kcal.",
+          "Rechnet 1 999 : 3 000 × 100."
+        ]
+      }
+    ]
+  },
+  "vh_kpd": {
+    "id": "s2_kpd",
+    "titel": "S2: Was fordert die KPD 1945?",
+    "marke": "tatsache",
+    "lage": "Juni 1945. Der Krieg ist seit einem Monat vorbei. Die Kommunistische Partei Deutschlands (KPD) veröffentlicht als erste Partei in Berlin einen Aufruf. Darin steht, wie die Wirtschaft jetzt aussehen soll.",
+    "frage": "Was fordert die KPD für die Wirtschaft?",
+    "karten": [
+      {
+        "id": "plan",
+        "text": "Planwirtschaft: Der Staat legt fest, was hergestellt wird."
+      },
+      {
+        "id": "alles",
+        "text": "Alle Betriebe sollen sofort dem Staat gehören."
+      },
+      {
+        "id": "frei",
+        "text": "Freien Handel und private Unternehmer, gestützt auf Privateigentum."
+      }
+    ],
+    "ohneWertung": true,
+    "befund": "Freien Handel und private Unternehmer auf der Grundlage des Privateigentums (Punkt 2 des Aufrufs).",
+    "ergebnisText": "Die KPD schrieb, es wäre falsch, Deutschland das Sowjetsystem aufzuzwingen. Enteignet werden sollten das Vermögen der „Nazibonzen und Kriegsverbrecher“ (Punkt 6) und der Großgrundbesitz (Punkt 7). Großbauern nahm sie ausdrücklich aus.",
+    "quelle": "Aufruf des Zentralkomitees der KPD vom 11. Juni 1945, Punkte 2, 6 und 7 (nach German History in Documents and Images, Textgrundlage Flechtheim 1973, S. 292–299).",
+    "notiz": {
+      "frage": "Warum könnte die KPD 1945 so gemäßigt geschrieben haben? Notiert eine Vermutung.",
+      "min": 15,
+      "zuKurz": "Schreibt mindestens einen ganzen Satz."
+    }
+  },
+  "hermes": {
+    "titel": "S2: Die Gegenstimme von Andreas Hermes",
+    "frage": "Andreas Hermes, Vorsitzender der CDU in der Ostzone, schrieb am 18. Oktober 1945 zur Bodenreform. Welche Aussage gibt seine Haltung genau wieder?",
+    "mischen": true,
+    "hilfen": [
+      "Lest die Karte „Andreas Hermes gegen die Bodenreform?“ noch einmal: Wozu sagt er Ja, wozu Nein, und für wen gilt die Ausnahme?",
+      "Seine Ausnahme betrifft zwei Gruppen von Menschen."
+    ],
+    "optionen": [
+      {
+        "text": "Er lehnte die Bodenreform ab, weil Eigentum nicht angetastet werden dürfe.",
+        "richtig": false,
+        "rueck": "Nein. Hermes schrieb, die CDU bejahe die Bodenreform grundsätzlich."
+      },
+      {
+        "text": "Er bejahte eine Bodenreform, lehnte aber die Enteignung ohne Entschädigung ab, außer bei Kriegsverbrechern und aktiven Nazis.",
+        "richtig": true,
+        "rueck": "Richtig. Land neu verteilen ja, aber die Besitzer entschädigen. Nur Kriegsverbrecher und aktive Nazis sollten leer ausgehen."
+      },
+      {
+        "text": "Er bejahte eine Bodenreform, verlangte aber für alle bisherigen Besitzer eine Entschädigung, ohne Ausnahme.",
+        "richtig": false,
+        "rueck": "Fast. Aber Hermes machte eine Ausnahme: Kriegsverbrecher und aktive Nazis sollten keine Entschädigung bekommen."
+      },
+      {
+        "text": "Er bejahte die Enteignung ohne Entschädigung, wollte aber nur sehr große Güter enteignen.",
+        "richtig": false,
+        "rueck": "Nein. Gegen die Enteignung ohne Entschädigung war er gerade. Über eine andere Größengrenze steht nichts in seinem Brief."
+      },
+      {
+        "text": "Er bejahte eine Bodenreform, lehnte aber ab, dass Flüchtlinge und Vertriebene Land bekommen.",
+        "richtig": false,
+        "rueck": "Das steht nicht in seinem Brief. Sein Einwand betraf die Entschädigung der bisherigen Besitzer."
+      }
+    ]
+  },
+  "sachsen": {
+    "titel": "S2: Zahlen-Detektiv · 77,6 Prozent?",
+    "angaben": [
+      "Volksentscheid in Sachsen am 30. Juni 1946 über die Enteignung von Betrieben",
+      "In vielen Darstellungen steht: 77,6 % stimmten mit Ja.",
+      "Amtliche Zahlen: Beteiligung 93,71 % der Stimmberechtigten · Ja-Stimmen 77,62 % aller abgegebenen Stimmen · ungültig 5,82 % aller abgegebenen Stimmen",
+      "Quelle: Statistisches Jahrbuch der DDR 1956, S. 135"
+    ],
+    "fragen": [
+      {
+        "frage": "Wie viel Prozent der abgegebenen Stimmen waren gültig?",
+        "einheit": "%",
+        "loesung": 94.18,
+        "toleranz": 0.006,
+        "weg": "100 − 5,82 = 94,18 %. Nur diese Stimmen zählen als Ja oder Nein.",
+        "fehler": {
+          "5.82": "Das sind die ungültigen Stimmen. Gefragt sind die gültigen."
+        },
+        "sonst": "Zieht die ungültigen Stimmen von 100 % ab.",
+        "hilfen": [
+          "Alle abgegebenen Stimmen sind 100 %."
+        ]
+      },
+      {
+        "frage": "Wie viel Prozent der gültigen Stimmen waren Ja-Stimmen? Rundet auf eine Stelle nach dem Komma.",
+        "einheit": "%",
+        "loesung": 82.4,
+        "toleranz": 0.03,
+        "weg": "77,62 : 94,18 × 100 ≈ 82,4 %. Beide Zahlen stimmen, aber sie haben eine andere Grundlage: 77,6 % aller abgegebenen, 82,4 % der gültigen Stimmen.",
+        "fehler": {
+          "77.62": "Das ist der Anteil an allen abgegebenen Stimmen. Teilt durch die gültigen.",
+          "73.1": "Ihr habt mal genommen statt geteilt.",
+          "83.44": "Ihr habt die ungültigen Stimmen addiert. Teilt durch die gültigen."
+        },
+        "sonst": "Teilt die Ja-Stimmen (77,62) durch die gültigen Stimmen und nehmt das Ergebnis mal 100.",
+        "hilfen": [
+          "Grundwert sind jetzt nur die gültigen Stimmen: 94,18.",
+          "Rechnet 77,62 : 94,18 × 100."
+        ]
+      },
+      {
+        "frage": "Wie viel Prozent aller Stimmberechtigten stimmten mit Ja? Rundet auf eine Stelle nach dem Komma.",
+        "einheit": "%",
+        "loesung": 72.7,
+        "toleranz": 0.06,
+        "weg": "93,71 % stimmten ab, davon 77,62 % mit Ja: 0,9371 × 77,62 ≈ 72,7 %. Drei richtige Zahlen für dieselbe Abstimmung: 72,7 %, 77,6 % und 82,4 %.",
+        "fehler": {
+          "77.62": "Das ist der Anteil an den abgegebenen Stimmen. Nicht alle Berechtigten haben abgestimmt.",
+          "82.4": "Das ist der Anteil an den gültigen Stimmen."
+        },
+        "sonst": "Nehmt die Ja-Stimmen (77,62 %) mal die Beteiligung (0,9371).",
+        "hilfen": [
+          "Nur 93,71 % der Berechtigten haben abgestimmt.",
+          "Rechnet 77,62 × 0,9371."
+        ]
+      }
+    ]
+  },
+  "kopfquote": {
+    "titel": "S3: Kupons kleben",
+    "angaben": [
+      "Währungsreform in der Ostzone, Umtausch vom 24. bis 28. Juni 1948: Jede Person durfte 70 Mark im Verhältnis 1 : 1 umtauschen (Kopfquote). Größere Bestände wurden abgewertet.",
+      "Im Westen bekam jede Person im Juni 40 D-Mark „Kopfgeld“.",
+      "Achtung: Mark (Ost) und D-Mark (West) sind zwei verschiedene Währungen. Die Rechnung sagt nichts darüber, was man dafür kaufen konnte."
+    ],
+    "fragen": [
+      {
+        "frage": "Eine Familie mit drei Personen tauscht ihr Geld um. Wie viel Mark kann sie 1 : 1 umtauschen?",
+        "einheit": "Mark",
+        "loesung": 210,
+        "weg": "3 × 70 = 210 Mark. Was die Familie darüber hinaus besaß, wurde abgewertet.",
+        "fehler": {
+          "70": "Das ist die Kopfquote für eine Person.",
+          "120": "Das wäre das West-Kopfgeld (3 × 40)."
+        },
+        "sonst": "Rechnet die Kopfquote mal die Zahl der Personen.",
+        "hilfen": [
+          "Kopfquote: 70 Mark je Person."
+        ]
+      },
+      {
+        "frage": "Um wie viel ist der Betrag im Osten je Person höher als im Westen (absolut)?",
+        "einheit": "",
+        "loesung": 30,
+        "weg": "70 − 40 = 30. Das ist nur ein Unterschied in Zahlen, nicht in Kaufkraft.",
+        "fehler": {
+          "110": "Ihr habt addiert. Gefragt ist der Unterschied."
+        },
+        "sonst": "Rechnet 70 minus 40.",
+        "hilfen": [
+          "Osten: 70 je Person, Westen: 40 je Person."
+        ]
+      },
+      {
+        "frage": "Um wie viel Prozent ist der Betrag im Osten höher als im Westen?",
+        "einheit": "%",
+        "loesung": 75,
+        "toleranz": 0.01,
+        "weg": "30 : 40 × 100 = 75 %. Noch einmal deutlich: Diese Zahl sagt nichts über die Kaufkraft. Dafür müsste man wissen, was Waren kosteten, was es überhaupt zu kaufen gab und was die Menschen verdienten.",
+        "fehler": {
+          "42.86": "Ihr habt durch 70 geteilt. Grundwert ist der Betrag im Westen (40).",
+          "43": "Ihr habt durch 70 geteilt. Grundwert ist der Betrag im Westen (40).",
+          "175": "Das ist der Anteil (70 von 40). Gefragt ist, um wie viel höher."
+        },
+        "sonst": "Teilt den Unterschied (30) durch den Betrag im Westen (40) und nehmt das Ergebnis mal 100.",
+        "hilfen": [
+          "Grundwert ist der Betrag, mit dem verglichen wird: 40.",
+          "Rechnet 30 : 40 × 100."
+        ]
+      }
+    ]
+  },
+  "vh_schaufenster": {
+    "id": "s3_schaufenster",
+    "titel": "S3: Und die Schaufenster?",
+    "marke": "tatsache",
+    "lage": "Im Westen wurden nach der Währungsreform viele Preise freigegeben (Leitsätzegesetz vom 24. Juni 1948). Bald lagen dort wieder Waren in den Schaufenstern. In der Ostzone blieben Lebensmittelkarten und feste Preise.",
+    "frage": "Wann können die Menschen im Sowjetsektor Waren ohne Karte kaufen?",
+    "karten": [
+      {
+        "id": "sofort",
+        "text": "Gleich nach der Währungsreform im Sommer 1948"
+      },
+      {
+        "id": "herbst",
+        "text": "Erst ab Herbst 1948, aber teurer als auf Karte"
+      },
+      {
+        "id": "nie",
+        "text": "Gar nicht, solange es Karten gibt"
+      }
+    ],
+    "ohneWertung": true,
+    "befund": "Am 15. November 1948 öffnete der erste staatliche „freie Laden“ der HO, Frankfurter Allee 304. Dort gab es Waren ohne Karte, zu sehr hohen Preisen.",
+    "ergebnisText": "Ein Käufer sagte vor dem Laden, er habe drei Jahre lang gespart: „aber es jab ja nischt zu koofen“. So zitiert es das Neue Deutschland, die Zeitung der SED.",
+    "quelle": "Neues Deutschland, 16.11.1948, S. 3 und 4; bpb, Deutschland-Chronik 23.–28. Juni 1948 (HO-Beschluss 20.10.1948).",
+    "notiz": {
+      "frage": "Was macht es mit einer Stadt, wenn es auf der einen Seite volle Schaufenster gibt und auf der anderen Karten? Notiert eine Vermutung.",
+      "min": 15,
+      "zuKurz": "Schreibt mindestens einen ganzen Satz."
+    }
+  },
+  "vh_smad": {
+    "id": "s3_smad",
+    "titel": "S3: Würdet ihr euch anmelden?",
+    "marke": "tatsache",
+    "lage": "August 1948. West-Berlin ist seit dem 24. Juni blockiert, Lebensmittel kommen nur noch über die Luftbrücke. Die sowjetische Militärverwaltung (SMAD) hat angeboten: Auch wer in den Westsektoren wohnt, darf seine Lebensmittelkarten im Sowjetsektor beantragen.",
+    "frage": "Ihr seid Frau Lehmann. Ihr wohnt in Kreuzberg und arbeitet im Sowjetsektor. Was tut ihr?",
+    "karten": [
+      {
+        "id": "ja",
+        "text": "Ich melde mich im Sowjetsektor an. Meine Familie braucht das Essen."
+      },
+      {
+        "id": "nein",
+        "text": "Ich melde mich nicht an. Ich will nicht von der Besatzungsmacht abhängen, die uns blockiert."
+      },
+      {
+        "id": "warten",
+        "text": "Ich warte ab, was die anderen im Haus machen."
+      }
+    ],
+    "ohneWertung": true,
+    "ohneWertungText": "Hier gibt es keine richtige Entscheidung. Wichtig ist, wie ihr sie begründet.",
+    "befundTitel": "Was die Quellen berichten",
+    "befund": "Im August 1948 meldeten sich weniger als 2 % der West-Berliner an (rund 36 000). Auf dem Höhepunkt im März 1949 waren es etwa 5 % (rund 100 000).",
+    "ergebnisText": "Das Alliiertenmuseum schreibt sinngemäß: Viele lehnten aus politischen Gründen ab. Wer besonders in Not war, hatte oft keine andere Wahl.",
+    "quelle": "Badische Neueste Nachrichten, 19.8.1948 (Meldung der Nachrichtenagentur DENA); Höchststand März 1949 nach Tagesspiegel 2008 (sekundär); Alliiertenmuseum Berlin, Pressemappe 2023.",
+    "notiz": {
+      "frage": "Begründet eure Entscheidung als Frau Lehmann in ein bis zwei Sätzen.",
+      "min": 15,
+      "zuKurz": "Schreibt mindestens einen ganzen Satz."
+    }
+  },
+  "hennecke": {
+    "titel": "S4: Die Hennecke-Schicht",
+    "angaben": [
+      "13. Oktober 1948, ein Steinkohlenschacht in Sachsen: Adolf Hennecke fördert in einer Schicht 24,4 m³ Kohle.",
+      "Die Norm für seine Arbeit betrug 6,3 m³."
+    ],
+    "fragen": [
+      {
+        "frage": "Um wie viele m³ übertraf Hennecke die Norm?",
+        "einheit": "m³",
+        "loesung": 18.1,
+        "toleranz": 0.01,
+        "weg": "24,4 − 6,3 = 18,1 m³ mehr als vorgegeben.",
+        "fehler": {
+          "30.7": "Ihr habt addiert. Gefragt ist, wie viel mehr.",
+          "3.87": "Das ist das Vielfache. Gefragt sind m³."
+        },
+        "sonst": "Zieht die Norm von der Leistung ab.",
+        "hilfen": [
+          "Leistung 24,4 m³, Norm 6,3 m³."
+        ]
+      },
+      {
+        "frage": "Um wie viel Prozent übertraf er die Norm? Rundet auf ganze Prozent.",
+        "einheit": "%",
+        "loesung": 287,
+        "toleranz": 0.5,
+        "weg": "18,1 : 6,3 × 100 ≈ 287 %. Er schaffte also fast das Vierfache der Norm, 287 % mehr als vorgegeben.",
+        "fehler": {
+          "387": "Das ist die ganze Leistung im Verhältnis zur Norm (24,4 : 6,3). Gefragt ist nur das, was über der Norm liegt.",
+          "74": "Ihr habt durch die Leistung geteilt. Grundwert ist die Norm (6,3)."
+        },
+        "sonst": "Teilt das, was er mehr geschafft hat (18,1), durch die Norm (6,3), mal 100.",
+        "hilfen": [
+          "Grundwert ist die Norm: 6,3 m³.",
+          "Rechnet 18,1 : 6,3 × 100."
+        ]
+      }
+    ]
+  },
+  "ho_preise": {
+    "titel": "S4: Preisrätsel im HO-Laden",
+    "angaben": [
+      "Preise im ersten HO-Laden, 15.11.1948: Herrenschuhe (Volleder) 150 bis 300 DM · Schokolade, 100 g, 18 bis 24 DM · ein Brötchen 0,80 DM",
+      "Butter: in der HO anfangs 130 DM je kg · auf Karte 3,60 DM je kg (Ost-Berlin, März 1949)",
+      "Durchschnittlicher Monatslohn 1949: 290 Mark (für 1948 gibt es keine amtliche Zahl)",
+      "Quellen: Neues Deutschland, 16.11.1948, S. 3; Statistisches Jahrbuch der DDR 1983, S. 50 (Lohn); Statistisches Jahrbuch der Bundesrepublik 1953, S. 579 (Kartenpreise); Berlinische Monatsschrift 12/1998 (HO-Butter, sekundär)"
+    ],
+    "fragen": [
+      {
+        "frage": "Wie viel Prozent eines Monatslohns kosten die billigsten Herrenschuhe? Rundet auf ganze Prozent.",
+        "einheit": "%",
+        "loesung": 52,
+        "toleranz": 0.35,
+        "weg": "150 : 290 × 100 ≈ 52 %. Ein Paar Schuhe kostete gut einen halben Monatslohn. Achtung: Der Lohn stammt von 1949, die Preise vom November 1948.",
+        "fehler": {
+          "103": "Ihr habt mit dem teuersten Paar (300 DM) gerechnet. Gefragt sind die billigsten.",
+          "1.93": "Ihr habt umgekehrt geteilt. Der Preis gehört nach oben."
+        },
+        "sonst": "Teilt den Preis durch den Lohn und nehmt das Ergebnis mal 100.",
+        "hilfen": [
+          "Preis : Lohn × 100.",
+          "Rechnet 150 : 290 × 100."
+        ]
+      },
+      {
+        "frage": "Wie viel Mal so teuer war HO-Butter wie Butter auf Karte? Rundet auf eine ganze Zahl.",
+        "einheit": "-fach",
+        "loesung": 36,
+        "toleranz": 0.15,
+        "weg": "130 : 3,60 ≈ 36. HO-Butter kostete anfangs rund das 36-Fache. Mit Karte gab es Butter billig, aber nur wenig.",
+        "fehler": {
+          "126.4": "Ihr habt subtrahiert. Gefragt ist, wie viel Mal so teuer."
+        },
+        "sonst": "Teilt den HO-Preis durch den Kartenpreis.",
+        "hilfen": [
+          "Rechnet 130 : 3,60."
+        ]
+      }
+    ]
+  },
+  "urabstimmung": {
+    "titel": "S5: Die Urabstimmung der Berliner SPD",
+    "frage": "31. März 1946: Die SPD-Mitglieder in den Westsektoren stimmen ab (im Ostsektor war die Abstimmung verboten). Frage 1: „Bist Du für den sofortigen Zusammenschluß beider Arbeiterparteien?“ – 82,2 % Nein. Frage 2: „Bist Du für ein Bündnis beider Parteien, welches gemeinsame Arbeit sichert und den Bruderkampf ausschließt?“ – 62,1 % Ja. Was wollte die Mehrheit?",
+    "mischen": true,
+    "hilfen": [
+      "Lest beide Fragen genau: Die eine fragt nach einer Partei, die andere nach Zusammenarbeit.",
+      "Bei Frage 2 stimmte die Mehrheit mit Ja."
+    ],
+    "optionen": [
+      {
+        "text": "Zusammenarbeit mit der KPD ja, eine gemeinsame Partei nein",
+        "richtig": true,
+        "rueck": "Richtig. Die Mitglieder unterschieden genau: Bündnis ja (62,1 %), Verschmelzung nein (82,2 %). Drei Wochen später wurde in der Ostzone trotzdem die SED gegründet."
+      },
+      {
+        "text": "Gar keine Zusammenarbeit mit der KPD",
+        "richtig": false,
+        "rueck": "Nein: Bei Frage 2 stimmten 62,1 % für ein Bündnis mit gemeinsamer Arbeit."
+      },
+      {
+        "text": "Eine gemeinsame Partei, aber erst später",
+        "richtig": false,
+        "rueck": "Danach wurde nicht gefragt. Frage 1 fragte nach dem sofortigen Zusammenschluss, und den lehnten 82,2 % ab. Ob sie ihn später wollten, sagt das Ergebnis nicht."
+      }
+    ]
+  },
+  "cdu": {
+    "titel": "S5: Wie eigenständig war die CDU im Osten?",
+    "einleitung": "Herr Voigt zeigt euch drei Ausschnitte aus seinem Archiv. Schätzt für jeden Zeitpunkt: Wie frei konnte die CDU in der Ostzone selbst entscheiden? Danach seht ihr, was jeweils geschah. Eine richtige Lösung gibt es nicht.",
+    "stufen": [
+      "keine",
+      "wenig",
+      "teilweise",
+      "weitgehend",
+      "volle"
+    ],
+    "zeitpunkte": [
+      {
+        "id": "z1945",
+        "datum": "Herbst 1945 · Andreas Hermes",
+        "lage": "Der Vorsitzende der CDU in der Ostzone lehnt die Enteignung ohne Entschädigung bei der Bodenreform ab (Brief vom 18.10.1945).",
+        "befund": "Im Dezember 1945 setzte die Besatzungsmacht Hermes und seinen Stellvertreter Walther Schreiber ab (KAS: 19.12.1945; ein US-Telegramm nennt den 21.12.).",
+        "folgeKurz": "Hermes abgesetzt (Dez. 1945)"
+      },
+      {
+        "id": "z1947",
+        "datum": "September 1947 · Jakob Kaiser",
+        "lage": "Kaiser sagt in der Berliner Staatsoper, die CDU wolle „Wellenbrecher des dogmatischen Marxismus“ sein. Und: „Wir wollen weder Kapitalismus noch marxistischen Kollektivismus.“",
+        "befund": "Kaiser wurde mit großer Mehrheit wiedergewählt. Weil er sich weigerte, am Volkskongress der SED teilzunehmen, setzte die SMAD ihn und Ernst Lemmer am 19./20. Dezember 1947 ab. Danach durfte er nicht mehr öffentlich sprechen.",
+        "folgeKurz": "Kaiser und Lemmer abgesetzt (Dez. 1947)"
+      },
+      {
+        "id": "z1948",
+        "datum": "September 1948 · Otto Nuschke",
+        "lage": "Auf dem Parteitag in Erfurt bestätigt die CDU ihre neue Führung um Otto Nuschke. Er will mit der Besatzungsmacht zusammenarbeiten.",
+        "befund": "Laut der Konrad-Adenauer-Stiftung wurde Nuschke unter Druck der Besatzungsmacht gewählt. Die Partei blieb bestehen, arbeitete aber im „Block“ mit der SED.",
+        "folgeKurz": "Nuschke unter Druck gewählt (Sept. 1948)"
+      }
+    ],
+    "schluss": "Seht euch eure Linie an: Steigt sie, fällt sie, bleibt sie gleich? Vergleicht sie mit den Folgen. Eigenständigkeit lässt sich nicht genau messen. Wichtig ist, woran ihr sie festmacht.",
+    "quelle": "Selbstbehauptung und Widerstand in der SBZ, Bonn 1964, S. 47, 56 f. (westdeutsche Veröffentlichung aus dem Kalten Krieg); Neue Zeit, 7.9.1947, S. 4; Konrad-Adenauer-Stiftung, Gründung und frühe Geschichte der CDU der SBZ/DDR; FRUS 1945, Bd. III, Dok. 799.",
+    "erklaerung": "Eigenständig heißt hier: Die Partei bestimmt selbst, was sie fordert, wen sie zur Führung wählt und wogegen sie stimmt, ohne dass die Besatzungsmacht eingreift.",
+    "leitfrage": "Leitfrage für jeden Zeitpunkt: Konnte die Führung der CDU offen widersprechen, ohne dass es Folgen für sie hatte?",
+    "stufenText": [
+      "Die Besatzungsmacht bestimmt Führung und Meinung der Partei.",
+      "Die Partei darf reden, aber wer widerspricht, wird abgesetzt.",
+      "Die Partei widerspricht offen, muss aber mit ernsten Folgen rechnen.",
+      "Die Partei entscheidet meist selbst. Die Besatzungsmacht greift selten ein.",
+      "Die Partei entscheidet frei über Forderungen und Führung."
+    ]
+  },
+  "einspruch": {
+    "titel": "Der Gutachter meldet sich",
+    "als": "Leuschner",
+    "vorspann": "Ihr habt als Leuschner geplant, gerechnet und den Plan verteidigt. Da meldet sich ein zweiter Gutachter aus dem Hörsaal: Thomas Piketty. Er wirbt selbst für einen „partizipativen Sozialismus“.",
+    "wer": "Thomas Piketty, Gutachter (Spieltext)",
+    "frage": "Wer kontrolliert die Planer, wenn es keine Betriebsräte und keine Opposition mehr gibt?",
+    "quelle": "Die Frage ist ein Spieltext. Piketty sinngemäß: Sozialismus müsse „partizipativ und dezentral, föderal und demokratisch“ sein. Das Scheitern des sowjetischen Systems sei für seine Generation „absolut“ gewesen (Der Sozialismus der Zukunft, C.H. Beck 2021, S. 9 f.).",
+    "auftrag": "Antwortet als Leuschner. Eure Antwort kommt ins Protokoll für das Tribunal.",
+    "abschluss": "Eine richtige Lösung gibt es hier nicht. Beachtet: Piketty prüft den Osten mit Maßstäben aus dem Westen, etwa der Mitbestimmung. Auch das könnt ihr im Tribunal kritisieren.",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Die Partei kontrolliert die Planer. Sie vertritt die Arbeiter.",
+        "rueck": "So sah es die SED. Im November 1948 wurden die gewählten Betriebsräte aufgelöst, ihre Rechte gingen an die Gewerkschaftsleitungen im Betrieb.\nPiketty würde fragen: Und wer kontrolliert die Partei? Er warnt vor einer Staatsmacht, die zugleich aufgebläht und unbestimmt ist.",
+        "quelle": "Bitterfelder Beschlüsse 25./26.11.1948 (FDGB-Lexikon); Piketty, Die Ideologie der Ungleichheit, Blätter für deutsche und internationale Politik 4/2020, S. 51 f. (sinngemäß)"
+      },
+      {
+        "id": "b",
+        "text": "Die Zahlen kontrollieren uns. Wird der Plan erfüllt, war die Planung richtig.",
+        "rueck": "Zahlen können täuschen: Henneckes 387 % waren gründlich vorbereitet. Und das Ende der Lebensmittelkarten war 1950 für Ende 1950 angekündigt; Fleisch, Fett und Zucker blieben bis 1958 auf Karte.\nPiketty sinngemäß (nach Zusammenfassungen): Ein zentraler Staat kann die vielen verschiedenen Bedürfnisse der Menschen nicht planen.",
+        "quelle": "bpb-Chronik 13.10.1948; Gesetzblatt der DDR 1950, S. 163, und 1958 I, S. 413; Walden Bello, Reading Piketty I, 2021, S. 24–27 (Zusammenfassung von Kapital und Ideologie, Kap. 12)"
+      },
+      {
+        "id": "c",
+        "text": "Die anderen Parteien im Block reden mit, zum Beispiel die CDU.",
+        "rueck": "Die CDU saß mit am Tisch. Aber wer widersprach, wurde abgesetzt: Hermes 1945, Kaiser 1947. Nuschke wurde 1948 unter Druck gewählt.\nPiketty lobt die Mitbestimmung der Beschäftigten und die Pflicht, Eigentum zum Wohl der Allgemeinheit zu gebrauchen, wie im Grundgesetz von 1949.",
+        "quelle": "Konrad-Adenauer-Stiftung, frühe Geschichte der CDU der SBZ; Piketty, Der Sozialismus der Zukunft, 2021, S. 18 f. (sinngemäß)"
+      },
+      {
+        "id": "d",
+        "text": "Kontrolle bremst. Erst muss die Produktion um ein Drittel steigen, dann reden wir über Mitsprache.",
+        "rueck": "Das war das Ziel des Zweijahrplans: Industrieproduktion und Arbeitsproduktivität um rund ein Drittel steigern.\nPiketty hält das für den falschen Weg: Nach seiner Sicht gehören Gleichheit und Beteiligung zusammen. Er schlägt vor, dass Beschäftigte in allen Firmen die Hälfte der Stimmen bekommen.",
+        "quelle": "bpb, Deutschland-Chronik 30.6.1948; Piketty, Der Sozialismus der Zukunft, 2021, S. 18 f. (sinngemäß)"
+      }
+    ]
+  },
+  "schlange": {
+    "titel": "S1: Wer bekommt welche Karte?",
+    "einleitung": "Die Menschen in der Schlange erzählen Frau Lehmann, was sie tun. Tippt eine Person an, lest, was sie sagt, und wählt dann ihre Kartengruppe. Die Gruppen sind nur mit den Regeln der Alliierten Kommandantur beschrieben.",
+    "erfolg": "Alle richtig eingestuft. Die Karte richtete sich nach der Arbeit, nicht nach dem Bedarf des Einzelnen. Wer nicht arbeitete, bekam am wenigsten.",
+    "gruppen": [
+      {
+        "id": "g1",
+        "titel": "Gruppe I",
+        "text": "Schwerste oder gesundheitsgefährdende körperliche Arbeit. Dazu wenige Menschen in Schlüsselstellungen des öffentlichen Lebens."
+      },
+      {
+        "id": "g2",
+        "titel": "Gruppe II",
+        "text": "Schwere körperliche Arbeit mit langer Wochenarbeitszeit. Dazu Berufe mit besonderer Verantwortung für andere Menschen."
+      },
+      {
+        "id": "g3",
+        "titel": "Gruppe III",
+        "text": "Alle übrigen Berufstätigen. Dazu Hausfrauen, die mehrere Kinder versorgen."
+      },
+      {
+        "id": "g4",
+        "titel": "Gruppe IV",
+        "text": "Kinder (eigene Stufen nach dem Alter)."
+      },
+      {
+        "id": "g5",
+        "titel": "Gruppe V",
+        "text": "Wer in keiner anderen Gruppe steht."
+      }
+    ],
+    "personen": [
+      {
+        "id": "lok",
+        "wer": "Mann, etwa 45, Ruß im Gesicht",
+        "sagt": "Ich fahre die Dampflok nach Leipzig. Den ganzen Tag stehe ich an der Feuerung.",
+        "ziel": "g1",
+        "farbe": "#3a3836",
+        "hut": "#2e2a26",
+        "hinweis": "Überlegt, wie schwer und gefährlich seine Arbeit ist.",
+        "hilfe": "Arbeit an der Feuerung einer Dampflok gilt als schwerste Arbeit.",
+        "passt": "Richtig: Lokführer und Heizer von Dampflokomotiven stehen in Gruppe I."
+      },
+      {
+        "id": "prof",
+        "wer": "Herr mit Brille und Aktentasche",
+        "sagt": "Ich lehre an der Universität. Schwer heben muss ich nichts.",
+        "ziel": "g1",
+        "farbe": "#4a4e58",
+        "hut": "#3a3836",
+        "hinweis": "Körperlich ist das leichte Arbeit. Aber lest die Gruppen noch einmal ganz.",
+        "hilfe": "Gruppe I hat zwei Teile. Der zweite betrifft Schlüsselstellungen, etwa in der Wissenschaft.",
+        "passt": "Richtig, auch wenn es überrascht: Professoren standen in Gruppe I, ebenso Richter, Spitzen der Verwaltung und Chefredakteure."
+      },
+      {
+        "id": "maurer",
+        "wer": "Junger Mann mit Kelle",
+        "sagt": "Ich bin Maurer auf dem Bau, 48 Stunden die Woche.",
+        "ziel": "g2",
+        "farbe": "#6b5a47",
+        "hinweis": "Schwer ist die Arbeit, aber nicht so gefährlich wie an Feuer oder Gift.",
+        "hilfe": "Achtet auf die lange Wochenarbeitszeit.",
+        "passt": "Richtig: Industrie- und Bauarbeiter mit mindestens 48 Stunden in der Woche standen in Gruppe II."
+      },
+      {
+        "id": "lehrerin",
+        "wer": "Frau mit Schulheften unter dem Arm",
+        "sagt": "Ich unterrichte vierzig Kinder in der Volksschule.",
+        "ziel": "g2",
+        "farbe": "#5b5a50",
+        "hut": null,
+        "hinweis": "Sie arbeitet nicht körperlich schwer. Aber sie trägt Verantwortung.",
+        "hilfe": "Berufe mit besonderer Verantwortung für andere Menschen stehen eine Gruppe höher als die Sammelgruppe.",
+        "passt": "Richtig: Lehrkräfte an anerkannten Schulen standen in Gruppe II."
+      },
+      {
+        "id": "buero",
+        "wer": "Frau im Mantel",
+        "sagt": "Ich bin Stenotypistin im Büro einer Firma.",
+        "ziel": "g3",
+        "farbe": "#55504a",
+        "hinweis": "Ihre Arbeit ist weder schwer noch mit besonderer Verantwortung verbunden.",
+        "hilfe": "Alle übrigen Berufstätigen kommen in die Sammelgruppe.",
+        "passt": "Richtig: Büroangestellte standen in Gruppe III, wie Frau Lehmann."
+      },
+      {
+        "id": "mutter",
+        "wer": "Frau mit Kinderwagen",
+        "sagt": "Ich habe drei Kinder unter zehn Jahren und bin zu Hause.",
+        "ziel": "g3",
+        "farbe": "#7a6a56",
+        "hinweis": "Gesucht ist die Karte der Mutter, nicht die der Kinder.",
+        "hilfe": "Hausfrauen, die mehrere Kinder versorgen, sind ausdrücklich genannt.",
+        "passt": "Richtig: Hausfrauen, die mindestens zwei Kinder unter 14 Jahren versorgen, bekamen Gruppe III."
+      },
+      {
+        "id": "frau",
+        "wer": "Ältere Frau mit Einkaufsnetz",
+        "sagt": "Ich bin Hausfrau, Kinder habe ich keine. Mein Mann ist nicht aus dem Krieg zurückgekommen.",
+        "ziel": "g5",
+        "farbe": "#4b4743",
+        "hut": "#4a3a2c",
+        "hinweis": "Sie hat keinen Beruf und versorgt keine Kinder.",
+        "hilfe": "Wer in keiner anderen Gruppe steht, bekommt die niedrigste Karte.",
+        "passt": "Richtig: Sie bekommt Gruppe V. Die Leute nannten diese Karte „Friedhofskarte“."
+      }
+    ]
+  },
+  "propaganda": {
+    "titel": "S2: Eine Abstimmung, drei Zahlen",
+    "einleitung": "Alle drei Zahlen sind richtig gerechnet. Wer eine Zahl auswählt, entscheidet damit auch, welche Geschichte erzählt wird. Ordnet jede Zahl der Absicht zu, zu der sie am besten passt.",
+    "mehrfach": false,
+    "erfolg": "Richtig. Fragt bei jeder Prozentzahl: Prozent wovon? Die Grundgesamtheit kann eine Nachricht größer oder kleiner machen, ohne dass eine Zahl falsch ist.",
+    "felder": [
+      {
+        "id": "sieg",
+        "titel": "Eine Zeitung der SED",
+        "text": "will einen überwältigenden Sieg melden"
+      },
+      {
+        "id": "zweifel",
+        "titel": "Ein Kritiker im Westen",
+        "text": "will zeigen, dass längst nicht alle zustimmten"
+      },
+      {
+        "id": "ueblich",
+        "titel": "Ein Schulbuch",
+        "text": "nennt den Anteil an allen abgegebenen Stimmen"
+      }
+    ],
+    "karten": [
+      {
+        "id": "z82",
+        "text": "82,4 % (der gültigen Stimmen)",
+        "ziele": [
+          "sieg"
+        ],
+        "hinweis": "Welche der drei Zahlen ist die größte?",
+        "passt": "Die größte Zahl: Ungültige und Nichtwähler fallen weg."
+      },
+      {
+        "id": "z72",
+        "text": "72,7 % (aller Stimmberechtigten)",
+        "ziele": [
+          "zweifel"
+        ],
+        "hinweis": "Welche Zahl zählt auch die mit, die gar nicht abgestimmt haben?",
+        "passt": "Die kleinste Zahl: Auch wer nicht abstimmte, zählt hier als „nicht Ja“."
+      },
+      {
+        "id": "z77",
+        "text": "77,6 % (aller abgegebenen Stimmen)",
+        "ziele": [
+          "ueblich"
+        ],
+        "hinweis": "Lest die Grundlage in Klammern.",
+        "passt": "Das ist die Zahl, die man am häufigsten liest."
+      }
+    ],
+    "mischen": true
+  },
+  "radio_juni": {
+    "datei": "k2-radio-juni",
+    "titel": "Radio, Ende Juni 1948",
+    "text": "„Sie hören Nachrichten. Frankfurt am Main. In den drei Westzonen gilt seit dem 24. Juni das Leitsätzegesetz. Für viele Waren fallen die festen Preise weg. Grundnahrungsmittel gibt es weiter nur auf Karte.“"
+  },
+  "radio_hennecke": {
+    "datei": "k2-radio-hennecke",
+    "titel": "Radio, Oktober 1948",
+    "text": "„Sie hören Nachrichten. Aus dem sächsischen Steinkohlenbergbau wird gemeldet: Der Bergmann Adolf Hennecke hat am 13. Oktober in einer einzigen Schicht 24,4 Kubikmeter Kohle gefördert. Die Norm beträgt 6,3 Kubikmeter. Die Wirtschaftskommission ruft alle Werktätigen auf, seinem Beispiel zu folgen.“"
+  },
+  "radioHinweis": "Ist die Musik eingeschaltet (Notensymbol oben rechts), hört ihr die Meldung. Die Hintergrundmusik pausiert so lange. Der Wortlaut ist erfunden, die Tatsachen darin sind belegt; gesprochen von einer Computerstimme.",
+  "hennecke_rollen": {
+    "titel": "S4: Ein Rekord, vier Blicke",
+    "einleitung": "Ordnet jede Aussage der Person zu, zu deren Lage sie passt. Die Aussagen sind erfunden, aber möglich.",
+    "mehrfach": false,
+    "erfolg": "Richtig. Derselbe Rekord bedeutet für jeden etwas anderes: Prämie und Ehre, Mehrarbeit, Aufwand, ein Vorbild für den Plan.",
+    "felder": [
+      {
+        "id": "hennecke",
+        "titel": "Adolf Hennecke",
+        "text": "der Bergmann selbst"
+      },
+      {
+        "id": "kollege",
+        "titel": "Ein Kollege",
+        "text": "Hauer im selben Schacht"
+      },
+      {
+        "id": "leitung",
+        "titel": "Der Betriebsleiter",
+        "text": "hat die Schicht organisiert"
+      },
+      {
+        "id": "partei",
+        "titel": "Partei und Planer",
+        "text": "SED und Wirtschaftskommission"
+      }
+    ],
+    "karten": [
+      {
+        "id": "a",
+        "text": "„Ich wollte zeigen, was mit guter Vorbereitung möglich ist. Die Prämie kann meine Familie gut brauchen.“",
+        "ziele": [
+          "hennecke"
+        ],
+        "hinweis": "Wer bekommt die Prämie?",
+        "passt": "Hennecke bekam eine Prämie und wurde öffentlich geehrt."
+      },
+      {
+        "id": "b",
+        "text": "„Wenn einer viermal so viel schafft, heißt es bald: Die Norm ist zu niedrig. Dann arbeiten wir mehr für den gleichen Lohn.“",
+        "ziele": [
+          "kollege"
+        ],
+        "hinweis": "Wer muss fürchten, dass die eigene Norm steigt?",
+        "passt": "Darum nannten manche Kollegen Hennecke einen „Normbrecher“."
+      },
+      {
+        "id": "c",
+        "text": "„Für die Rekordschicht habe ich den besten Abbau, Grubenholz und Helfer bereitgestellt. Jeden Tag geht das nicht.“",
+        "ziele": [
+          "leitung"
+        ],
+        "hinweis": "Wer hat die Schicht vorbereitet?",
+        "passt": "Die Schicht war „gründlich vorbereitet und organisiert“ (bpb)."
+      },
+      {
+        "id": "d",
+        "text": "„Solche Vorbilder brauchen wir. Wenn alle mehr leisten, erfüllen wir den Zweijahrplan.“",
+        "ziele": [
+          "partei"
+        ],
+        "hinweis": "Wer braucht den Rekord für den Plan?",
+        "passt": "Die Partei machte Hennecke zum Vorbild für alle."
+      }
+    ],
+    "mischen": true
+  },
+  "vh_norm": {
+    "id": "s4_norm",
+    "titel": "S4: Was wird aus den Normen?",
+    "marke": "tatsache",
+    "lage": "Henneckes Rekord wird überall gefeiert. Die Partei ruft alle Werktätigen auf, seinem Beispiel zu folgen. Doch die meisten Betriebe heben ihre Normen in den nächsten Jahren nicht von sich aus an.",
+    "frage": "Was macht die Führung der DDR einige Jahre später mit den Normen?",
+    "karten": [
+      {
+        "id": "gleich",
+        "text": "Die Normen bleiben gleich. Rekorde bleiben freiwillig."
+      },
+      {
+        "id": "hoch",
+        "text": "Die Normen werden für alle erhöht, der Lohn bleibt gleich."
+      },
+      {
+        "id": "lohn",
+        "text": "Wer mehr schafft, bekommt mehr Lohn. Die Normen bleiben."
+      }
+    ],
+    "ohneWertung": true,
+    "befund": "Im Mai 1953 ordnete die SED-Führung an, die Arbeitsnormen um mindestens 10 % zu erhöhen, bei gleichem Lohn. Der Ministerrat beschloss das am 28. Mai 1953.",
+    "ergebnisText": "Die Regierung nahm die Normerhöhung nicht zurück. Am 16. Juni 1953 streikten deshalb die Bauarbeiter in der Ost-Berliner Stalinallee. Daraus wurde der Volksaufstand vom 17. Juni 1953.",
+    "quelle": "bpb, DDR kompakt: Normerhöhung; bpb, Deutschland-Chronik 17.6.1953; German History in Documents and Images, Beschluss der 13. Tagung des ZK der SED (14.5.1953).",
+    "notiz": {
+      "frage": "Wie hängen Henneckes Rekord 1948 und die Normerhöhung 1953 zusammen? Notiert eine Vermutung.",
+      "min": 15,
+      "zuKurz": "Schreibt mindestens einen ganzen Satz."
+    }
+  },
+  "ho_korb": {
+    "titel": "S4: Gedankenspiel · Einkaufen in der HO",
+    "einleitung": "Ihr habt einen Monatslohn von 290 Mark. Was würdet ihr in der HO kaufen? Rechts seht ihr, was das heute ungefähr bedeuten würde: Wir rechnen mit dem Anteil am Lohn, nicht mit echten Preisen von heute.",
+    "lohn": 290,
+    "lohnHeute": 2500,
+    "waren": [
+      {
+        "text": "Herrenschuhe (Volleder)",
+        "preis": 150,
+        "zusatz": "billigstes Paar"
+      },
+      {
+        "text": "Damenstrümpfe (Kunstseide)",
+        "preis": 27,
+        "zusatz": "billigstes Paar"
+      },
+      {
+        "text": "Schokolade, 100 g",
+        "preis": 18,
+        "zusatz": "billigste Tafel"
+      },
+      {
+        "text": "Weißkuchenbrot, 1 kg",
+        "preis": 12
+      },
+      {
+        "text": "Brötchen",
+        "preis": 0.8
+      },
+      {
+        "text": "Nähgarn, 50 g",
+        "preis": 3
+      },
+      {
+        "text": "Armbanduhr",
+        "preis": 75,
+        "zusatz": "billigste"
+      },
+      {
+        "text": "Radioapparat",
+        "preis": 120,
+        "zusatz": "billigster"
+      }
+    ],
+    "schluss": "Bedenkt: Miete, Kartenware, Strom und Kohlen mussten auch noch bezahlt werden. Hier gibt es kein Richtig oder Falsch.",
+    "quelle": "Preise: Neues Deutschland, 16.11.1948, S. 3; Lohn: durchschnittliches Monatseinkommen 1949 (Statistisches Jahrbuch der DDR 1983, S. 50). Preise von 1948, Lohn von 1949."
+  }
+}

@@ -36,7 +36,7 @@ export function einspruch(ui, def) {
       f.inhalt.innerHTML = '';
       f.inhalt.append(
         el('blockquote', 'einwand klein', `<span class="wer">${esc(def.wer)}</span>${esc(def.frage)}`),
-        el('div', 'vh eigen antwort', `<small>Eure Antwort als Miksch</small><b>${esc(wahl.text)}</b>`),
+        el('div', 'vh eigen antwort', `<small>Eure Antwort als ${esc(def.als || 'Miksch')}</small><b>${esc(wahl.text)}</b>`),
         el('div', 'rueckmeldung', wahl.rueck.split('\n').map((t) => `<p>${esc(t)}</p>`).join('')),
         el('p', 'klein', esc(def.abschluss)),
       );

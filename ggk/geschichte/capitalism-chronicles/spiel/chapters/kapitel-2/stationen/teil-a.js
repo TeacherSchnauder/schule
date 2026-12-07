@@ -167,7 +167,7 @@ export function stationenA(k) {
               await k.sag('h_sbz_warum');
               await k.zeige('d_spielregel_sbz');
               st().h = 1;
-              await k.reise(new Date().getFullYear(), 1948, 'Berlin · Sowjetsektor · Juni 1948', 'hoersaal');
+              await k.reise(new Date().getFullYear(), 1948, 'Berlin · Sowjetsektor · Juni 1948', 'bJuni');
               await k.sag('sbz_ankunft');
               return;
             }

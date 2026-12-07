@@ -21,7 +21,7 @@ export const LAEDEN = [
   { id: 'haushalt', name: 'HAUSHALTSWAREN', z: -52 }, { id: 'lebensmittel', name: 'LEBENSMITTEL', z: -62 },
 ];
 
-function schutt(b, rnd, { x = 0, z = 0, r = 3, h = 1.8, n = 40, farbe = PUTZ[0] }) {
+export function schutt(b, rnd, { x = 0, z = 0, r = 3, h = 1.8, n = 40, farbe = PUTZ[0] }) {
   const farben = [farbe, FARBEN.ziegel, FARBEN.ziegelDunkel, 0x7a7266, 0x6a6258];
   // Erst alle Steine auslosen (gleiche Zufallsfolge wie bisher), dann von außen nach innen ablegen:
   // Ein Stein liegt höchstens so hoch wie der Kegel, aber nie höher als die Steine unter ihm.
@@ -41,7 +41,7 @@ function schutt(b, rnd, { x = 0, z = 0, r = 3, h = 1.8, n = 40, farbe = PUTZ[0] 
   }
 }
 // Ausgebrannte Fassade, lokal: Front nach +z. offenBis: Breite der Öffnung im Erdgeschoss (für einen Laden).
-function ruine(b, rnd, { breite = 14, etagen = 4, eh = 3.3, farbe = PUTZ[0], kaputt = 0.55, erdgeschoss = true, tiefe = 7 }) {
+export function ruine(b, rnd, { breite = 14, etagen = 4, eh = 3.3, farbe = PUTZ[0], kaputt = 0.55, erdgeschoss = true, tiefe = 7 }) {
   const n = Math.max(2, Math.round(breite / 2.7)), bw = breite / n, fb = 1.15, fh = 1.85, d = 0.5, hoch = etagen * eh;
   for (let i = 0; i < n; i++) {
     const u0 = -breite / 2 + i * bw, um = u0 + bw / 2, rand = Math.min(i, n - 1 - i);

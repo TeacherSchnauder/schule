@@ -282,17 +282,28 @@ export class Oberflaeche {
 
   // Informationskarte (Dokument, Erklärung, Fund).
   // Zwei (oder mehr) Sichtweisen nebeneinander, je mit Herkunft und Stichpunkten
+  // Foto mit Bildnachweis (Lizenzangabe Pflicht): { datei, alt, nachweis }
+  fotoHtml(foto) {
+    return foto ? `<figure class="karten-foto"><img src="${esc(foto.datei)}" alt="${esc(foto.alt || '')}" loading="lazy"><figcaption>${esc(foto.nachweis)}</figcaption></figure>` : '';
+  }
+
+  // Kästen „Kurz erklärt“ (Texte in daten.kurz, dürfen einfaches HTML enthalten)
+  kurzBoxen(ids) {
+    const k = this.daten?.kurz || {}, da = (ids || []).filter((i) => k[i]);
+    return da.length ? `<div class="kurz-reihe">${da.map((i) => `<details class="kurz"><summary><span>Kurz erklärt:</span> ${esc(k[i].titel)}</summary><div>${k[i].text}</div></details>`).join('')}</div>` : '';
+  }
+
   sichtenHtml(sichten) {
     if (!sichten?.length) return '';
     return `<div class="sichten">${sichten.map((x) => `<section class="sicht"><h4>${esc(x.kopf)}</h4>${x.herkunft ? `<p class="herkunft">${esc(x.herkunft)}</p>` : ''}<ul>${String(x.text).split('\n').map((t) => `<li>${esc(t)}</li>`).join('')}</ul></section>`).join('')}</div>`;
   }
 
-  karte({ titel, marke = null, text = '', zitat = null, quelle = null, knopf = 'Weiter', klasse = '', tabelle = null, sichten = null, grafik = null }) {
+  karte({ titel, marke = null, text = '', zitat = null, quelle = null, knopf = 'Weiter', klasse = '', tabelle = null, sichten = null, grafik = null, kurz = null, foto = null }) {
     return new Promise((fertig) => {
       const kopf = marke ? el('div', '', this.markeHtml(marke)) : null;
       const f = this.fenster({ titel, schliessbar: false, kopf, klasse, beiSchliessen: () => fertig() });
       f.inhalt.innerHTML = (zitat ? `<blockquote>„${esc(zitat)}“</blockquote>` : '') +
-        text.split('\n').map((t) => t.startsWith('Zum Nachdenken:') ? `<div class="denkfrage"><span class="denk-kopf">Zum Nachdenken</span><p>${esc(t.slice(15).trim())}</p></div>` : `<p>${esc(t)}</p>`).join('') + this.sichtenHtml(sichten) + (grafik && this.grafikHtml ? this.grafikHtml(grafik) : '') + (tabelle ? tabelleHtml(tabelle) : '') +
+        text.split('\n').map((t) => t.startsWith('Zum Nachdenken:') ? `<div class="denkfrage"><span class="denk-kopf">Zum Nachdenken</span><p>${esc(t.slice(15).trim())}</p></div>` : `<p>${esc(t)}</p>`).join('') + this.sichtenHtml(sichten) + (grafik && this.grafikHtml ? this.grafikHtml(grafik) : '') + (tabelle ? tabelleHtml(tabelle) : '') + this.fotoHtml(foto) + this.kurzBoxen(kurz) +
         (quelle ? `<p class="quelle">Quelle: ${esc(quelle)}</p>` : '');
       const b = el('button', 'knopf', esc(knopf));
       b.addEventListener('click', () => f.schliessen());
@@ -398,6 +409,7 @@ export class Oberflaeche {
           ${String(e.text).split('\n').map((t) => `<p>${esc(t)}</p>`).join('')}
           ${this.sichtenHtml(e.sichten)}
           ${e.grafik && this.grafikHtml ? this.grafikHtml(e.grafik) : ''}
+          ${e.tabelle ? tabelleHtml(e.tabelle) : ''}${this.fotoHtml(e.foto)}${this.kurzBoxen(e.kurz)}
           ${e.quelle ? `<p class="quelle">Quelle: ${esc(e.quelle)}</p>` : ''}
         </div>`).join('') : `<div class="leer">Hier steht noch nichts. Einträge kommen hinzu, während ihr die Stadt erkundet.</div>`;
       if (r === 'funde') {

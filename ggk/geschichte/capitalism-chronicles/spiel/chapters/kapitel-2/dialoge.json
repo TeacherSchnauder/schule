@@ -629,11 +629,211 @@
   "sbz_ankunft": [
     {
       "wer": "leuschner",
-      "text": "Berlin, Juni 1948. Die Stadt liegt in Trümmern, und sie ist in vier Sektoren geteilt."
+      "text": "Berlin, Juni 1948. Die Stadt liegt in Trümmern und ist in vier Sektoren geteilt. Ihr steht im Sowjetsektor."
+    },
+    {
+      "wer": "leuschnerE",
+      "text": "Drei Jahre nach dem Krieg fehlt es an allem: Kohle, Brot, Schuhe. Auf dem Schwarzmarkt bekommt nur etwas, wer viel bezahlen kann."
+    },
+    {
+      "wer": "leuschnerE",
+      "text": "Wir wollen die Wirtschaft planen, statt sie dem Markt zu überlassen. Was am dringendsten gebraucht wird, soll zuerst hergestellt werden."
     },
     {
       "wer": "leuschner",
-      "text": "(Testversion Stufe 1: Die Berliner Szene folgt in Stufe 2. Die Stationen S1 bis S5 sind hier im Hörsaal als Platzhalter.)"
+      "text": "Links vorne ist die Kartenstelle. Dort arbeitet Frau Lehmann."
+    }
+  ],
+  "s1_lehmann": [
+    {
+      "wer": "lehmann",
+      "text": "Guten Morgen, Herr Leuschner. Kommen Sie wieder zur Prüfung?"
+    },
+    {
+      "wer": "leuschnerE",
+      "text": "Ich will sehen, wie die Karten verteilt werden. Wer bekommt wie viel?"
+    },
+    {
+      "wer": "lehmann",
+      "text": "Fragen Sie die Leute in der Schlange selbst, was sie arbeiten. Dann sagen Sie mir, welche Karte sie bekommen. Die Regeln stehen auf meiner Liste."
+    }
+  ],
+  "s1_lehmann2": [
+    {
+      "wer": "lehmann",
+      "text": "Ich selbst habe Karte III. Ich wohne in Kreuzberg, im amerikanischen Sektor, und komme jeden Tag hierher."
+    },
+    {
+      "wer": "lehmann",
+      "text": "Karte V nennen die Leute hier „Friedhofskarte“. Lesen Sie den Aushang, dann wissen Sie, warum."
+    }
+  ],
+  "s1_leuschner": [
+    {
+      "wer": "leuschnerE",
+      "text": "Mit Karten verteilen wir den Mangel, so gerecht es geht. Aber Karten machen nicht satt. Wir müssen mehr herstellen."
+    },
+    {
+      "wer": "leuschnerE",
+      "text": "Dafür brauchen wir einen Plan. Und der Plan entsteht drüben in der Wirtschaftskommission."
+    }
+  ],
+  "s2_start": [
+    {
+      "wer": "leuschner",
+      "text": "Das Büro in der Deutschen Wirtschaftskommission. Seit März 1948 ist Leuschner hier für die Planung zuständig."
+    },
+    {
+      "wer": "leuschnerE",
+      "text": "Bevor wir planen, schauen wir zurück. Im Regal stehen die Akten von 1945 und 1946. Wie sind wir hierher gekommen?"
+    }
+  ],
+  "s2_akte1": [
+    {
+      "wer": "leuschnerE",
+      "text": "Die erste Akte: der Aufruf der KPD vom 11. Juni 1945. Ratet zuerst, was darin steht."
+    }
+  ],
+  "s2_akte2": [
+    {
+      "wer": "leuschnerE",
+      "text": "Hermes wurde abgesetzt, die Bodenreform kam ohne Entschädigung. Für uns war das Gerechtigkeit nach dem Krieg."
+    },
+    {
+      "wer": "leuschner",
+      "text": "Die nächste Akte liegt auf dem Schreibtisch: Sachsen, Juni 1946."
+    }
+  ],
+  "s3_kupons": [
+    {
+      "wer": "leuschnerE",
+      "text": "Am 20. Juni haben die Westzonen eine eigene Währung bekommen. Wir mussten sofort nachziehen, sonst wäre das alte Geld zu uns geflossen."
+    },
+    {
+      "wer": "leuschnerE",
+      "text": "Für neue Scheine fehlte die Zeit. Also kleben wir Kupons auf die alten. Rechnet mit."
+    }
+  ],
+  "s3_radio": [
+    {
+      "wer": "leuschnerE",
+      "text": "Freie Preise heißt: Wer Geld hat, kauft. Bei uns bleiben Karten und feste Preise. Zuerst kommt der Plan."
+    }
+  ],
+  "s3_lehmann": [
+    {
+      "wer": "lehmann",
+      "text": "Herr Leuschner! Wir aus den Westsektoren dürfen unsere Karten jetzt hier im Osten anmelden."
+    },
+    {
+      "wer": "lehmann",
+      "text": "Meine Nachbarin sagt, das sei eine Falle. Mein Mann sagt, Brot ist Brot."
+    },
+    {
+      "wer": "leuschnerE",
+      "text": "Entscheiden müssen Sie selbst, Frau Lehmann."
+    }
+  ],
+  "s4_start": [
+    {
+      "wer": "leuschner",
+      "text": "Herbst 1948. Im Juli hat die Wirtschaftskommission den Zweijahrplan für 1949 und 1950 angenommen. Er liegt auf dem Schreibtisch."
+    }
+  ],
+  "s4_plan": [
+    {
+      "wer": "leuschnerE",
+      "text": "Der Plan sagt jedem Betrieb, was er herstellen soll. Die großen Betriebe gehören jetzt dem Volk. Das ist die Grundlage."
+    },
+    {
+      "wer": "leuschnerE",
+      "text": "In zwei Jahren wollen wir deutlich mehr herstellen als heute. Und jede Schicht muss mehr schaffen."
+    }
+  ],
+  "s4_radio": [
+    {
+      "wer": "leuschnerE",
+      "text": "So einer ist ein Vorbild. Wenn alle so arbeiten, schaffen wir den Plan."
+    }
+  ],
+  "s4_ankunft": [
+    {
+      "wer": "leuschner",
+      "text": "Berlin, 15. November 1948. Der erste freie Laden der staatlichen Handelsorganisation hat geöffnet. Tausende stehen vor der Tür."
+    }
+  ],
+  "s4_ho": [
+    {
+      "wer": "verkaeuferin",
+      "text": "Bitte nicht drängeln! Alles ohne Marken, aber nicht umsonst."
+    },
+    {
+      "wer": "leuschnerE",
+      "text": "Wie laufen die Geschäfte?"
+    },
+    {
+      "wer": "verkaeuferin",
+      "text": "Nähgarn und Strümpfe gehen weg. Stoff für Anzüge kauft kaum einer. Schauen Sie mal auf die Preise."
+    }
+  ],
+  "s4_ho2": [
+    {
+      "wer": "leuschnerE",
+      "text": "Die HO soll dem Schwarzmarkt das Wasser abgraben. Und wer mehr arbeitet, soll sich auch etwas kaufen können."
+    },
+    {
+      "wer": "verkaeuferin",
+      "text": "Die Leute fragen: Wer soll das bezahlen? Schuhe für einen halben Monatslohn."
+    }
+  ],
+  "s5_voigt": [
+    {
+      "wer": "voigt",
+      "text": "Voigt, Redaktion der Neuen Zeit. Wir sind die Zeitung der CDU hier im Osten. Was führt die Wirtschaftskommission zu uns?"
+    },
+    {
+      "wer": "leuschnerE",
+      "text": "Ich will wissen, wie die Union zum Plan steht."
+    },
+    {
+      "wer": "voigt",
+      "text": "Wie sie steht? Fragen Sie lieber, wie frei sie stehen darf. Ich zeige Ihnen drei Ausschnitte aus unserem Archiv."
+    }
+  ],
+  "s5_voigt2": [
+    {
+      "wer": "leuschnerE",
+      "text": "Und die SPD? Wir haben uns 1946 vereinigt. Freiwillig."
+    },
+    {
+      "wer": "voigt",
+      "text": "Freiwillig? In den Westsektoren durften die Mitglieder abstimmen. Hier im Osten war es verboten. Lesen Sie selbst."
+    }
+  ],
+  "s5_voigt3": [
+    {
+      "wer": "voigt",
+      "text": "Ende November tagt der Gewerkschaftsbund in Bitterfeld. Fragen Sie in Ihrer Kommission, was das für die Betriebsräte heißt."
+    },
+    {
+      "wer": "leuschner",
+      "text": "Zurück in die Wirtschaftskommission. Auf dem Schreibtisch liegt der Bericht aus Bitterfeld."
+    }
+  ],
+  "s5_gutachter": [
+    {
+      "wer": "imhof",
+      "text": "Moment, Herr Leuschner. Im Hörsaal sitzt ein zweiter Gutachter. Er hat eine Frage an euch."
+    }
+  ],
+  "s5_ende": [
+    {
+      "wer": "leuschnerE",
+      "text": "Wir haben geplant, gerechnet, gebaut. Wer uns kontrolliert, diese Frage bleibt offen."
+    },
+    {
+      "wer": "leuschner",
+      "text": "Im Oktober 1949 wird aus der Ostzone die DDR. Leuschner leitet von 1952 bis 1961 die Staatliche Plankommission."
     }
   ]
 }

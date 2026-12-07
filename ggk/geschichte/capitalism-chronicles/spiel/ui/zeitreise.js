@@ -1,10 +1,14 @@
 // Zeitreise-Überblendung: Sepia, hochzählende Jahreszahl, Umschalten der Szene im Dunkeln, Ortskarte.
 import { el, esc, warte } from './oberflaeche.js';
 
+// Das laufende Jahr heißt auf der Anzeige „Heute“ (Wunsch Matthias, 07.12.2026).
+const HEUTE = new Date().getFullYear();
+const anzeige = (j) => (j >= HEUTE ? 'Heute' : String(j));
+
 export async function zeitreise(ui, { von, bis, ort }, umschalten) {
   const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   ui.spiel.sperre();
-  const z = el('div', '', `<div class="korn"></div><div class="jahr">${von}</div><div class="ort"></div>`); z.id = 'zeitreise';
+  const z = el('div', '', `<div class="korn"></div><div class="jahr">${anzeige(von)}</div><div class="ort"></div>`); z.id = 'zeitreise';
   ui.wurzel.append(z);
   let schnell = false;
   z.addEventListener('click', () => { schnell = true; });
@@ -16,12 +20,12 @@ export async function zeitreise(ui, { von, bis, ort }, umschalten) {
     while (!schnell) {
       const u = Math.min(1, (performance.now() - t0) / dauer);
       const w = u * u * (3 - 2 * u);
-      jahr.textContent = Math.round(von + (bis - von) * w);
+      jahr.textContent = anzeige(Math.round(von + (bis - von) * w));
       if (u >= 1) break;
       await warte(30);
     }
   } else await warte(350);
-  jahr.textContent = bis;
+  jahr.textContent = anzeige(bis);
   z.classList.add('dunkel');
   await warte(schnell ? 120 : 420);
   await umschalten();
