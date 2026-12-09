@@ -32,43 +32,116 @@ export function wegWahl(ui, def) {
   });
 }
 
-// Steckbrief ausfüllen. vorschlaege: { wollte: [..], durfte: [..] }. Ergebnis: { felder } oder null.
-export function steckbriefFenster(ui, { weg, def, alt = {}, vorschlaege = {}, funde = [], vorhersage = '' }) {
+// Steckbrief als Quiz (Wunsch Matthias, 07.12.2026): Zu jeder Leitfrage richtige und falsche Aussagen.
+// Ihr kreuzt alle richtigen an, das Spiel prüft und gibt Hinweise. Danach schreibt ihr einen eigenen Satz für den Partner.
+// quiz: { wollte: { aussagen: [{ text, richtig, kurz, rueck }], satzanfaenge: [...] }, … }
+// stand: Objekt im Spielstand, merkt sich erledigte Fragen (so geht beim Schließen nichts verloren).
+// Ergebnis: { felder } (Text je Leitfrage: eigener Satz + belegte Aussagen) oder null.
+const mische = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+// Stärker gemischt (Wunsch Matthias, 08.12.2026): nie drei richtige oder drei falsche Aussagen hintereinander,
+// und bei jedem Öffnen eine andere Reihenfolge als beim letzten Mal.
+const zuletzt = {};
+// Pro Frage liegen vier richtige und vier falsche Aussagen bereit. Gezeigt werden sechs: zwei, drei oder vier davon stimmen.
+const mischeQuiz = (schluessel, aussagen) => {
+  const k = 2 + Math.floor(Math.random() * 3);
+  const auswahl = [...mische(aussagen.filter((x) => x.richtig)).slice(0, k), ...mische(aussagen.filter((x) => !x.richtig)).slice(0, 6 - k)];
+  let b = auswahl;
+  for (let n = 0; n < 60; n++) {
+    b = mische(auswahl);
+    const block = b.some((x, i) => i >= 2 && x.richtig === b[i - 1].richtig && x.richtig === b[i - 2].richtig);
+    const gleich = b.map((x) => aussagen.indexOf(x)).join() === zuletzt[schluessel];
+    if (!block && !gleich) break;
+  }
+  zuletzt[schluessel] = b.map((x) => aussagen.indexOf(x)).join();
+  return b;
+};
+
+export function steckbriefFenster(ui, { weg, def, quiz, stand = {}, funde = [], vorhersage = '' }) {
   return new Promise((fertig) => {
     let erg = null;
     const W = WEGE[weg];
-    const f = ui.fenster({ titel: `Euer Steckbrief: ${W.name} (${W.ort})`, klasse: 'breit', beiSchliessen: () => fertig(erg) });
-    f.inhalt.append(el('p', 'auftrag', esc(def.auftrag)));
-    const felder = {};
-    for (const [id, frage] of FRAGEN) {
-      const box = el('div', 'steckfeld');
-      box.append(el('b', '', esc(frage)));
-      const t = el('textarea'); t.value = alt[id] || ''; t.maxLength = 500; t.rows = 2;
-      const v = vorschlaege[id] || [];
-      if (v.length) {
-        const zeile = el('div', 'vorschlaege');
-        for (const s of v) {
-          const k = el('button', 'knopf still klein', esc(s));
-          k.addEventListener('click', () => { t.value = t.value.trim() ? `${t.value.trim()} · ${s}` : s; });
-          zeile.append(k);
-        }
-        box.append(zeile);
+    const f = ui.fenster({ titel: `Euer Steckbrief: ${W.name} (${W.ort})`, klasse: 'breit steckbrief-quiz', beiSchliessen: () => fertig(erg) });
+    const kopf = el('p', 'auftrag'); const fortschritt = el('div', 'sq-fortschritt');
+    const frageEl = el('h4', 'sq-frage'); const liste = el('div', 'sq-liste'); const rueck = el('div', 'rueck'); rueck.setAttribute('aria-live', 'polite');
+    const eigenBox = el('div', 'sq-eigen'); eigenBox.hidden = true;
+    f.inhalt.append(kopf, fortschritt, frageEl, liste, rueck, eigenBox);
+    const pruef = el('button', 'knopf', 'Prüfen'); const weiter = el('button', 'knopf', 'Weiter'); weiter.hidden = true;
+    f.fuss.append(pruef, weiter);
+    kopf.textContent = def.auftrag;
+    let nr = FRAGEN.findIndex(([id]) => !stand[id]?.fertig); if (nr < 0) nr = FRAGEN.length;
+    let aktuell = null;
+
+    const zeigeFortschritt = () => {
+      fortschritt.innerHTML = FRAGEN.map(([id, fr], i) => `<span class="${stand[id]?.fertig ? 'fertig' : i === nr ? 'jetzt' : ''}">${i + 1}. ${esc(fr)}</span>`).join('');
+    };
+    const zeigeFrage = () => {
+      zeigeFortschritt();
+      if (nr >= FRAGEN.length) return abschluss();
+      const [id, fr] = FRAGEN[nr], q = quiz[id];
+      stand[id] ||= { versuche: 0 };
+      kopf.hidden = nr > 0;   // Auftrag nur bei der ersten Frage, damit alles ohne Scrollen passt
+      frageEl.textContent = `${fr} Kreuzt alle Aussagen an, die für euren Weg stimmen. Es können zwei, drei oder vier sein.`;
+      liste.innerHTML = ''; rueck.className = 'rueck'; rueck.textContent = ''; eigenBox.hidden = true; eigenBox.innerHTML = '';
+      pruef.hidden = false; weiter.hidden = true;
+      aktuell = mischeQuiz(`${weg}-${id}`, q.aussagen).map((a) => {
+        const zeile = el('label', 'sq-aussage'); const cb = el('input'); cb.type = 'checkbox';
+        const hin = el('span', 'sq-hinweis');
+        zeile.append(cb, el('span', 'sq-text', esc(a.text)), hin); liste.append(zeile);
+        return { a, cb, zeile, hin };
+      });
+    };
+    const eigenerSatz = (id, q) => {
+      eigenBox.hidden = false;
+      eigenBox.append(el('b', '', 'Jetzt in euren Worten: Was soll eure Partnerin oder euer Partner zu dieser Frage wissen?'));
+      const t = el('textarea'); t.rows = 2; t.maxLength = 400; t.value = stand[id].eigen || '';
+      if (q.satzanfaenge?.length) {
+        const leiste = el('div', 'satzanfaenge', '<small>Satzanfänge:</small>');
+        for (const s of q.satzanfaenge) { const k = el('button', 'knopf klein still', esc(s)); k.addEventListener('click', () => { t.value = (t.value.trim() ? t.value.trimEnd() + ' ' : '') + s + ' '; t.focus(); }); leiste.append(k); }
+        eigenBox.append(leiste);
       }
-      box.append(t); felder[id] = t; f.inhalt.append(box);
-    }
-    if (vorhersage || funde.length) {
-      f.inhalt.append(el('div', 'klein', `<b>Kommt automatisch dazu:</b> ${vorhersage ? 'eure Vorhersage, ' : ''}${funde.length} Fundstück${funde.length === 1 ? '' : 'e'} eures Wegs.`));
-    }
-    const rueck = el('div', 'rueck'); rueck.setAttribute('aria-live', 'polite');
-    f.inhalt.append(rueck);
-    const ok = el('button', 'knopf', 'Steckbrief sichern');
-    f.fuss.append(ok);
-    ok.addEventListener('click', () => {
-      const leer = FRAGEN.find(([id]) => !felder[id].value.trim());
-      if (leer) { rueck.className = 'rueck falsch'; rueck.textContent = `Schreibt mindestens einen Stichpunkt zu „${leer[1]}“.`; return; }
-      erg = { felder: Object.fromEntries(FRAGEN.map(([id]) => [id, felder[id].value.trim()])) };
-      f.schliessen();
+      eigenBox.append(t);
+      pruef.hidden = true; weiter.hidden = false; weiter.textContent = nr === FRAGEN.length - 1 ? 'Steckbrief fertig' : 'Nächste Frage';
+      weiter.onclick = () => {
+        const eigen = t.value.trim(), ohneAnfang = (q.satzanfaenge || []).reduce((s, x) => s.split(x).join(''), eigen).trim();
+        if (eigen.length < 25 || ohneAnfang.length < 15) { rueck.className = 'rueck falsch'; rueck.textContent = 'Schreibt einen ganzen eigenen Satz (mindestens 25 Zeichen).'; return; }
+        stand[id].eigen = eigen; stand[id].fertig = true;
+        stand[id].belege = aktuell.filter((x) => x.a.richtig).map((x) => x.a.kurz || x.a.text);
+        nr++; zeigeFrage();
+      };
+      if (!ui.touch) t.focus();
+    };
+    pruef.addEventListener('click', () => {
+      const [id] = FRAGEN[nr], q = quiz[id], st = stand[id];
+      st.versuche++; kopf.hidden = true;   // Platz für die Hinweise
+      let falsch = 0, fehlt = 0;
+      for (const x of aktuell) {
+        x.zeile.classList.remove('gut', 'schlecht', 'uebersehen'); x.hin.innerHTML = '';
+        if (x.cb.checked && !x.a.richtig) { falsch++; x.zeile.classList.add('schlecht'); x.hin.innerHTML = esc(x.a.rueck) + (x.a.mehr ? `<small class="sq-mehr">Gut zu wissen: ${esc(x.a.mehr)}</small>` : ''); }
+        else if (x.cb.checked && x.a.richtig) x.zeile.classList.add('gut');
+        else if (!x.cb.checked && x.a.richtig) fehlt++;
+      }
+      if (!falsch && !fehlt) {
+        rueck.className = 'rueck richtig'; rueck.textContent = st.versuche === 1 ? 'Alles richtig erkannt.' : 'Jetzt stimmt alles.';
+        for (const x of aktuell) x.cb.disabled = true;
+        return eigenerSatz(id, q);
+      }
+      // Beim dritten Versuch zeigt das Spiel, was übersehen wurde
+      if (fehlt && st.versuche >= 3) for (const x of aktuell) if (!x.cb.checked && x.a.richtig) { x.zeile.classList.add('uebersehen'); x.hin.textContent = x.a.rueck || 'Diese Aussage stimmt auch.'; }
+      rueck.className = 'rueck falsch';
+      rueck.textContent = [falsch ? `${falsch} angekreuzte Aussage${falsch > 1 ? 'n stimmen' : ' stimmt'} nicht (rot markiert).` : '',
+        fehlt ? (st.versuche >= 3 ? `Übersehen: ${fehlt} richtige Aussage${fehlt > 1 ? 'n' : ''} (gelb markiert).` : `Es fehl${fehlt > 1 ? 'en' : 't'} noch ${fehlt} richtige Aussage${fehlt > 1 ? 'n' : ''}. Lest im Tagebuch nach.`) : ''].filter(Boolean).join(' ');
     });
+    function abschluss() {
+      kopf.hidden = false; frageEl.textContent = 'Euer Steckbrief ist fertig.';
+      liste.innerHTML = ''; eigenBox.hidden = true; rueck.className = 'rueck richtig';
+      const felder = Object.fromEntries(FRAGEN.map(([id]) => [id, `${stand[id].eigen} (Belegt: ${stand[id].belege.join('; ')})`]));
+      const pre = el('pre', 'steckbrief'); pre.textContent = FRAGEN.map(([id, fr]) => `${fr} ${felder[id]}`).join('\n');
+      liste.append(pre);
+      rueck.textContent = vorhersage || funde.length ? `Dazu kommen automatisch: ${vorhersage ? 'eure Vorhersage, ' : ''}${funde.length} Fundstück${funde.length === 1 ? '' : 'e'} eures Wegs.` : '';
+      pruef.hidden = true; weiter.hidden = false; weiter.textContent = 'Steckbrief sichern';
+      weiter.onclick = () => { erg = { felder }; f.schliessen(); };
+    }
+    zeigeFrage();
   });
 }
 

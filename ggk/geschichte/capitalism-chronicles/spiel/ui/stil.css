@@ -952,3 +952,21 @@ pre.steckbrief { white-space: pre-wrap; font-family: var(--text, serif); font-si
 .rg-folge { font-size: 9.5px; fill: #8f3f2c; }
 .rg-linie { fill: none; stroke: #8f3f2c; stroke-width: 3; }
 .rg-punkt { fill: #8f3f2c; stroke: #fff; stroke-width: 2; }
+/* Steckbrief als Quiz */
+.sq-fortschritt { display: flex; flex-wrap: wrap; gap: 0.3em; margin: 0.2em 0 0.4em; font-size: 0.8rem; }
+.sq-fortschritt span { padding: 0.1em 0.5em; border: 1px solid rgba(43,37,32,0.35); border-radius: 1em; color: var(--tinte-weich); }
+.sq-fortschritt span.jetzt { border-color: var(--siegel, #8f3f2c); color: var(--siegel, #8f3f2c); font-weight: 600; }
+.sq-fortschritt span.fertig { background: #3f6b3a; border-color: #3f6b3a; color: #fff; }
+.sq-frage { margin: 0.3em 0; font-size: 1rem; }
+.sq-liste { display: grid; gap: 0.25em; }
+.sq-aussage { display: grid; grid-template-columns: auto 1fr; gap: 0.1em 0.55em; align-items: start; padding: 0.28em 0.6em; line-height: 1.35; border: 1px solid rgba(43,37,32,0.3); border-radius: 3px; background: var(--papier-hell); cursor: pointer; font-size: 0.93rem; }
+.sq-aussage input { margin-top: 0.25em; }
+.sq-aussage .sq-hinweis { grid-column: 2; font-size: 0.84rem; }
+.sq-aussage .sq-hinweis:empty { display: none; }
+.sq-aussage.gut { border-color: #3f6b3a; background: #eef4ea; }
+.sq-aussage.schlecht { border-color: #9b2f22; background: #f8e9e5; }
+.sq-aussage.schlecht .sq-hinweis { color: #9b2f22; }
+.sq-aussage .sq-mehr { margin-left: 0.4em; color: #5b4c3c; font-size: 0.8rem; }
+.sq-aussage.uebersehen { border-color: #b08a1e; background: #fbf3d9; }
+.sq-eigen { margin-top: 0.5em; }
+.sq-eigen textarea { width: 100%; }

@@ -2835,29 +2835,459 @@
       }
     },
     "steckbrief": {
-      "auftrag": "Fasst euren Weg für eure Partnerin oder euren Partner zusammen. Schreibt zu jeder Frage mindestens einen Stichpunkt. Die Knöpfe geben Vorschläge, ihr könnt sie ändern.",
-      "vorschlaege": {
+      "auftrag": "Fasst euren Weg für eure Partnerin oder euren Partner zusammen. Zu jeder der vier Leitfragen stehen Aussagen da: Manche stimmen, manche nicht. Kreuzt alle richtigen an und prüft. Danach schreibt ihr einen eigenen Satz.",
+      "quiz": {
         "west": {
-          "wollte": [
-            "CDU 1947: Kohle und Stahl der Allgemeinheit",
-            "SPD: Planung und Gemeinwirtschaft",
-            "Miksch und Erhard: Wettbewerb mit Regeln"
-          ],
-          "durfte": [
-            "Wirtschaftsrat und Landtage",
-            "Die Besatzungsmächte konnten Gesetze stoppen (NRW 1948)"
-          ]
+          "wollte": {
+            "aussagen": [
+              {
+                "text": "Miksch und Erhard wollten freie Preise und Wettbewerb, aber nach Regeln, die der Staat setzt.",
+                "richtig": true,
+                "kurz": "Miksch/Erhard: freie Preise, Wettbewerb mit Regeln",
+                "rueck": "Das ist der Kern der Freiburger Schule (Karte „Walter Eucken“)."
+              },
+              {
+                "text": "Die CDU der britischen Zone forderte 1947 im Ahlener Programm, Bergbau und Schwerindustrie zu vergesellschaften.",
+                "richtig": true,
+                "kurz": "CDU 1947 (Ahlen): Bergbau und Schwerindustrie vergesellschaften",
+                "rueck": "Siehe Karte „Das Ahlener Programm der CDU (1947)“."
+              },
+              {
+                "text": "Alfred Müller-Armack wollte den Markt mit sozialem Ausgleich verbinden und nannte das Soziale Marktwirtschaft.",
+                "richtig": true,
+                "kurz": "Müller-Armack: Soziale Marktwirtschaft",
+                "rueck": "Siehe Karte „Soziale Marktwirtschaft“."
+              },
+              {
+                "text": "Erhard wollte im Juni 1948 alle Preise freigeben, auch für Grundnahrungsmittel und Mieten.",
+                "richtig": false,
+                "rueck": "Nein: Grundnahrungsmittel, wichtige Grundstoffe und Mieten blieben zunächst preiskontrolliert (Karte „20. Juni 1948“).",
+                "mehr": "Lebensmittel blieben im Westen noch lange bewirtschaftet: Die letzten Karten fielen erst im Frühjahr 1950."
+              },
+              {
+                "text": "Walter Eucken wollte, dass der Staat die einzelnen Märkte selbst lenkt.",
+                "richtig": false,
+                "rueck": "Nein: Der Staat soll die Regeln des Wettbewerbs setzen, die Märkte aber nicht selbst lenken (Karte „Walter Eucken“).",
+                "mehr": "Eucken war der wichtigste Kopf der Freiburger Schule (Ordoliberalismus)."
+              },
+              {
+                "text": "Die Unternehmen wollten nach der Preisfreigabe vor allem mehr Wettbewerb.",
+                "richtig": false,
+                "rueck": "Nein: Viele Unternehmen wehrten sich jahrelang gegen ein Kartellverbot (Karte „Das Kartellgesetz von 1957“, Station B5).",
+                "mehr": "Das Kartellgesetz trat erst am 1. Januar 1958 in Kraft, fast zehn Jahre nach der Preisfreigabe."
+              },
+              {
+                "text": "Walter Eucken wollte stabiles Geld, offene Märkte und Privateigentum als feste Regeln einer Wettbewerbsordnung.",
+                "richtig": true,
+                "kurz": "Eucken: stabiles Geld, offene Märkte, Privateigentum",
+                "rueck": "Siehe Karte „Euckens Prinzipien der Wettbewerbsordnung“."
+              },
+              {
+                "text": "Die Westalliierten wollten 1948 die Reichsmark als Währung behalten.",
+                "richtig": false,
+                "rueck": "Nein: Sie ersetzten die Reichsmark am 20. Juni 1948 durch die D-Mark (Karte „20. Juni 1948“).",
+                "mehr": "Im Osten klebte man stattdessen Kupons auf die alten Scheine („Klebemark“)."
+              }
+            ],
+            "satzanfaenge": [
+              "Im Westen wollten …",
+              "Umstritten war …"
+            ]
+          },
+          "durfte": {
+            "aussagen": [
+              {
+                "text": "Die Währungsreform planten und führten die Westalliierten durch; deutsche Experten arbeiteten nur mit.",
+                "richtig": true,
+                "kurz": "Währungsreform: die Westalliierten",
+                "rueck": "Siehe Karte „Richtigstellung: Wer machte die Währungsreform?“."
+              },
+              {
+                "text": "Der Wirtschaftsrat beschloss das Leitsätzegesetz im Juni 1948 mit 52 zu 37 Stimmen.",
+                "richtig": true,
+                "kurz": "Wirtschaftsrat: Leitsätzegesetz 52 zu 37",
+                "rueck": "Siehe Karte „20. Juni 1948“."
+              },
+              {
+                "text": "Ludwig Erhard setzte als Direktor der Verwaltung für Wirtschaft die Preisfreigabe gegen Widerstände durch.",
+                "richtig": true,
+                "kurz": "Erhard: Preisfreigabe gegen Widerstände",
+                "rueck": "Siehe Karte „Ludwig Erhard“."
+              },
+              {
+                "text": "Ludwig Erhard hat die Währungsreform geplant und die D-Mark eingeführt.",
+                "richtig": false,
+                "rueck": "Nein: Das waren die Alliierten. Erhards Beitrag war die Preisfreigabe (Karte „Richtigstellung“).",
+                "mehr": "Die Banknoten wurden in den USA gedruckt. Deutsche Experten arbeiteten abgeschottet in einer Kaserne bei Kassel mit."
+              },
+              {
+                "text": "Die Bevölkerung stimmte 1948 in einem Volksentscheid über die Preisfreigabe ab.",
+                "richtig": false,
+                "rueck": "Nein: Über das Leitsätzegesetz entschied der Wirtschaftsrat, kein Volksentscheid.",
+                "mehr": "Einen Volksentscheid über Enteignungen gab es 1946 im Osten, in Sachsen. Fragt eure Partnerin oder euren Partner vom Weg SBZ."
+              },
+              {
+                "text": "SPD und KPD stimmten im Wirtschaftsrat für das Leitsätzegesetz.",
+                "richtig": false,
+                "rueck": "Nein: SPD und KPD stimmten dagegen (Karte „20. Juni 1948“).",
+                "mehr": "Die SPD war in Wirtschaftsfragen schon 1945 skeptisch: Kurt Schumacher lehnte ein Bekenntnis zum Privateigentum ab."
+              },
+              {
+                "text": "Über das Kartellgesetz entschied 1957 der Bundestag.",
+                "richtig": true,
+                "kurz": "Kartellgesetz: Bundestag 1957",
+                "rueck": "Siehe Karte „Das Kartellgesetz von 1957“."
+              },
+              {
+                "text": "Ludwig Erhard war 1948 schon Bundeswirtschaftsminister.",
+                "richtig": false,
+                "rueck": "Nein: Die Bundesrepublik gab es 1948 noch nicht; Bundeswirtschaftsminister wurde er erst später (Karte „Ludwig Erhard“).",
+                "mehr": "Später wurde Erhard auch Bundeskanzler."
+              }
+            ],
+            "satzanfaenge": [
+              "Entschieden haben …",
+              "Die Besatzungsmächte …"
+            ]
+          },
+          "wurde": {
+            "aussagen": [
+              {
+                "text": "Nach dem 20. Juni 1948 lagen in vielen Schaufenstern plötzlich wieder Waren.",
+                "richtig": true,
+                "kurz": "Schaufenstereffekt nach dem 20. Juni 1948",
+                "rueck": "Siehe Karte „Der Schaufenstereffekt“."
+              },
+              {
+                "text": "Jede Person bekam bis zu 60 D-Mark Kopfbetrag, davon 40 D-Mark sofort.",
+                "richtig": true,
+                "kurz": "Kopfbetrag 60 DM, 40 DM sofort",
+                "rueck": "Siehe Karte „Originalquelle: Währungsgesetz § 6“."
+              },
+              {
+                "text": "Ein Gesetz gegen Kartelle kam erst 1957 und trat 1958 in Kraft; es ließ Ausnahmen zu.",
+                "richtig": true,
+                "kurz": "Kartellgesetz erst 1957/58, mit Ausnahmen",
+                "rueck": "Siehe Karte „Das Kartellgesetz von 1957“."
+              },
+              {
+                "text": "Der Schwarzmarkt verschwand am 20. Juni 1948 über Nacht vollständig.",
+                "richtig": false,
+                "rueck": "Umstritten, aber so nicht haltbar: Nach Zierenberg verschwand er nach und nach (Karte „Verschwand der Schwarzmarkt am 20. Juni?“).",
+                "mehr": "Noch Anfang der 1950er-Jahre griff die Polizei „Schieber“ auf."
+              },
+              {
+                "text": "Im Westen fielen mit der Währungsreform alle Lebensmittelkarten weg.",
+                "richtig": false,
+                "rueck": "Nein: Grundnahrungsmittel blieben zunächst bewirtschaftet (Karte „20. Juni 1948“).",
+                "mehr": "Die letzten Karten verschwanden im Westen im Frühjahr 1950, im Osten erst 1958."
+              },
+              {
+                "text": "Leonhard Miksch setzte das Kartellgesetz noch selbst mit durch.",
+                "richtig": false,
+                "rueck": "Nein: Miksch starb 1950, das Gesetz kam erst 1957 (Karte „Miksch erlebt das Gesetz nicht“).",
+                "mehr": "Miksch starb im selben Jahr wie sein Lehrer Walter Eucken."
+              },
+              {
+                "text": "Im Herbst 1948 stiegen die Preise schneller als die Löhne.",
+                "richtig": true,
+                "kurz": "Herbst 1948: Preise schneller als Löhne",
+                "rueck": "Station B4."
+              },
+              {
+                "text": "Die D-Mark galt ab 1948 auch im Sowjetsektor Berlins.",
+                "richtig": false,
+                "rueck": "Nein: Im Osten gab es eine eigene Währung, zuerst die „Klebemark“ (Karte „Die Klebemark“).",
+                "mehr": "Im Osten durfte jede Person 70 Mark im Verhältnis 1 : 1 umtauschen."
+              }
+            ],
+            "satzanfaenge": [
+              "Nach der Reform …",
+              "Länger dauerte …"
+            ]
+          },
+          "gegen": {
+            "aussagen": [
+              {
+                "text": "Am 12. November 1948 riefen die Gewerkschaften der Bizone zu einem 24-stündigen Streik auf, weil die Preise schneller stiegen als die Löhne.",
+                "richtig": true,
+                "kurz": "Generalstreik 12.11.1948 gegen steigende Preise",
+                "rueck": "Station B4: Generalstreik."
+              },
+              {
+                "text": "Auch in der CDU war die Marktwirtschaft umstritten: Das Ahlener Programm kritisierte 1947 das kapitalistische Wirtschaftssystem.",
+                "richtig": true,
+                "kurz": "Ahlen 1947: Kritik am Kapitalismus auch in der CDU",
+                "rueck": "Siehe Karte „Das Ahlener Programm der CDU (1947)“."
+              },
+              {
+                "text": "Die SPD rief zu einer „Enthortungskampagne“ auf: Zurückgehaltene Waren sollten verkauft werden.",
+                "richtig": true,
+                "kurz": "SPD: Enthortungskampagne",
+                "rueck": "Siehe Karte „Horten vor dem Tag X“."
+              },
+              {
+                "text": "Die Gewerkschaften forderten 1948, noch mehr Preise freizugeben.",
+                "richtig": false,
+                "rueck": "Nein: Sie protestierten gegen die steigenden Preise (Station B4).",
+                "mehr": "Die Verwaltung reagierte unter anderem mit dem „Jedermann-Programm“: billige Standardwaren für alle."
+              },
+              {
+                "text": "Die Industrie forderte 1948 ein strenges Verbot von Kartellen.",
+                "richtig": false,
+                "rueck": "Nein: Dem Kartellgesetz gingen jahrelange Auseinandersetzungen mit der Industrie voraus (Karte „Das Kartellgesetz von 1957“).",
+                "mehr": "Ein Kartell ist eine Absprache zwischen Unternehmen, etwa über Preise. Das schwächt den Wettbewerb."
+              },
+              {
+                "text": "Weil die Läden voll waren, gab es gegen die Preisfreigabe keinen Widerstand.",
+                "richtig": false,
+                "rueck": "Nein: Es gab Proteste bis zum Generalstreik am 12. November 1948.",
+                "mehr": "Am 3. November 1948 hob die Verwaltung den Lohnstopp auf."
+              },
+              {
+                "text": "SPD und KPD stimmten im Wirtschaftsrat gegen das Leitsätzegesetz.",
+                "richtig": true,
+                "kurz": "SPD und KPD gegen das Leitsätzegesetz",
+                "rueck": "Siehe Karte „20. Juni 1948“."
+              },
+              {
+                "text": "Ludwig Erhard nahm die Preisfreigabe nach dem Generalstreik zurück.",
+                "richtig": false,
+                "rueck": "Nein: Die Preisfreigabe blieb (Station B4).",
+                "mehr": "Erhard war seit dem 2. März 1948 Direktor der Verwaltung für Wirtschaft."
+              }
+            ],
+            "satzanfaenge": [
+              "Widerspruch kam von …",
+              "Sie kritisierten, dass …"
+            ]
+          }
         },
         "sbz": {
-          "wollte": [
-            "KPD 1945: Privateigentum erlaubt",
-            "SED 1948: Plan und Volkseigentum",
-            "CDU-Ost: weder Kapitalismus noch Kollektivismus"
-          ],
-          "durfte": [
-            "SMAD und SED",
-            "Wer widersprach, wurde abgesetzt (Hermes 1945, Kaiser 1947)"
-          ]
+          "wollte": {
+            "aussagen": [
+              {
+                "text": "Die KPD forderte 1945 freien Handel und private Unternehmer auf der Grundlage des Privateigentums.",
+                "richtig": true,
+                "kurz": "KPD 1945: freier Handel, Privateigentum",
+                "rueck": "Siehe Karte „Der Aufruf der KPD vom 11. Juni 1945“."
+              },
+              {
+                "text": "Die SED beschloss 1948 einen Zweijahrplan: Industrieproduktion und Arbeitsproduktivität sollten um rund ein Drittel steigen.",
+                "richtig": true,
+                "kurz": "SED 1948: Zweijahrplan, ein Drittel mehr",
+                "rueck": "Siehe Karte „Der Zweijahrplan 1949/50“."
+              },
+              {
+                "text": "Jakob Kaiser (CDU im Osten) wollte 1947 „weder Kapitalismus noch marxistischen Kollektivismus“.",
+                "richtig": true,
+                "kurz": "Kaiser 1947: weder Kapitalismus noch Kollektivismus",
+                "rueck": "Siehe Karte „Die CDU im Osten“."
+              },
+              {
+                "text": "Die KPD forderte 1945, Deutschland sofort das Sowjetsystem zu geben.",
+                "richtig": false,
+                "rueck": "Nein: Der Aufruf nannte es falsch, Deutschland das Sowjetsystem aufzuzwingen.",
+                "mehr": "Enteignet werden sollten 1945 Nazis, Kriegsverbrecher und der Großgrundbesitz."
+              },
+              {
+                "text": "Andreas Hermes (CDU) lehnte jede Bodenreform ab.",
+                "richtig": false,
+                "rueck": "Nein: Er bejahte die Bodenreform, lehnte aber die Enteignung ohne Entschädigung ab.",
+                "mehr": "Im Dezember 1945 setzte die Besatzungsmacht Hermes ab."
+              },
+              {
+                "text": "Mit dem ersten HO-Laden wollte die DWK alle Lebensmittelkarten sofort abschaffen.",
+                "richtig": false,
+                "rueck": "Nein: Die HO sollte dem Schwarzmarkt Kunden abnehmen; die Karten blieben (Karte „Der erste freie Laden“).",
+                "mehr": "Selbst das „Neue Deutschland“ schrieb, die HO-Schuhe lägen nur wenig unter dem Schwarzmarktpreis."
+              },
+              {
+                "text": "Die SED forderte 1946 die Bodenreform sowie Bergwerke, Banken und Versicherungen in öffentlicher Hand.",
+                "richtig": true,
+                "kurz": "SED 1946: Bergwerke, Banken in öffentlicher Hand",
+                "rueck": "Siehe Karte „Die SED: Vereinigung oder Zwangsvereinigung?“."
+              },
+              {
+                "text": "Jakob Kaiser wollte die Ostzone fest an die Sowjetunion binden.",
+                "richtig": false,
+                "rueck": "Nein: Er sah Deutschland als Brücke zwischen Ost und West (Karte „Die CDU im Osten“).",
+                "mehr": "Kaiser warb für Planung, wo sie nützt, und zugleich für Privateigentum."
+              }
+            ],
+            "satzanfaenge": [
+              "Im Osten wollten …",
+              "Erstaunlich war …"
+            ]
+          },
+          "durfte": {
+            "aussagen": [
+              {
+                "text": "Die sowjetische Militärverwaltung setzte die Führung der CDU im Osten zweimal ab: 1945 Hermes, 1947 Kaiser.",
+                "richtig": true,
+                "kurz": "SMAD setzte die CDU-Führung zweimal ab",
+                "rueck": "Siehe Karte „Die CDU im Osten“."
+              },
+              {
+                "text": "Die Deutsche Wirtschaftskommission nahm 1948 den Zweijahrplan an; die Preise der HO legte ihr Sekretariat fest.",
+                "richtig": true,
+                "kurz": "DWK: Plan angenommen, HO-Preise festgelegt",
+                "rueck": "Siehe Karten „Der Zweijahrplan“ und „Der erste freie Laden“."
+              },
+              {
+                "text": "Im November 1948 wurden die gewählten Betriebsräte aufgelöst; ihre Rechte gingen an die Gewerkschaftsleitungen im Betrieb.",
+                "richtig": true,
+                "kurz": "Bitterfeld 1948: Betriebsräte aufgelöst",
+                "rueck": "Siehe Karte „Bitterfeld, November 1948“."
+              },
+              {
+                "text": "Die SPD-Mitglieder in der ganzen Ostzone stimmten 1946 frei über die Vereinigung mit der KPD ab.",
+                "richtig": false,
+                "rueck": "Nein: Abstimmen durften nur die Mitglieder in den Westsektoren Berlins; im Ostsektor war es verboten.",
+                "mehr": "Gegner der Vereinigung wurden verhaftet oder bedroht, viele flohen in den Westen."
+              },
+              {
+                "text": "Der Volksentscheid in Sachsen 1946 lief ohne Einfluss der Besatzungsmacht ab.",
+                "richtig": false,
+                "rueck": "Nein: Nach Creuzberger steuerte die SMAD die Abstimmung (Karte „Wie frei war der Volksentscheid?“).",
+                "mehr": "Ein sowjetischer Berater gab im Juli 1946 zu: Angst vor der Besatzungsmacht hatte das Ergebnis mitbestimmt."
+              },
+              {
+                "text": "Ab 1948 entschieden die gewählten Betriebsräte über den Plan ihres Betriebs.",
+                "richtig": false,
+                "rueck": "Nein: Die Betriebsräte wurden im November 1948 aufgelöst (Karte „Bitterfeld“).",
+                "mehr": "Bei den Betriebsrätewahlen 1948 hatten nach einer westdeutschen Darstellung noch über die Hälfte der Stimmen Parteilose bekommen."
+              },
+              {
+                "text": "Im September 1948 wurde Otto Nuschke unter Druck der Besatzungsmacht an die Spitze der CDU im Osten gewählt.",
+                "richtig": true,
+                "kurz": "Nuschke 1948 unter Druck gewählt",
+                "rueck": "Siehe Karte „Die CDU im Osten“ und Station S5."
+              },
+              {
+                "text": "Über den Zweijahrplan stimmte die Bevölkerung in einer Wahl ab.",
+                "richtig": false,
+                "rueck": "Nein: Eine Abstimmung gab es nicht; beschlossen hat ihn die SED-Führung (Karte „Der Zweijahrplan“).",
+                "mehr": "In der Begründung hieß es, die „Schlüsselstellungen“ der Wirtschaft seien in die Hände des Volkes übergegangen."
+              }
+            ],
+            "satzanfaenge": [
+              "Entschieden haben …",
+              "Wer widersprach, …"
+            ]
+          },
+          "wurde": {
+            "aussagen": [
+              {
+                "text": "Ab dem 15. November 1948 gab es in HO-Läden Waren ohne Karte, aber zu sehr hohen Preisen.",
+                "richtig": true,
+                "kurz": "HO ab 15.11.1948: ohne Karte, sehr teuer",
+                "rueck": "Siehe Karte „Der erste freie Laden“."
+              },
+              {
+                "text": "Fleisch, Fett und Zucker blieben bis 1958 auf Karte, obwohl das Ende der Karten für 1950 angekündigt war.",
+                "richtig": true,
+                "kurz": "Karten bis 1958, angekündigt für 1950",
+                "rueck": "Siehe Karte „Plan gegen Wirklichkeit“."
+              },
+              {
+                "text": "1953 wurden die Arbeitsnormen bei gleichem Lohn erhöht; daran entzündete sich der Aufstand vom 17. Juni.",
+                "richtig": true,
+                "kurz": "Normerhöhung 1953 → 17. Juni",
+                "rueck": "Siehe Karte „Adolf Hennecke“."
+              },
+              {
+                "text": "Nach der Währungsreform im Juni 1948 füllten sich im Osten sofort die Schaufenster.",
+                "richtig": false,
+                "rueck": "Nein: Karten und feste Preise blieben, Waren ohne Karte gab es erst ab November in der HO.",
+                "mehr": "Auch der Osten bekam im Juni 1948 neues Geld: Auf alte Reichsmark-Scheine klebte man Kupons („Klebemark“)."
+              },
+              {
+                "text": "Der Zweijahrplan beendete die Lebensmittelkarten im Jahr 1950.",
+                "richtig": false,
+                "rueck": "Nein: Angekündigt war das Ende für 1950, tatsächlich kam es erst 1958.",
+                "mehr": "Im Westen verschwanden die letzten Lebensmittelkarten schon im Frühjahr 1950."
+              },
+              {
+                "text": "Die meisten West-Berliner holten 1948 ihre Lebensmittel im Ostsektor.",
+                "richtig": false,
+                "rueck": "Nein: Im August 1948 waren es weniger als 2 %, auf dem Höhepunkt 1949 etwa 5 %.",
+                "mehr": "Nach Zeitungsberichten nutzten Schieber das Angebot: Kohlen billig im Osten kaufen, im Westen verkaufen."
+              },
+              {
+                "text": "Beim Volksentscheid in Sachsen 1946 stimmten 77,6 % der abgegebenen Stimmen für die Enteignungen.",
+                "richtig": true,
+                "kurz": "Sachsen 1946: 77,6 % Ja zu Enteignungen",
+                "rueck": "Siehe Karte „Volksentscheid in Sachsen“."
+              },
+              {
+                "text": "Adolf Hennecke bekam für seine Rekordschicht ein eigenes Auto.",
+                "richtig": false,
+                "rueck": "Nein: Überliefert sind unter anderem 1,5 kg Fett, 50 Mark und ein Blumenstrauß (Angabe aus zweiter Hand).",
+                "mehr": "Er förderte 24,4 m³ Kohle bei einer Norm von 6,3 m³."
+              }
+            ],
+            "satzanfaenge": [
+              "Aus dem Plan wurde …",
+              "Für die Menschen hieß das …"
+            ]
+          },
+          "gegen": {
+            "aussagen": [
+              {
+                "text": "Andreas Hermes (CDU) lehnte 1945 die Enteignung ohne Entschädigung ab, außer bei Kriegsverbrechern und aktiven Nazis.",
+                "richtig": true,
+                "kurz": "Hermes 1945: keine Enteignung ohne Entschädigung",
+                "rueck": "Siehe Karte „Andreas Hermes gegen die Bodenreform?“."
+              },
+              {
+                "text": "Johann Baptist Gradl (CDU im Osten) warnte 1947 vor einem Übermaß an staatlicher Industriewirtschaft.",
+                "richtig": true,
+                "kurz": "Gradl 1947: zu viel Staat",
+                "rueck": "Siehe Karte „Gegenstimmen aus dem Osten“."
+              },
+              {
+                "text": "Die SPD-Mitglieder in den Westsektoren Berlins lehnten 1946 eine sofortige Vereinigung mit der KPD ab.",
+                "richtig": true,
+                "kurz": "SPD West-Berlin 1946: 82,2 % gegen sofortige Vereinigung",
+                "rueck": "Siehe Karte „Die SED: Vereinigung oder Zwangsvereinigung?“."
+              },
+              {
+                "text": "Kurt Schumacher (SPD) begrüßte 1945 das Bekenntnis der KPD zum Privateigentum.",
+                "richtig": false,
+                "rueck": "Nein: Er schrieb, ein Sozialist könne dieses Bekenntnis nicht unterschreiben.",
+                "mehr": "Schumacher baute 1945 die SPD in den Westzonen neu auf."
+              },
+              {
+                "text": "Die Kollegen lobten Adolf Hennecke einstimmig als Vorbild.",
+                "richtig": false,
+                "rueck": "Nein: Viele beschimpften ihn als „Normbrecher“ (Karte „Adolf Hennecke“).",
+                "mehr": "Fünf Jahre später, 1953, erhöhte die SED die Normen für alle um mindestens 10 %, bei gleichem Lohn."
+              },
+              {
+                "text": "Nach seiner Absetzung 1947 durfte Jakob Kaiser weiter öffentlich gegen die SED sprechen.",
+                "richtig": false,
+                "rueck": "Nein: Er bekam Redeverbot (Karte „Die CDU im Osten“ und S5).",
+                "mehr": "Abgesetzt wurde er, weil er sich weigerte, am Volkskongress der SED teilzunehmen."
+              },
+              {
+                "text": "Kurt Schumacher (SPD) nannte die Parole von der „Einheitspartei“ ein taktisches Manöver.",
+                "richtig": true,
+                "kurz": "Schumacher: „Einheitspartei“ als taktisches Manöver",
+                "rueck": "Siehe Karte „Die SED: Vereinigung oder Zwangsvereinigung?“."
+              },
+              {
+                "text": "Die CDU im Osten wurde 1948 verboten, weil sie gegen den Zweijahrplan stimmte.",
+                "richtig": false,
+                "rueck": "Nein: Die CDU blieb bestehen, arbeitete aber im „Block“ mit der SED (Karte „Die CDU im Osten“).",
+                "mehr": "Gegründet wurde die CDU 1945 in Berlin."
+              }
+            ],
+            "satzanfaenge": [
+              "Widerspruch kam von …",
+              "Die Folgen für sie waren …"
+            ]
+          }
         }
       }
     },

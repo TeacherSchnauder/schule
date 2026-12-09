@@ -149,7 +149,7 @@ export function baueKapitel(spiel, ui, daten) {
     } else if (z.weg === 'sbz' && z.e === 0 && z.s5 < stationen.s5.schritte.length) {
       hoersaal.zeigeLeinwand([['Berlin, Sowjetsektor, 1948', 'h'], ['Teil b) Weg SBZ', 't'], ['Eure Rolle: Bruno Leuschner (1910–1965)', 't'], ['Planer der Deutschen', 't'], ['Wirtschaftskommission (DWK)', 't']]);
       hoersaal.zeigeTafel([['Wer setzt der Macht Grenzen?', 'h'], ['Wer wollte was?', 't'], ['Wer durfte entscheiden?', 't'], ['Was wurde daraus?', 't'], ['Welche Gegenstimme gab es?', 't']]);
-    } else if (z.e === 0 && z.b4 < stationen.b4.schritte.length) {
+    } else if (z.weg !== 'sbz' && z.e === 0 && z.b4 < stationen.b4.schritte.length) {   // Weg SBZ nach S5: nicht Frankfurt zeigen (Fehler 08.12.2026)
       hoersaal.zeigeLeinwand([['Frankfurt am Main, 1948', 'h'], ['Teil b) The Architects of Prosperity', 't'], ['Eure Rolle: Leonhard Miksch (1901–1950)', 't'], ['Volkswirt, Schüler Walter Euckens,', 't'], ['Mitarbeiter Ludwig Erhards', 't']]);
       hoersaal.zeigeTafel([['Wer setzt der Macht Grenzen?', 'h'], ['Plumpe:', 't'], ['  Die Politik muss den Rahmen sichern.', 't'], ['Freiburger Schule:', 't'], ['  So sieht dieser Rahmen aus.', 't']]);
     } else {
@@ -279,7 +279,9 @@ export function baueKapitel(spiel, ui, daten) {
         const sbzV = () => ['vh_kpd', 'vh_smad'].map((n) => { const d = daten.sbz[n], a = z.vorhersagen?.[d.id]; return a?.wert ? `${d.titel.replace(/^S\d: /, '')} ${d.karten.find((x) => x.id === a.wert)?.text || ''}` : ''; }).filter(Boolean).join(' · ');
         const vorhersage = weg === 'west' ? (vh?.wert ? vorhersageText(v, vh) : '') : sbzV();
         const funde = daten.stationen.filter((d) => WEG_IDS[weg].includes(d.id) && z.funde.includes(d.nr)).map((d) => `Station ${d.roemisch} (${d.name}): ${d.fund}`);
-        const e = await steckbriefFenster(ui, { weg, def: daten.dreiWege.steckbrief, alt: {}, vorschlaege: daten.dreiWege.steckbrief.vorschlaege[weg], funde, vorhersage });
+        if (z.sbQuiz?.weg !== weg) z.sbQuiz = { weg };   // Zwischenstand des Quiz (erledigte Fragen bleiben erhalten)
+        const e = await steckbriefFenster(ui, { weg, def: daten.dreiWege.steckbrief, quiz: daten.dreiWege.steckbrief.quiz[weg], stand: z.sbQuiz, funde, vorhersage });
+        spiel.sichere();
         if (!e) return false;
         z.steckbrief = { weg, felder: e.felder, vorhersage, funde };
         z.weg = weg; spiel.sichere();
