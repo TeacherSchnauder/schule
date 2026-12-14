@@ -1,7 +1,9 @@
-// Kapitel II – Epilog im Hörsaal: Bilanz der drei Prognosen, „Wer hat's gesagt?“ mit Plumpes Fazit, Kritiker, neue Tipps, Notizen.
+// Kapitel II – Epilog im Hörsaal: Bilanz der drei Prognosen, „Wer hat's gesagt?“ mit Plumpes Fazit,
+// Indizien-Waage „Mythos Wirtschaftswunder?“ (Abelshauser), „Wer hat's gesagt?“ Runde 2 (Hayek, KPD-Falle), Kritiker, neue Tipps.
 import { el, esc } from '../../../ui/oberflaeche.js';
 import { werSagt } from '../../../ui/einspruch.js';
 import { neueTipps } from './kapsel.js';
+import { indizienWaage } from '../../../ui/waage.js';
 
 function bilanz(ui, liste) {
   return new Promise((fertig) => {
@@ -58,7 +60,27 @@ export function stationEpilog(k) {
         szene: 'hoersaal', pos: H.imhof, text: 'Mit Dr. Imhof sprechen', tu: async () => {
           await k.sag('e_plumpe');
           st().werSagt = await werSagt(ui, daten.wersagt); spiel.sichere();
-          await k.zeige('d_hayek'); await k.zeige('d_abelshauser');
+        },
+      },
+      {
+        // Paket 3 (Wunsch Matthias, 07.12.2026): Kontroverse Abelshauser spielerisch als Indizien-Waage
+        szene: 'hoersaal', pos: H.leinwand, text: 'Mythos Wirtschaftswunder? Zur Waage', tu: async () => {
+          await k.sag('e_wunder');
+          const w = await indizienWaage(ui, daten.wunder);
+          if (!w) return false;
+          st().wunder = w;
+          const W = daten.wunder;
+          st().notizen.e_wunder = `${w.neigung === 'gleich' ? 'Unsere Waage steht im Gleichgewicht.' : `Unsere Waage neigt sich zu: ${W.seiten[w.neigung].titel}.`}\nAm schwersten (3 Steine): ${W.indizien.filter((x) => w.gewichte[x.id] === 3).map((x) => x.text).join(' | ') || '–'}`;
+          spiel.sichere();
+          await k.zeige('d_abelshauser');
+        },
+      },
+      {
+        // Paket 3: Hayek in der Überraschungsrunde, dazu die KPD-Falle
+        szene: 'hoersaal', pos: H.imhof, text: 'Noch eine Runde mit Dr. Imhof', tu: async () => {
+          await k.sag('e_hayek');
+          st().werSagt2 = await werSagt(ui, daten.wersagt2); spiel.sichere();
+          await k.zeige('d_hayek', st().tagebuch.includes('b_hayek1944') ? 'Auf dem Weg West habt ihr Hayek schon in B2 getroffen.' : '');
           await k.sag('e_kritik'); await k.zeige('d_kritiker');
         },
       },

@@ -835,5 +835,55 @@
       "wer": "leuschner",
       "text": "Im Oktober 1949 wird aus der Ostzone die DDR. Leuschner leitet von 1952 bis 1961 die Staatliche Plankommission."
     }
+  ],
+  "e_wunder": [
+    {
+      "wer": "imhof",
+      "text": "Noch eine Frage, über die Historiker streiten. Viele sagen: Am 20. Juni 1948 begann das Wirtschaftswunder."
+    },
+    {
+      "wer": "lena",
+      "text": "Stimmt das etwa nicht?"
+    },
+    {
+      "wer": "imhof",
+      "text": "Werner Abelshauser hält es für einen Mythos. Andere halten dagegen. Legt die Indizien auf die Waage und urteilt dann selbst."
+    }
+  ],
+  "e_hayek": [
+    {
+      "wer": "imhof",
+      "text": "Eine letzte Runde „Wer hat’s gesagt?“. Vier Stimmen, die nach 1945 über die richtige Ordnung stritten."
+    },
+    {
+      "wer": "lena",
+      "text": "Das klingt einfach."
+    },
+    {
+      "wer": "imhof",
+      "text": "Vorsicht. Nicht jeder sagt, was sein Etikett verspricht."
+    }
+  ],
+  "b2_hayek": [
+    {
+      "wer": "eucken",
+      "text": "Wissen Sie, Miksch, ich stehe mit dieser Ordnung nicht allein. Mein Freund Friedrich August von Hayek denkt in vielem ähnlich."
+    },
+    {
+      "wer": "miksch",
+      "text": "Der Wiener, der jetzt in London lehrt? Man hält ihn für einen Feind jedes Staates."
+    },
+    {
+      "wer": "eucken",
+      "text": "Im April vorigen Jahres hat er uns in der Schweiz zusammengeholt, auf dem Mont Pèlerin. Ich war dabei. Wir wollten die Freiheit der Wirtschaft verteidigen."
+    },
+    {
+      "wer": "brenner",
+      "text": "Herr Professor, hier ist das Buch, nach dem Sie gefragt haben: „Der Weg zur Knechtschaft“. Die Ausgabe aus Zürich."
+    },
+    {
+      "wer": "eucken",
+      "text": "Danke, Frau Brenner. Lesen wir nach, was darin wirklich steht, Miksch. Wo würde Hayek zustimmen, wo nicht?"
+    }
   ]
 }

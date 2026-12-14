@@ -33,6 +33,77 @@ function baukasten(ui, def) {
   });
 }
 
+// Hayek in B2: „Würde Hayek zustimmen?“ (drei Aussagen, Ja/Nein, wird geprüft), danach der Gutachter Plumpe.
+// Ergebnis: true oder false (abgebrochen).
+function hayekAufgabe(ui, def) {
+  return new Promise((fertig) => {
+    const f = ui.fenster({ titel: def.titel, klasse: 'breit hayek', kopf: el('div', '', ui.markeHtml('position')), beiSchliessen: (w) => fertig(w === true) });
+    f.inhalt.append(
+      el('p', 'klein hy-erfunden', `${ui.markeHtml('erfunden')} <i>${esc(def.erfunden)}</i>`),
+      el('p', 'auftrag', esc(def.einleitung)),
+    );
+    const antwort = {};   // id → true (Ja) | false (Nein)
+    const liste = el('div', 'hy-liste');
+    const rueck = el('div', 'rueck');
+    const zeilen = {};
+    for (const a of def.aussagen) {
+      const z = el('div', 'hy-zeile', `<p class="hy-text">${esc(a.text)}</p><div class="hy-knoepfe"></div><p class="hy-hinweis" hidden></p>`);
+      const k = z.querySelector('.hy-knoepfe');
+      for (const [wert, name] of [[true, def.ja], [false, def.nein]]) {
+        const b = el('button', 'option hy-wahl ' + (wert ? 'ja' : 'nein'), esc(name)); b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', () => {
+          antwort[a.id] = wert;
+          for (const x of k.children) { const an = x === b; x.classList.toggle('gewaehlt', an); x.setAttribute('aria-pressed', String(an)); }
+          z.classList.remove('falsch', 'richtig'); z.querySelector('.hy-hinweis').hidden = true;
+          rueck.className = 'rueck'; rueck.textContent = '';
+          pruef.disabled = def.aussagen.some((x) => antwort[x.id] === undefined);
+        });
+        k.append(b);
+      }
+      zeilen[a.id] = z; liste.append(z);
+    }
+    f.inhalt.append(liste, rueck);
+    const pruef = el('button', 'knopf', esc(def.pruefen)); pruef.disabled = true;
+    const weiter = el('button', 'knopf', 'Weiter'); weiter.hidden = true;
+    f.fuss.append(pruef, weiter);
+    let phase = 'aufgabe';
+    pruef.addEventListener('click', () => {
+      const falsch = def.aussagen.filter((a) => antwort[a.id] !== a.antwort);
+      for (const a of def.aussagen) {
+        const z = zeilen[a.id], ok = antwort[a.id] === a.antwort, h = z.querySelector('.hy-hinweis');
+        z.classList.toggle('falsch', !ok); z.classList.toggle('richtig', ok);
+        h.hidden = ok; if (!ok) h.textContent = a.hinweis;
+      }
+      if (falsch.length) { rueck.className = 'rueck falsch'; rueck.textContent = def.fehler; return; }
+      // alles richtig: Rückmeldungen zu jeder Aussage zeigen (nebeneinander, damit nichts scrollt)
+      for (const x of f.inhalt.querySelectorAll('.hy-erfunden, .auftrag')) x.hidden = true;
+      liste.classList.add('hy-fertig');
+      for (const a of def.aussagen) {
+        const z = zeilen[a.id];
+        z.querySelector('.hy-knoepfe').replaceWith(el('p', 'hy-antwort', `✓ ${esc(a.antwort ? def.ja : def.nein)}`));
+        z.append(el('div', 'rueckmeldung hy-rueck', `<p>${esc(a.rueck)}</p><p class="quelle">Quelle: ${esc(a.quelle)}</p>`));
+      }
+      rueck.className = 'rueck richtig'; rueck.textContent = def.erfolg;
+      pruef.hidden = true; weiter.hidden = false; phase = 'ergebnis';
+      f.inhalt.scrollTop = 0;
+    });
+    weiter.addEventListener('click', () => {
+      if (phase === 'ergebnis') {
+        phase = 'gutachter';
+        const g = def.gutachter;
+        f.inhalt.innerHTML = '';
+        f.inhalt.append(
+          el('div', 'hy-kopf', `<b>${esc(g.kopf)}</b> ${ui.markeHtml('kontroverse')}`),
+          el('div', 'hy-kaesten', [g.links, g.rechts].map((x) => `<div class="hy-kasten"><b>${esc(x.titel)}</b><p>${esc(x.text)}</p><p class="quelle">${esc(x.quelle)}</p></div>`).join('')),
+          el('div', 'hy-einordnung', `<b>${esc(g.einordnungKopf)}</b><p>${esc(g.einordnung)}</p>`),
+        );
+        return;
+      }
+      f.schliessen(true);
+    });
+  });
+}
+
 export function stationenB(k) {
   const { ui, daten, st, szenen } = k;
   const { frankfurt, buero } = szenen;
@@ -77,6 +148,15 @@ export function stationenB(k) {
             if (!await baukasten(ui, daten.baukasten)) return false;
             ui.schalteFrei('b_prinzipien');
             await k.zeige('d_liste1948');
+          },
+        },
+        {
+          // Hayek als Gegenstimme (nur Weg West), erfundenes Gespräch mit Eucken
+          szene: 'buero', pos: B.gast, text: 'Noch einmal mit Professor Eucken sprechen: Hayeks Buch', tu: async () => {
+            await k.sag('b2_hayek');
+            if (!await hayekAufgabe(ui, daten.hayek)) return false;
+            await k.zeige('b_hayek1944');
+            if (!await k.denk('b2_hayek')) return false;
           },
         },
         {

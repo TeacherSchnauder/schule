@@ -152,6 +152,9 @@ export function baueKapitel(spiel, ui, daten) {
     } else if (z.weg !== 'sbz' && z.e === 0 && z.b4 < stationen.b4.schritte.length) {   // Weg SBZ nach S5: nicht Frankfurt zeigen (Fehler 08.12.2026)
       hoersaal.zeigeLeinwand([['Frankfurt am Main, 1948', 'h'], ['Teil b) The Architects of Prosperity', 't'], ['Eure Rolle: Leonhard Miksch (1901–1950)', 't'], ['Volkswirt, Schüler Walter Euckens,', 't'], ['Mitarbeiter Ludwig Erhards', 't']]);
       hoersaal.zeigeTafel([['Wer setzt der Macht Grenzen?', 'h'], ['Plumpe:', 't'], ['  Die Politik muss den Rahmen sichern.', 't'], ['Freiburger Schule:', 't'], ['  So sieht dieser Rahmen aus.', 't']]);
+    } else if (z.e === 2) {   // Paket 3: Indizien-Waage
+      hoersaal.zeigeLeinwand([['Mythos Wirtschaftswunder?', 'h'], ['20. Juni 1948:', 't'], ['Startschuss', 't'], ['oder lief der Aufschwung schon?', 't'], ['Legt die Indizien auf die Waage.', 't']]);
+      hoersaal.zeigeTafel([['Eure Tipps: 1845 → heute', 'h'], ...P.map((p, i) => [`${i + 1}. ${tippText(z.tippsKapitel1?.[p.id])} → ?`, 't'])]);
     } else {
       hoersaal.zeigeLeinwand([['Bilanz 1845–1957', 'h'], ['Befund · Gegenbefund · Kontroverse', 't'], ['', 't'], ['Im Tribunal entscheidet ihr.', 't']]);
       hoersaal.zeigeTafel([['Eure Tipps: 1845 → heute', 'h'], ...P.map((p, i) => [`${i + 1}. ${tippText(z.tippsKapitel1?.[p.id])} → ${z.tippsNeu ? tippText(z.tippsNeu[p.id]) : '?'}`, 't'])]);
@@ -168,9 +171,9 @@ export function baueKapitel(spiel, ui, daten) {
     figur: () => figurName,
     sag: (id) => ui.dialog(daten.dialoge[id]),
     // Karte aus dem Tagebuch zeigen und freischalten
-    zeige: async (id) => {
+    zeige: async (id, zusatz = '') => {
       const e = eintrag(id), neu = !st().tagebuch.includes(id);
-      await ui.karte({ titel: e.titel, marke: e.marke, text: e.text, sichten: e.sichten, grafik: e.grafik, tabelle: e.tabelle, kurz: e.kurz, foto: e.foto, quelle: e.quelle, klasse: e.grafik || e.tabelle || e.foto ? 'breit' : '', knopf: neu ? 'Ins Tagebuch' : 'Weiter' });
+      await ui.karte({ titel: e.titel, marke: e.marke, text: (zusatz ? zusatz + '\n' : '') + e.text, sichten: e.sichten, grafik: e.grafik, tabelle: e.tabelle, kurz: e.kurz, foto: e.foto, quelle: e.quelle, klasse: e.grafik || e.tabelle || e.foto ? 'breit' : '', knopf: neu ? 'Ins Tagebuch' : 'Weiter' });
       ui.schalteFrei(id);
     },
     zitat: async (id) => {
@@ -301,6 +304,7 @@ export function baueKapitel(spiel, ui, daten) {
     const s = aktuell();
     if (!s) { spiel.setzeZiel('Kapitel II ist abgeschlossen. Eure Notizen findet ihr im Tagebuch.'); return; }
     const i = st()[s.id], schritt = s.schritte[i];
+    if (spiel.szeneName === 'hoersaal') zeigeHoersaal();   // Leinwand und Tafel folgen dem Fortschritt (Paket 3: Waage)
     const text = daten.ziele[s.id][i];
     if (schritt.szene === spiel.szeneName) spiel.setzeZiel(text, schritt.pos, schritt.szene);
     else spiel.setzeZiel(text, TUER[spiel.szeneName]?.() || null, spiel.szeneName);

@@ -370,6 +370,7 @@
     "b2": [
       "Sprecht mit Frau Brenner an der Schreibmaschine.",
       "Professor Eucken ist zu Besuch. Sprecht mit ihm.",
+      "Sprecht noch einmal mit Professor Eucken: Er hat ein Buch seines Freundes Hayek dabei.",
       "Arbeitet am Schreibtisch den Entwurf aus: Welche Preise werden frei?"
     ],
     "b3": [
@@ -389,7 +390,9 @@
     ],
     "e": [
       "Seht euch an der Tafel die Bilanz der drei Prognosen an.",
-      "Sprecht mit Dr. Imhof über Plumpes Fazit und seine Kritiker.",
+      "Sprecht mit Dr. Imhof über Plumpes Fazit.",
+      "Geht zur Leinwand: Mythos Wirtschaftswunder? Legt die Indizien auf die Waage.",
+      "Sprecht noch einmal mit Dr. Imhof: „Wer hat’s gesagt?“, Runde 2, und Plumpes Kritiker.",
       "Legt am Pult eure neuen Tipps in die Zeitkapsel."
     ],
     "s1": [
@@ -693,6 +696,14 @@
       "text": "Im Spiel liegen Euckens Prinzipien 1948 als fertige Liste auf dem Tisch. Tatsächlich hat Eucken sie erst 1949 und im Buch von 1952 in dieser Form veröffentlicht. Auch der Besuch im Büro ist erfunden. Die Ideen waren 1948 aber unter seinen Schülern bekannt."
     },
     {
+      "id": "b_hayek1944",
+      "reiter": "dokumente",
+      "marke": "kontroverse",
+      "titel": "Hayek 1944 und Plumpes Bild von ihm",
+      "text": "Plumpe stellt Hayek als Gegner jeder staatlichen Lenkung dar, der den Staat weitgehend heraushalten will. Hayeks Buch von 1944 sagt mehr: Er wollte einen festen Rechtsrahmen für den Wettbewerb und hielt einen Schutz vor bitterer Not für alle für möglich. Gegen Planung zu sein, hieß für ihn nicht, „dogmatisches Laissez-faire“ zu vertreten. Auch unter den Befürwortern des Marktes gab es also Gegenmeinungen.\nPlumpes Einwand bleibt: Eucken und Hayek brauchen beide einen klugen Staat. Woher dessen Klugheit kommen soll, erklären beide nicht.\nDas Gespräch zwischen Eucken und Miksch ist erfunden. Belegt ist die Freundschaft: Eucken war im April 1947 auf Hayeks Konferenz dabei, bei der die Mont Pèlerin Society gegründet wurde.",
+      "quelle": "Werner Plumpe, Das kalte Herz (2019), S. 380; F. A. Hayek, The Road to Serfdom (1944), Kap. 1, 3 und 9; Mont Pèlerin Society, Gründungstagung 1.–10. April 1947 (Teilnahme Euckens: Kolev/Goldschmidt/Hesse, „Walter Eucken’s role in the early history of the Mont Pèlerin Society“)"
+    },
+    {
       "id": "b_smw",
       "reiter": "begriffe",
       "marke": "theorie",
@@ -759,17 +770,17 @@
       "id": "d_hayek",
       "reiter": "dokumente",
       "marke": "kontroverse",
-      "titel": "Hayek: Was heißt hier „sozial“?",
-      "text": "Der Ökonom Friedrich August von Hayek kritisierte später das Wort „sozial“ als „Wieselwort“: Es höhle jeden Begriff aus, vor den man es setzt. Für ihn war offen, wie viel Ausgleich eine Marktwirtschaft verträgt. Das ist ein Blick voraus und eine Gegenstimme von liberaler Seite.",
-      "quelle": "Hayeks Aufsatz „Was ist und was heißt ‚sozial‘?“; hier nach Fuchs-Goldschmidt/Goldschmidt (2013). Originaltext und Jahr werden noch geprüft"
+      "titel": "Hayek: Gegen Planung, aber nicht für „Laissez-faire“",
+      "text": "Friedrich August von Hayek (1899–1992) warnte 1944 davor, dass staatliche Planung der Wirtschaft in die Unfreiheit führe. Ein reines „Laissez-faire“ (der Staat tut gar nichts) lehnte er aber ab: Er wollte feste Regeln für den Wettbewerb und hielt einen Schutz vor bitterer Not für alle für möglich.\nHayek ist eine Gegenstimme von liberaler Seite: Auch unter den Befürwortern des Marktes gab es Streit über den richtigen Weg.",
+      "quelle": "F. A. Hayek, The Road to Serfdom (1944), Kap. 1, 3 und 9. Zusammenfassung in eigenen Worten."
     },
     {
       "id": "d_abelshauser",
       "reiter": "dokumente",
       "marke": "kontroverse",
       "titel": "Abelshauser: Mythos Wirtschaftswunder?",
-      "text": "Der Wirtschaftshistoriker Werner Abelshauser bezweifelt, dass Währungsreform und Preisfreigabe den Aufschwung ausgelöst haben. Nach seiner Deutung hatte der Wiederaufbau schon vorher begonnen. Andere Forscher messen der Reform größeres Gewicht bei.",
-      "quelle": "Werner Abelshauser, in: Aus Politik und Zeitgeschichte 27/2018"
+      "text": "Der Wirtschaftshistoriker Werner Abelshauser hält das „Wirtschaftswunder“ für einen Mythos: Der Aufschwung begann schon im Herbst 1947. Grundlage waren ein weitgehend erhaltener Kapitalstock und viele Arbeitskräfte. Eingebrochen war die Produktion vor allem, weil das Transportsystem gelähmt war, nicht weil die Fabriken zerstört waren. Die Währungsreform sei „nicht hinreichend, aber doch notwendig“ gewesen.\nAlbrecht Ritschl widersprach schon 1985: Die Reform habe die Produktion tatsächlich angeschoben. Auch die Deutsche Bundesbank sieht in ihr einen entscheidenden Anstoß.\nUmstritten ist also, wie viel Gewicht die Reform hatte.",
+      "quelle": "Werner Abelshauser, Aus Politik und Zeitgeschichte 27/2018 (CC BY-NC-ND 3.0 DE); Albrecht Ritschl, Vierteljahrshefte für Zeitgeschichte 33 (1985), S. 149–161; Deutsche Bundesbank, „Währungsreform 1948“"
     },
     {
       "id": "d_kritiker",
@@ -1286,7 +1297,9 @@
     "s4_denkpause": "S4: Wer trägt die Kosten des Plans?",
     "s5_regler": "S5: Eigenständigkeit der CDU im Osten (eure Einschätzung)",
     "s5_einspruch": "S5: Eure Antwort an Piketty",
-    "s4_norm": "S4: Henneckes Rekord und die Normerhöhung 1953"
+    "s4_norm": "S4: Henneckes Rekord und die Normerhöhung 1953",
+    "e_wunder": "Epilog: Mythos Wirtschaftswunder? (eure Waage)",
+    "b2_hayek": "B2: Woher soll die Klugheit des Staates kommen?"
   },
   "denkpausen": {
     "a1_denkpause": {
@@ -1390,6 +1403,21 @@
       ],
       "hinweis": "Hier gibt es keine richtige Antwort. Begründet eure Sicht mit mindestens einem Beispiel aus dem Spiel.",
       "min": 60
+    },
+    "b2_hayek": {
+      "titel": "Denkpause",
+      "frage": "Eucken und Hayek brauchen beide einen klugen Staat. Woher soll diese Klugheit kommen?",
+      "impulse": [
+        "Bei Eucken setzt der Staat die Regeln. Wer sorgt dafür, dass er sie klug setzt?",
+        "Bei Hayek soll sich der Staat weitgehend heraushalten. Wer beschließt das, und wer wacht darüber?"
+      ],
+      "satzanfaenge": [
+        "Klug wird ein Staat, wenn …",
+        "Gefährlich wird es, wenn …",
+        "Eucken würde sagen …"
+      ],
+      "hinweis": "Hier gibt es keine richtige Antwort. Stichpunkte genügen. Eure Notiz landet in den Notizen.",
+      "min": 30
     }
   },
   "zuordnung_a2": {
@@ -2343,6 +2371,34 @@
     "preisschere": {
       "titel": "Preisschere (1948)",
       "text": "So nannte man 1948 in der Ostzone den Abstand zwischen den billigen Kartenpreisen (wenig Ware) und den teuren freien Preisen (Ware ohne Karte). In der Wirtschaftsgeschichte meint „Preisschere“ oft etwas anderes: den Abstand zwischen Agrar- und Industriepreisen."
+    },
+    "bizone": {
+      "titel": "Bizone",
+      "text": "Die <b>amerikanische und die britische Besatzungszone</b>, die seit dem 1. Januar 1947 gemeinsam verwaltet wurden (amtlich: „Vereinigtes Wirtschaftsgebiet“). Dazu gehörte auch Frankfurt am Main."
+    },
+    "produktion": {
+      "titel": "Industrieproduktion",
+      "text": "Alles, was die Fabriken eines Gebiets herstellen, zusammengerechnet."
+    },
+    "anlagevermoegen": {
+      "titel": "Anlagevermögen",
+      "text": "Der Wert von <b>Gebäuden und Maschinen</b>, mit denen eine Firma arbeitet."
+    },
+    "arbeitskraefte": {
+      "titel": "Arbeitskräftepotenzial",
+      "text": "<b>Alle Menschen, die arbeiten könnten</b>, auch wenn sie gerade keine Stelle haben."
+    },
+    "demontage": {
+      "titel": "Demontage",
+      "text": "Die Siegermächte <b>bauten Fabriken ab</b> und nahmen die Maschinen mit, als Ausgleich für die Kriegsschäden (Reparationen)."
+    },
+    "kaufkraft": {
+      "titel": "Kaufkraft",
+      "text": "Was man für sein Geld <b>kaufen kann</b>. Steigen die Preise schneller als der Lohn, sinkt die Kaufkraft."
+    },
+    "wieselwort": {
+      "titel": "Was ist ein Wieselwort?",
+      "text": "Ein Wiesel ist ein kleines Raubtier. Man erzählte sich: Es kann ein Ei aussaugen, ohne dass man es der Schale ansieht. Von außen sieht das Ei heil aus, innen ist es leer.<br>Hayek meinte: Genau das macht das Wort „sozial“. Setzt man es vor einen Begriff, klingt er gut, sagt aber nichts Genaues mehr. Beispiel: Was genau ist „soziale Gerechtigkeit“? Jeder versteht etwas anderes darunter.<br><b>Gegenstimme:</b> Für Müller-Armack hieß „sozial“ etwas Bestimmtes: sozialer Ausgleich.<br><small>Hayek, Die verhängnisvolle Anmaßung (engl. The Fatal Conceit, 1988), Kap. 7, Abschnitt „Das Wieselwort »sozial«“, in eigenen Worten.</small>"
     }
   },
   "korb": {
@@ -3298,6 +3354,263 @@
       "gleicherWeg": "Achtung: Dieser Steckbrief stammt vom selben Weg wie eurer. Fragt eure Lehrkraft, wer eure Partnerin oder euer Partner ist.",
       "keinSteckbrief": "In diesem Text steht kein Steckbrief. Euer Partner soll auf „Meinen Steckbrief kopieren“ tippen und den Text noch einmal schicken.",
       "ohnePartner": "Ihr habt noch keinen Steckbrief eingelesen. Ohne ihn fehlt euch im Epilog der andere Weg. Ihr könnt ihn später über das Tagebuch oder die Lehrkraft einfügen."
+    }
+  },
+  "wunder": {
+    "titel": "Mythos Wirtschaftswunder? Die Indizien-Waage",
+    "vorspann": "Viele sagen: Am 20. Juni 1948 begann mit Währungsreform und Preisfreigabe das „Wirtschaftswunder“. Der Wirtschaftshistoriker Werner Abelshauser hält das für einen Mythos. Legt jedes Indiz in die Schale der These, die es stützt.",
+    "seiten": {
+      "reform": {
+        "titel": "Startschuss 20. Juni",
+        "these": "Erst das neue Geld und die freien Preise haben die Wirtschaft in Schwung gebracht.",
+        "wer": "u. a. Deutsche Bundesbank, Albrecht Ritschl",
+        "bild": "Das Fahrrad stand. Erst der Stoß am 20. Juni brachte es in Fahrt."
+      },
+      "aufbau": {
+        "titel": "Aufschwung lief schon",
+        "these": "Die Wirtschaft war schon in Schwung. Fabriken, Maschinen und Arbeitskräfte waren da.",
+        "wer": "Werner Abelshauser",
+        "bild": "Das Fahrrad rollte schon. Der Stoß hat es höchstens schneller gemacht."
+      }
+    },
+    "anzahl": 6,
+    "indizien": [
+      {
+        "id": "r1",
+        "seite": "reform",
+        "text": "In den zwei Monaten bis August 1948 stellten die Fabriken der Bizone ein Viertel mehr her, bis Jahresende noch einmal 23 % mehr.",
+        "quelle": "Deutsche Bundesbank, „Währungsreform 1948“, Abschnitt „Die Folgen der Reformen“ (in eigenen Worten)",
+        "rueck": "Der steile Anstieg direkt nach dem 20. Juni ist das Hauptargument derer, die in der Reform den Startschuss sehen.",
+        "kurz": [
+          "bizone"
+        ]
+      },
+      {
+        "id": "r2",
+        "seite": "reform",
+        "text": "Am Montag nach der Reform lagen in vielen Läden plötzlich wieder Waren, die es lange nicht gegeben hatte.",
+        "quelle": "Deutsche Bundesbank, „Währungsreform 1948“, Abschnitt „Die Folgen der Reformen“ (in eigenen Worten); „Schaufenstereffekt“",
+        "rueck": "Die vollen Schaufenster sind das bekannteste Bild für eine schlagartige Wirkung der Reform."
+      },
+      {
+        "id": "r3",
+        "seite": "reform",
+        "text": "Ein Forscher prüfte die alten Zahlen, zum Beispiel mit dem Stromverbrauch der Fabriken. Ergebnis: Der Sprung nach der Reform war echt, kein Messfehler. (Ritschl 1985)",
+        "quelle": "Albrecht Ritschl, Die Währungsreform von 1948 und der Wiederaufstieg der westdeutschen Industrie, in: Vierteljahrshefte für Zeitgeschichte 33 (1985), S. 149 (in eigenen Worten)",
+        "rueck": "Mit seiner Prüfung widersprach Ritschl den Forschern Mathias Manz und Werner Abelshauser. Der Sprung nach der Reform war also nicht nur eine Frage der Messung."
+      },
+      {
+        "id": "r4",
+        "seite": "reform",
+        "text": "Wäre der Aufschwung von selbst gekommen, hätten sich alle Zonen ähnlich entwickeln müssen. Sie entwickelten sich aber unterschiedlich. (Ritschl 1985)",
+        "quelle": "Albrecht Ritschl, Die Währungsreform von 1948 und der Wiederaufstieg der westdeutschen Industrie, in: Vierteljahrshefte für Zeitgeschichte 33 (1985), S. 161 (in eigenen Worten)",
+        "rueck": "Wenn überall dieselben Kräfte wirkten, müssten sich die Zonen ähneln. Unterschiede sprechen dafür, dass die Politik etwas bewirkt hat."
+      },
+      {
+        "id": "r5",
+        "seite": "reform",
+        "text": "Mit der D-Mark konnte man für seinen Lohn wieder viel mehr kaufen (die Kaufkraft stieg).",
+        "quelle": "Deutsche Bundesbank, „Währungsreform 1948“, Abschnitt „Die Folgen der Reformen“ (in eigenen Worten)",
+        "rueck": "Für Lohn konnte man wieder etwas kaufen. Das ist ein Argument für eine direkte Wirkung des neuen Geldes.",
+        "kurz": [
+          "kaufkraft"
+        ]
+      },
+      {
+        "id": "a1",
+        "seite": "aufbau",
+        "text": "Die Produktion der Fabriken (Industrieproduktion) stieg schon ab Herbst 1947, also mehrere Monate vor der Reform.",
+        "quelle": "Werner Abelshauser, Wunder gibt es immer wieder. Mythos Wirtschaftswunder, in: Aus Politik und Zeitgeschichte 27/2018 (in eigenen Worten)",
+        "rueck": "Wenn das Wachstum schon vorher lief, kann die Reform nicht der Startschuss gewesen sein.",
+        "kurz": [
+          "produktion"
+        ]
+      },
+      {
+        "id": "a2",
+        "seite": "aufbau",
+        "text": "Trotz der Bomben war das Anlagevermögen der Industrie 1945 rund 20 % größer als 1936.",
+        "quelle": "Werner Abelshauser, Wunder gibt es immer wieder. Mythos Wirtschaftswunder, in: Aus Politik und Zeitgeschichte 27/2018 (in eigenen Worten)",
+        "rueck": "Trotz der Bomben war vieles noch da. Darauf konnte der Wiederaufbau aufbauen, mit oder ohne Reform.",
+        "kurz": [
+          "anlagevermoegen"
+        ]
+      },
+      {
+        "id": "a3",
+        "seite": "aufbau",
+        "text": "1948 gab es in der Bizone 17,7 % mehr Menschen, die arbeiten konnten (Arbeitskräftepotenzial), als 1936.",
+        "quelle": "Werner Abelshauser, Wunder gibt es immer wieder. Mythos Wirtschaftswunder, in: Aus Politik und Zeitgeschichte 27/2018 (in eigenen Worten)",
+        "rueck": "Viele Arbeitskräfte, dazu Millionen Vertriebene und Flüchtlinge: eine Kraft, die schon vor der Reform wirkte.",
+        "kurz": [
+          "bizone",
+          "arbeitskraefte"
+        ]
+      },
+      {
+        "id": "a4",
+        "seite": "aufbau",
+        "text": "Die Fabriken standen oft noch. Die Produktion brach vor allem ein, weil die Transportwege nicht funktionierten.",
+        "quelle": "Werner Abelshauser, Wunder gibt es immer wieder. Mythos Wirtschaftswunder, in: Aus Politik und Zeitgeschichte 27/2018 (in eigenen Worten)",
+        "rueck": "Wer Bahnen und Wege repariert, bringt die Produktion wieder in Gang, auch ohne neues Geld."
+      },
+      {
+        "id": "a5",
+        "seite": "aufbau",
+        "text": "Die Siegermächte bauten viel weniger Fabriken ab (Demontage) als geplant: bis 1949 nur noch 38 % des ursprünglichen Plans.",
+        "quelle": "Werner Abelshauser, Wunder gibt es immer wieder. Mythos Wirtschaftswunder, in: Aus Politik und Zeitgeschichte 27/2018 (in eigenen Worten)",
+        "rueck": "Es wurde viel weniger abgebaut als geplant. So blieben mehr Anlagen für den Wiederaufbau.",
+        "kurz": [
+          "demontage"
+        ]
+      }
+    ],
+    "gewichten": "Wie schwer wiegt jedes Indiz für euch? Tippt auf 1, 2 oder 3 Steine. Kein Richtig, kein Falsch.",
+    "schluss": {
+      "abelshauser": "Übrigens: Auch Abelshauser hält die Währungsreform für „nicht hinreichend, aber doch notwendig“. Das heißt: Ohne die Reform wäre es nicht gegangen, aber sie allein hat auch nicht gereicht. Ein Beispiel: Ein Führerschein ist zum Autofahren notwendig, aber nicht hinreichend: Man braucht auch ein Auto. Gestritten wird also darüber, wie viel Gewicht die Reform hatte. Die Forschung gewichtet die Gründe bis heute unterschiedlich.",
+      "gutachterKopf": "Der Gutachter: Werner Plumpe (2023)",
+      "gutachter": "Plumpe hält die unmittelbare Wirkung der Reform für sehr groß. Er sieht noch etwas anderes: Die Erzählung vom radikalen Neuanfang wurde selbst zum Mythos. Und dieser Mythos bildete „einen der Treibsätze des Wirtschaftswunders“.",
+      "frage": "Zum Nachdenken: Kann eine Erzählung die Wirtschaft antreiben?",
+      "quelle": "Werner Plumpe, Die Währungsreform von 1948 und ihre Bedeutung für die Gegenwart, Zeitgeschichte AKTUELL (Konrad-Adenauer-Stiftung), 16.6.2023; Abelshauser, APuZ 27/2018"
+    },
+    "thesenKopf": "Die zwei Thesen in einfachen Worten",
+    "urteilKopf": "Euer Urteil"
+  },
+  "wersagt2": {
+    "titel": "Wer hat’s gesagt? Runde 2: Vorsicht, Falle!",
+    "vorspann": "Vier Stimmen, die nach 1945 über die richtige Wirtschaftsordnung stritten. Manches klingt anders, als ihr erwartet. Ordnet jede Aussage zu.",
+    "personen": [
+      {
+        "id": "kpd",
+        "name": "KPD",
+        "info": "Aufruf vom 11. Juni 1945"
+      },
+      {
+        "id": "eucken",
+        "name": "Eucken",
+        "info": "Freiburger Schule"
+      },
+      {
+        "id": "hayek",
+        "name": "Hayek",
+        "info": "Ökonom, gegen Planwirtschaft"
+      },
+      {
+        "id": "armack",
+        "name": "Müller-Armack",
+        "info": "prägte „Soziale Marktwirtschaft“"
+      }
+    ],
+    "aussagen": [
+      {
+        "wer": "kpd",
+        "text": "„Völlig ungehinderte Entfaltung des freien Handels und der privaten Unternehmerinitiative auf der Grundlage des Privateigentums.“",
+        "rueck": "Überrascht? Das forderte die KPD im Juni 1945 in Berlin. Drei Jahre später plante die SED die Wirtschaft.\nWarum schreibt eine kommunistische Partei so etwas? Eure Partnerin oder euer Partner vom Weg SBZ kennt den Aufruf.",
+        "quelle": "Aufruf des Zentralkomitees der KPD vom 11. Juni 1945, Punkt 2; Wortlaut (German History in Documents and Images)"
+      },
+      {
+        "wer": "eucken",
+        "text": "„Ein tiefer Trieb zur Beseitigung von Konkurrenz und Erwerbung einer Monopolstellung ist überall und stets lebendig.“",
+        "rueck": "Das klingt nach Kapitalismuskritik, stammt aber von Eucken. Seine Folgerung war eine andere als bei Marx: Der Staat muss den Wettbewerb schützen, etwa durch ein Kartellverbot.",
+        "quelle": "Walter Eucken, in: ORDO 2 (1949), S. 4 f.; Wortlaut"
+      },
+      {
+        "wer": "armack",
+        "text": "Die Soziale Marktwirtschaft soll „das Prinzip der Freiheit auf dem Markte mit dem des sozialen Ausgleichs“ verbinden.",
+        "rueck": "Das ist die bekannteste Formel der Sozialen Marktwirtschaft. Markt und sozialer Ausgleich gehören für Müller-Armack zusammen.",
+        "quelle": "Alfred Müller-Armack, Artikel „Soziale Marktwirtschaft“, in: Handwörterbuch der Sozialwissenschaften, Bd. 9 (1956), S. 390; Wortlaut"
+      },
+      {
+        "wer": "kpd",
+        "text": "„Wir sind der Auffassung, daß der Weg, Deutschland das Sowjetsystem aufzuzwingen, falsch wäre …“",
+        "rueck": "Auch das steht im KPD-Aufruf von 1945. Die Quellensammlung GHDI nennt den Aufruf „bewusst moderat“ formuliert.\nPasst das zu dem, was ab 1948 in der Ostzone geschah?",
+        "quelle": "Aufruf des Zentralkomitees der KPD vom 11. Juni 1945; Wortlaut, gekürzt (German History in Documents and Images, Einleitung)"
+      },
+      {
+        "wer": "hayek",
+        "text": "Das Wort „sozial“ ist ein „Wieselwort“: Es macht jeden Begriff leer, vor den man es setzt.",
+        "rueck": "Hayek schrieb das 1988. Er stellte damit auch den Namen „Soziale Marktwirtschaft“ infrage: Selbst unter Marktbefürwortern war umstritten, wie viel „sozial“ sein darf.",
+        "quelle": "F. A. Hayek, Die verhängnisvolle Anmaßung (engl. The Fatal Conceit, 1988), Kap. 7, Abschnitt „Das Wieselwort »sozial«“ (in eigenen Worten)",
+        "kurz": [
+          "wieselwort"
+        ]
+      }
+    ],
+    "fazit": {
+      "titel": "Etiketten täuschen",
+      "vorspann": "Was diese Runde zeigt:",
+      "bausteine": [
+        {
+          "name": "KPD 1945",
+          "text": "klang marktfreundlich. Drei Jahre später plante die SED. Passen Programm und spätere Politik zusammen?"
+        },
+        {
+          "name": "Hayek",
+          "text": "war gegen Planung, aber nicht für einen Staat, der gar nichts tut."
+        },
+        {
+          "name": "Eucken",
+          "text": "sah die Gefahr wirtschaftlicher Macht ähnlich wie Marx, zog aber andere Schlüsse."
+        },
+        {
+          "name": "Müller-Armack und Hayek",
+          "text": "waren beide für den Markt und stritten trotzdem über das Wort „sozial“."
+        }
+      ],
+      "schluss": "Für das Tribunal heißt das: Prüft, was jemand sagt und was daraus wurde, nicht nur, wie er genannt wird.",
+      "quelle": "Belege bei den einzelnen Aussagen.",
+      "einordnung": "Die Zuordnung der Aussagen ist belegt. Wie ihr die Positionen bewertet, entscheidet ihr selbst."
+    }
+  },
+  "hayek": {
+    "titel": "Würde Hayek zustimmen?",
+    "erfunden": "Erfunden, aber möglich: Eucken und Hayek waren eng befreundet. Im April 1947 war Eucken bei der Gründungstagung der Mont Pèlerin Society dabei, zu der Hayek eingeladen hatte. Dass Eucken im Juni 1948 mit Miksch über Hayeks Buch spricht, ist eine Erfindung des Spiels.",
+    "einleitung": "Hayeks Buch „Der Weg zur Knechtschaft“ (1944) gilt als Kampfschrift gegen den Staat. Prüft das: Würde Hayek diesen drei Aussagen nach seinem Buch von 1944 zustimmen?",
+    "ja": "Hayek würde zustimmen",
+    "nein": "Hayek würde nicht zustimmen",
+    "pruefen": "Prüfen",
+    "fehler": "Mindestens eine Antwort stimmt nicht mit dem Buch überein (rot). Lest den Hinweis und ändert die Antwort.",
+    "erfolg": "Alles richtig. Hayek war komplizierter, als sein Ruf vermuten lässt: Auch unter den Befürwortern des Marktes gab es Gegenmeinungen.",
+    "aussagen": [
+      {
+        "id": "regeln",
+        "text": "Der Staat setzt feste Regeln für den Wettbewerb.",
+        "antwort": true,
+        "hinweis": "Schaut in Kapitel 3 („Individualism and Collectivism“): Was braucht der Wettbewerb nach Hayek, damit er gut funktioniert?",
+        "rueck": "Hayek wollte einen sorgfältig durchdachten Rechtsrahmen für den Wettbewerb. Dass die bisherigen Regeln schlecht seien, sei kein Grund, auf Regeln zu verzichten.",
+        "quelle": "F. A. Hayek, The Road to Serfdom (1944), Kap. 3 (in eigenen Worten)"
+      },
+      {
+        "id": "plan",
+        "text": "Eine Behörde plant, was produziert wird.",
+        "antwort": false,
+        "hinweis": "Das ist der Kern des Buchs. Was warnt Hayek über eine zentrale Planung der Wirtschaft?",
+        "rueck": "Genau davor warnt das Buch: Wenn eine Behörde die Wirtschaft plant, führe das in die Unfreiheit.",
+        "quelle": "F. A. Hayek, The Road to Serfdom (1944), Kap. 3 bis 7 (in eigenen Worten)"
+      },
+      {
+        "id": "laissez",
+        "text": "Der Staat soll gar nichts tun (Laissez-faire).",
+        "antwort": false,
+        "hinweis": "Das ist die Überraschung. Schaut in Kapitel 3: Was schreibt Hayek über ein „dogmatisches Laissez-faire“?",
+        "rueck": "Gegen Planung zu sein heiße nicht, ein „dogmatisches Laissez-faire“ zu vertreten (Kap. 3, eigene Übersetzung, sinngemäß). Schon in Kapitel 1 schrieb er sinngemäß: Nichts habe der liberalen Sache so geschadet wie das starre Festhalten am Laissez-faire.",
+        "quelle": "F. A. Hayek, The Road to Serfdom (1944), Kap. 1 und 3 (in eigenen Worten)"
+      }
+    ],
+    "gutachter": {
+      "kopf": "Hayek in Plumpes Buch",
+      "links": {
+        "titel": "Hayek widerspricht",
+        "text": "Der Ökonom Friedrich August von Hayek hielt einen Staat, der die Wirtschaft lenkt, für gefährlich. Wohin das führt, sah er in der Sowjetunion und im nationalsozialistischen Deutschland. Der Markt sei eine bessere „Problemlösungsmaschine“ als jede Behörde. Der Staat solle sich deshalb weitgehend heraushalten.",
+        "quelle": "Plumpe, Das kalte Herz, S. 380 (in eigenen Worten)"
+      },
+      "rechts": {
+        "titel": "Plumpe als Gutachter",
+        "text": "Plumpe meint: Hayeks Hoffnung ist widersprüchlich. Auch wenn sich der Staat heraushalten soll, muss die Politik das erst einmal beschließen. Ob Eucken oder Hayek: Beide brauchen am Ende einen klugen Staat. Woher diese Klugheit kommen soll, erklären beide nicht.",
+        "quelle": "Plumpe, Das kalte Herz, S. 380 (in eigenen Worten)"
+      },
+      "einordnungKopf": "Einordnung",
+      "einordnung": "Plumpe stellt Hayek zugespitzt dar. Hayek selbst schrieb 1944, nichts habe der liberalen Sache so geschadet wie das starre Festhalten am „Laissez-faire“ (der Staat soll gar nichts tun). Er wollte einen festen Rechtsrahmen für den Wettbewerb. Das habt ihr eben selbst geprüft."
     }
   }
 }

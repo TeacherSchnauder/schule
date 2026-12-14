@@ -75,6 +75,7 @@ export function werSagt(ui, def) {
           if (!treffer) reihe.children[def.personen.findIndex((q) => q.id === a.wer)].classList.add('richtig');
           f.inhalt.append(el('div', 'rueckmeldung', `<p><b>${treffer ? 'Richtig.' : `Nicht ganz. Das war: ${esc(name(a.wer))}.`}</b></p>${a.rueck.split('\n').map((t) => `<p>${esc(t)}</p>`).join('')}`),
             el('p', 'quelle', 'Quelle: ' + esc(a.quelle)));
+          if (a.kurz) { f.inhalt.insertAdjacentHTML('beforeend', ui.kurzBoxen(a.kurz)); f.inhalt.querySelectorAll('details.kurz').forEach((x) => { x.open = true; }); }
           const weiter = el('button', 'knopf', i < def.aussagen.length - 1 ? 'Nächste Aussage' : 'Auswertung');
           weiter.addEventListener('click', () => { i++; if (i < def.aussagen.length) zeige(); else fazit(); });
           f.fuss.append(weiter);

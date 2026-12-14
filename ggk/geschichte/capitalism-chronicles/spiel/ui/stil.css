@@ -640,7 +640,7 @@ blockquote.einwand .wer, blockquote.aussage .wer { display: block; font-size: 0.
 .rueckmeldung { margin: 0.6em 0; padding: 0.55em 0.9em; background: rgba(43,37,32,0.05); border-left: 3px solid var(--messing-dunkel); }
 .rueckmeldung p { margin: 0.3em 0; }
 blockquote.aussage { margin: 0.6em 0; padding: 0.8em 1.1em; background: var(--papier-hell); border: 1px solid rgba(43,37,32,0.3); border-left: 5px solid var(--messing-dunkel); font-size: 1.15rem; font-style: italic; }
-.wersagt .personen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; margin: 0.5em 0; }
+.wersagt .personen { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.5em; margin: 0.5em 0; }
 .wersagt .person { text-align: center; }
 .wersagt .person b { display: block; font-family: var(--titel); font-weight: 400; font-size: 1.05rem; }
 .wersagt .schritte { margin-bottom: 0.4em; }
@@ -970,3 +970,116 @@ pre.steckbrief { white-space: pre-wrap; font-family: var(--text, serif); font-si
 .sq-aussage.uebersehen { border-color: #b08a1e; background: #fbf3d9; }
 .sq-eigen { margin-top: 0.5em; }
 .sq-eigen textarea { width: 100%; }
+
+/* Indizien-Waage (Kapitel II, Epilog, Paket 3) */
+.fenster.waage { width: min(980px, 96vw); }
+.waage .wg-vorspann { margin: 0 0 0.2em; }
+.wg-bild { display: flex; justify-content: center; }
+.wg-svg { width: min(270px, 60vw); height: auto; display: block; }
+.wg-svg .wg-staender { fill: #6b5a48; }
+.wg-svg .wg-balken rect { fill: #8a6a3c; }
+.wg-svg .wg-achse { fill: #3a2f25; }
+.wg-svg .wg-schale line { stroke: #5b4c3c; stroke-width: 1.5; }
+.wg-svg .wg-schale path { fill: #b88a3e; stroke: #6b4f24; stroke-width: 1.2; }
+.wg-svg .wg-schale.l path { fill: #8f3f2c; }
+.wg-svg .wg-schale.r path { fill: #3f5f7a; }
+.wg-svg .wg-schale text { fill: #fff; font: 700 13px "Source Serif 4", Georgia, serif; text-anchor: middle; }
+.wg-mitte { display: flex; align-items: center; justify-content: center; gap: 0.6em; margin: 0.3em 0 0.5em; flex-wrap: wrap; }
+.wg-karte { flex: 1 1 340px; max-width: 520px; padding: 0.45em 0.8em; background: var(--papier-hell); border: 1px solid rgba(43,37,32,0.35); border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.wg-karte p { margin: 0.15em 0; font-size: 0.98rem; }
+.wg-karte .wg-quelle, .wg-karte .wg-zaehler { display: block; color: var(--tinte-weich); font-size: 0.74rem; }
+.wg-wurf { min-width: 9.5em; }
+.wg-wurf.l { background: #8f3f2c; color: #fff; }
+.wg-wurf.r { background: #3f5f7a; color: #fff; }
+.wg-auftrag { margin: 0.1em 0; text-align: center; font-size: 0.98rem; }
+.wg-spalten { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7em; }
+.wg-spalte h4 { margin: 0 0 0.25em; font-size: 0.95rem; }
+.wg-spalte h4 small { font-weight: 400; color: var(--tinte-weich); font-size: 0.72rem; }
+.wg-spalte.reform h4 { color: #8f3f2c; }
+.wg-spalte.aufbau h4 { color: #3f5f7a; }
+.wg-chips { display: grid; gap: 0.25em; }
+.wg-chip { padding: 0.25em 0.5em; border: 1px solid rgba(43,37,32,0.3); border-left-width: 4px; border-radius: 3px; background: var(--papier-hell); font-size: 0.82rem; line-height: 1.3; cursor: pointer; }
+.wg-spalte.reform .wg-chip { border-left-color: #8f3f2c; }
+.wg-spalte.aufbau .wg-chip { border-left-color: #3f5f7a; }
+.wg-chip.falsch { background: #f8e9e5; border-color: #9b2f22; }
+.wg-chip .wg-hinweis { display: block; color: #9b2f22; font-size: 0.76rem; margin-top: 0.1em; }
+.wg-steine { float: right; display: inline-flex; gap: 0.2em; margin: 0 0 0.2em 0.5em; }
+.wg-stein { width: 1.35em; height: 1.35em; min-height: 0; padding: 0; border-radius: 50%; border: 1.5px solid #6b5a48; background: transparent; cursor: pointer; }
+.wg-stein.an { background: #6b5a48; }
+.wg-schwer { margin: 0.2em 0 0.4em 1.2em; font-size: 0.85rem; }
+.wg-urteil { width: 100%; }
+.wg-urteil textarea { width: 100%; }
+.wg-gutachter { margin: 0.5em 0; padding: 0.5em 0.8em; border-left: 4px solid #6b5a48; background: var(--papier-hell); }
+.wg-gutachter p { margin: 0.25em 0; }
+
+/* Thesen in einfachen Worten mit Fahrrad-Bild */
+.wg-thesen { margin: 0.1em 0 0.1em; }
+.wg-thesenkopf { display: flex; align-items: center; gap: 0.4em; margin-bottom: 0.2em; color: var(--tinte-weich); }
+.wg-thesenbox { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
+.wg-these-karte { display: flex; gap: 0.5em; align-items: center; padding: 0.2em 0.6em; border: 1px solid rgba(43,37,32,0.3); border-left-width: 4px; border-radius: 3px; background: var(--papier-hell); font-size: 0.8rem; line-height: 1.25; }
+.wg-these-karte.reform { border-left-color: #8f3f2c; }
+.wg-these-karte.aufbau { border-left-color: #3f5f7a; }
+.wg-these-karte b { font-size: 0.86rem; }
+.wg-these-karte.reform b { color: #8f3f2c; }
+.wg-these-karte.aufbau b { color: #3f5f7a; }
+.wg-these-karte p { margin: 0.1em 0; }
+.wg-bildtext { color: var(--tinte-weich); }
+.wg-rad { flex: 0 0 4.2em; width: 4.2em; height: auto; }
+.wg-rad .wg-linie { fill: none; stroke: #2b2520; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.wg-rad .wg-pfeil { fill: none; stroke: #8f3f2c; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.wg-rad .wg-boden { stroke: #6b5a48; stroke-width: 1.6; stroke-dasharray: 3 3; }
+.wg-rad .wg-fahrt { stroke: #3f5f7a; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+.wg-karte .kurz-reihe { margin: 0.35em 0 0; }
+.wg-karte details.kurz { font-size: 0.82rem; padding: 0.1em 0.5em; }
+.wg-karte details.kurz summary { min-height: 26px; }
+@media (pointer: coarse) { .wg-stein { width: 1.9em; height: 1.9em; } }
+
+/* B2 „Würde Hayek zustimmen?“ */
+.hayek .hy-erfunden { margin: 0 0 0.3em; display: flex; gap: 0.4em; align-items: baseline; flex-wrap: wrap; }
+.hy-liste { display: grid; gap: 0.45em; margin: 0.4em 0; }
+.hy-zeile { padding: 0.3em 0.7em; border: 1px solid rgba(43,37,32,0.3); border-left-width: 4px; border-radius: 3px; background: var(--papier-hell); }
+.hy-zeile.falsch { background: #f8e9e5; border-color: #9b2f22; }
+.hy-zeile.richtig { border-left-color: #47593f; }
+.hy-text { margin: 0 0 0.3em; font-size: 1rem; font-weight: 600; }
+.hy-knoepfe { display: flex; gap: 0.5em; flex-wrap: wrap; }
+.hy-wahl { flex: 1 1 12em; min-height: 40px; }
+.hy-wahl.gewaehlt { outline: 2px solid #2b2520; }
+.hy-hinweis { margin: 0.3em 0 0; color: #9b2f22; font-size: 0.85rem; }
+@media (max-width: 700px) { .wg-thesenbox { grid-template-columns: 1fr; } }
+
+/* Waage kompakter (1280 x 800 ohne Scrollen) */
+.fenster.waage { padding: 0.9em 1.3em 0.8em; }
+.fenster.waage header { margin-bottom: 0.4em; padding-bottom: 0.35em; }
+.fenster.waage header h2 { font-size: 1.25rem; }
+.fenster.waage footer { margin-top: 0.5em; }
+.waage .wg-svg { width: min(230px, 55vw); }
+.waage .wg-karte .wg-quelle, .waage .wg-karte .wg-zaehler { font-size: 0.68rem; line-height: 1.2; }
+.waage .wg-karte p { font-size: 0.94rem; line-height: 1.3; }
+.waage .wg-chip { font-size: 0.8rem; padding: 0.2em 0.5em; }
+.waage .wg-mitte { margin: 0.2em 0 0.3em; }
+.waage .wg-karte { padding: 0.35em 0.7em; }
+.waage .rueck { margin: 0.3em 0 0; padding: 0.3em 0.6em; }
+.waage .wg-svg .wg-schale text { fill: #2b2520; font: 700 22px "Source Serif 4", Georgia, serif; }
+
+/* B2 Hayek: Aussage links, Antwortknöpfe rechts; Rückmeldungen 2 x 2 */
+.hy-zeile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 0.2em 0.8em; align-items: center; }
+.hy-zeile .hy-text { margin: 0; font-size: 0.95rem; }
+.hy-zeile .hy-hinweis, .hy-zeile .hy-rueck { grid-column: 1 / -1; }
+.hy-wahl { min-height: 38px; font-size: 0.85rem; padding: 0.3em 0.5em; }
+.hy-liste.hy-fertig { grid-template-columns: 1fr 1fr; }
+.hy-liste.hy-fertig .hy-zeile { grid-template-columns: 1fr; align-content: start; }
+@media (min-width: 701px) { .hy-liste.hy-fertig { grid-template-columns: repeat(3, 1fr); } }
+.hy-kopf { margin: 0 0 0.4em; display: flex; align-items: center; gap: 0.5em; }
+.hy-kaesten { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7em; }
+.hy-kasten { padding: 0.5em 0.8em; border: 1px solid rgba(43,37,32,0.3); border-top: 4px solid #6b5a48; background: var(--papier-hell); border-radius: 3px; font-size: 0.92rem; }
+.hy-kasten:nth-child(2) { border-top-color: #3f5f7a; }
+.hy-kasten p { margin: 0.25em 0; }
+.hy-einordnung { margin: 0.6em 0 0; padding: 0.5em 0.8em; border-left: 4px solid #8f3f2c; background: #f6ecd7; font-size: 0.92rem; }
+.hy-einordnung p { margin: 0.25em 0; }
+.hy-rueck { margin-top: 0.1em; font-size: 0.83rem; line-height: 1.3; }
+.hy-rueck p { margin: 0.15em 0; }
+.hy-rueck .quelle { font-size: 0.7rem; }
+.hy-antwort { margin: 0; color: #47593f; font-weight: 600; font-size: 0.88rem; }
+.hayek .hy-erfunden { font-size: 0.82rem; line-height: 1.3; }
+.hayek .auftrag { margin: 0.3em 0; font-size: 1rem; }
+@media (max-width: 700px) { .hy-zeile { grid-template-columns: 1fr; } .hy-liste.hy-fertig { grid-template-columns: 1fr; } .hy-kaesten { grid-template-columns: 1fr; } }
