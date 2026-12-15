@@ -861,6 +861,14 @@
       "quelle": "Hansard 14.3.1933; Taranaki Daily News 20.1.1933 (Papers Past); Danmarks Nationalbank (Abildgren 2004); Kindleberger, Harvard Business Review 12 (1934); Hansard 28.6.1934 und 5.3.1936. Fachquellen sprechen von „competitive depreciation“ (Abwertungswettlauf); das Wort „Butterkrieg“ stammt aus einem Magazinartikel. Begriff: Encyclopaedia Britannica, „beggar-thy-neighbor policy“; Forschungsstand: Ljungberg, Cliometrica 18 (2024), 151–189, und Eichengreen/Sachs 1985."
     },
     {
+      "id": "d_butterkrieg_kurz",
+      "reiter": "stadt",
+      "marke": "tatsache",
+      "titel": "Kurzfassung: Die Wechselstube London 1933",
+      "text": "London, Januar 1933: Großbritannien kaufte Butter aus Neuseeland und Dänemark. In der Krise fielen die Preise, und beide Länder machten ihr Geld gegenüber dem englischen Pfund billiger. Neuseeland zog am 20. Januar 1933 nach: Für 100 englische Pfund gab es nun 125 neuseeländische (vorher 110). Dänemark setzte am 31. Januar 1933 die Krone auf 22,50 je Pfund (vorher 18,16). Beide Währungen lagen danach bei etwa 80 Prozent ihres alten Werts. So bekamen die Bauern für dieselbe Butter mehr eigenes Geld und konnten in Großbritannien billiger anbieten. Die Butterimporte stiegen, und Butter wurde billiger. Man nennt so eine Politik „beggar-thy-neighbour policy“ (etwa: „Bring deinen Nachbarn an den Bettelstab“). Ob sie den Nachbarn wirklich schadete, ist in der Forschung umstritten.\nZum Nachdenken: Was bleibt übrig, wenn alle Länder ihr Geld so billiger machen? Welche Regel für das Geld würdet ihr nach dem Krieg wollen?",
+      "quelle": "Hansard 14.3.1933; Taranaki Daily News 20.1.1933 (Papers Past); Danmarks Nationalbank (Abildgren 2004); Kindleberger, Harvard Business Review 12 (1934)."
+    },
+    {
       "id": "p_leuschner",
       "reiter": "personen",
       "marke": "tatsache",
@@ -1299,7 +1307,8 @@
     "s5_einspruch": "S5: Eure Antwort an Piketty",
     "s4_norm": "S4: Henneckes Rekord und die Normerhöhung 1953",
     "e_wunder": "Epilog: Mythos Wirtschaftswunder? (eure Waage)",
-    "b2_hayek": "B2: Woher soll die Klugheit des Staates kommen?"
+    "b2_hayek": "B2: Woher soll die Klugheit des Staates kommen?",
+    "rueckfrage": "Epilog: Rückfrage an den Partner"
   },
   "denkpausen": {
     "a1_denkpause": {
@@ -1417,6 +1426,22 @@
         "Eucken würde sagen …"
       ],
       "hinweis": "Hier gibt es keine richtige Antwort. Stichpunkte genügen. Eure Notiz landet in den Notizen.",
+      "min": 30
+    },
+    "rueckfrage": {
+      "titel": "Rückfrage an den Partner",
+      "frage": "Stellt eurem Partner eine offene Frage zu seinem Weg. Eine offene Frage lässt sich nicht mit Ja oder Nein beantworten und steht nicht schon im Steckbrief.",
+      "impulse": [
+        "Was hat euch am Steckbrief eures Partners überrascht oder gewundert?",
+        "Wo ist euer Weg anders vorgegangen als der Weg eures Partners?"
+      ],
+      "satzanfaenge": [
+        "Warum …",
+        "Wer hat bei euch widersprochen, als …",
+        "Was wäre geschehen, wenn …"
+      ],
+      "hinweis": "Schreibt die Frage so, dass euer Partner sie ohne euch versteht. Sie steht danach in euren Notizen („Notizen kopieren“).",
+      "zuKurz": "Schreibt eine ganze Frage, die über den Anfang hinausgeht.",
       "min": 30
     }
   },
@@ -2872,6 +2897,15 @@
         "Was steht wirklich in den Zahlen, und was wäre schon eine Erklärung?",
         "Für welches Gebiet gelten die Zahlen?"
       ]
+    },
+    "ueberspringen": {
+      "wahlTitel": "Die Wechselstube London 1933",
+      "wahlText": "Dr. Imhof schlägt einen Umweg vor: London, Januar 1933. Ihr rechnet dort an zwei Bankschaltern und prüft, was Neuseeland und Dänemark mit ihrem Geld taten.\nWer Zeit sparen muss, kann die Wechselstube überspringen. Ihr bekommt dann eine Kurzfassung ins Tagebuch.",
+      "besuchen": "Wechselstube besuchen",
+      "ueberspringen": "Überspringen (Kurzfassung)",
+      "knopf": "Wechselstube überspringen",
+      "hinweis": "Die Station wird mit einer Kurzfassung im Tagebuch abgeschlossen. Die Rechenaufgaben und die Wippe Butter/Margarine entfallen.",
+      "notiz": "Wechselstube London 1933 übersprungen (Kurzfassung im Tagebuch). Neuseeland: 100 £ Sterling = 110 NZ-Pfund, ab 20.1.1933 125 NZ-Pfund. Dänemark: 18,16 Kronen je Pfund, ab 31.1.1933 22,50 (etwa 80 % des alten Werts). Beide machten ihr Geld billiger, damit ihre Butter in Großbritannien gut ankommt."
     }
   },
   "dreiWege": {
@@ -3354,7 +3388,8 @@
       "gleicherWeg": "Achtung: Dieser Steckbrief stammt vom selben Weg wie eurer. Fragt eure Lehrkraft, wer eure Partnerin oder euer Partner ist.",
       "keinSteckbrief": "In diesem Text steht kein Steckbrief. Euer Partner soll auf „Meinen Steckbrief kopieren“ tippen und den Text noch einmal schicken.",
       "ohnePartner": "Ihr habt noch keinen Steckbrief eingelesen. Ohne ihn fehlt euch im Epilog der andere Weg. Ihr könnt ihn später über das Tagebuch oder die Lehrkraft einfügen."
-    }
+    },
+    "rueckfrageZiel": "Schreibt am Pult eurem Partner eine Rückfrage und legt dann eure neuen Tipps in die Zeitkapsel."
   },
   "wunder": {
     "titel": "Mythos Wirtschaftswunder? Die Indizien-Waage",

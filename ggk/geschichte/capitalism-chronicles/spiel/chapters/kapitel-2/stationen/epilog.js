@@ -4,6 +4,7 @@ import { el, esc } from '../../../ui/oberflaeche.js';
 import { werSagt } from '../../../ui/einspruch.js';
 import { neueTipps } from './kapsel.js';
 import { indizienWaage } from '../../../ui/waage.js';
+import { WEGE } from './steckbrief.js';
 
 function bilanz(ui, liste) {
   return new Promise((fertig) => {
@@ -48,6 +49,8 @@ export function stationEpilog(k) {
   const H = szenen.hoersaal.punkte;
   return {
     id: 'e',
+    // Rückfrage an den Partner nur mit eingelesenem Steckbrief (Einzelspieler und „Ohne Partner weiter“: Schritt entfällt)
+    ziel: (i) => (i === 4 && st().partner && !st().notizen.rueckfrage ? daten.dreiWege.rueckfrageZiel : null),
     schritte: [
       {
         szene: 'hoersaal', pos: H.tafel, text: 'Die Bilanz ansehen', tu: async () => {
@@ -86,6 +89,10 @@ export function stationEpilog(k) {
       },
       {
         szene: 'hoersaal', pos: H.pult, text: 'Neue Tipps abgeben', tu: async () => {
+          if (st().partner && !st().notizen.rueckfrage) {
+            const w = WEGE[st().partner.weg];
+            if (!await k.denk('rueckfrage', { frage: `${daten.denkpausen.rueckfrage.frage} Euer Partner war ${w.figur} (${w.name}, ${w.ort}).` })) return false;
+          }
           const t = await neueTipps(k);
           if (!t) return false;
           st().tippsNeu = t;

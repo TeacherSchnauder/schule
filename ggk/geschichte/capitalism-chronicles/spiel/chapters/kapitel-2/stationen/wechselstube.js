@@ -187,6 +187,8 @@ export function stationW(k) {
       {
         szene: 'hoersaal', pos: hoersaal.punkte.imhof, text: 'Mit Dr. Imhof sprechen', tu: async () => {
           await k.sag('w_start');
+          // Alle dürfen die Wechselstube überspringen (Kurzfassung); die übrigen Stationen nur die Lehrkraft mit Passwort
+          if (await k.wahlWechselstube() === 'ueberspringen') { await k.ueberspringeW(); return; }
           await k.reise(JAHR, 1933, 'London · Januar 1933', 'london');
         },
       },

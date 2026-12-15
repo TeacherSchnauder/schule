@@ -1012,7 +1012,7 @@ pre.steckbrief { white-space: pre-wrap; font-family: var(--text, serif); font-si
 .wg-gutachter { margin: 0.5em 0; padding: 0.5em 0.8em; border-left: 4px solid #6b5a48; background: var(--papier-hell); }
 .wg-gutachter p { margin: 0.25em 0; }
 
-/* Thesen in einfachen Worten mit Fahrrad-Bild */
+/* Testversion 2: Thesen in einfachen Worten mit Fahrrad-Bild */
 .wg-thesen { margin: 0.1em 0 0.1em; }
 .wg-thesenkopf { display: flex; align-items: center; gap: 0.4em; margin-bottom: 0.2em; color: var(--tinte-weich); }
 .wg-thesenbox { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; }
@@ -1034,7 +1034,7 @@ pre.steckbrief { white-space: pre-wrap; font-family: var(--text, serif); font-si
 .wg-karte details.kurz summary { min-height: 26px; }
 @media (pointer: coarse) { .wg-stein { width: 1.9em; height: 1.9em; } }
 
-/* B2 „Würde Hayek zustimmen?“ */
+/* Testversion 2: B2 „Würde Hayek zustimmen?“ */
 .hayek .hy-erfunden { margin: 0 0 0.3em; display: flex; gap: 0.4em; align-items: baseline; flex-wrap: wrap; }
 .hy-liste { display: grid; gap: 0.45em; margin: 0.4em 0; }
 .hy-zeile { padding: 0.3em 0.7em; border: 1px solid rgba(43,37,32,0.3); border-left-width: 4px; border-radius: 3px; background: var(--papier-hell); }
@@ -1047,7 +1047,7 @@ pre.steckbrief { white-space: pre-wrap; font-family: var(--text, serif); font-si
 .hy-hinweis { margin: 0.3em 0 0; color: #9b2f22; font-size: 0.85rem; }
 @media (max-width: 700px) { .wg-thesenbox { grid-template-columns: 1fr; } }
 
-/* Waage kompakter (1280 x 800 ohne Scrollen) */
+/* Testversion 2: Waage kompakter (1280 x 800 ohne Scrollen) */
 .fenster.waage { padding: 0.9em 1.3em 0.8em; }
 .fenster.waage header { margin-bottom: 0.4em; padding-bottom: 0.35em; }
 .fenster.waage header h2 { font-size: 1.25rem; }
@@ -1083,3 +1083,8 @@ pre.steckbrief { white-space: pre-wrap; font-family: var(--text, serif); font-si
 .hayek .hy-erfunden { font-size: 0.82rem; line-height: 1.3; }
 .hayek .auftrag { margin: 0.3em 0; font-size: 1rem; }
 @media (max-width: 700px) { .hy-zeile { grid-template-columns: 1fr; } .hy-liste.hy-fertig { grid-template-columns: 1fr; } .hy-kaesten { grid-template-columns: 1fr; } }
+
+/* Lehrkraft-Sperre: Passwortfeld in Einstellungen und auf der Beamer-Seite */
+.lk-sperre .lk-zeile { display: flex; gap: 0.5em; align-items: stretch; margin-top: 0.4em; }
+.lk-sperre input { flex: 1 1 auto; min-width: 0; padding: 0.45em 0.7em; font: inherit; border: 1px solid var(--tinte-weich); background: var(--papier-hell); }
+.lk-sperre .rueck:empty { display: none; }

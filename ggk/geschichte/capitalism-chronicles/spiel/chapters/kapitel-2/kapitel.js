@@ -253,8 +253,8 @@ export function baueKapitel(spiel, ui, daten) {
       if (!t.gewinner) { if (!await zuordnung(ui, daten.tiefe.gewinner_b3)) return false; t.gewinner = true; spiel.sichere(); }
       return true;
     },
-    async denk(id) {
-      const t = await notiz(ui, { zuKurz: 'Schreibt mindestens einen Stichpunkt.', ...daten.denkpausen[id] }, st().notizen[id] || '');
+    async denk(id, zusatz = {}) {
+      const t = await notiz(ui, { zuKurz: 'Schreibt mindestens einen Stichpunkt.', ...daten.denkpausen[id], ...zusatz }, st().notizen[id] || '');
       if (t === null) return false;
       st().notizen[id] = t; spiel.sichere();
       return true;
@@ -305,7 +305,7 @@ export function baueKapitel(spiel, ui, daten) {
     if (!s) { spiel.setzeZiel('Kapitel II ist abgeschlossen. Eure Notizen findet ihr im Tagebuch.'); return; }
     const i = st()[s.id], schritt = s.schritte[i];
     if (spiel.szeneName === 'hoersaal') zeigeHoersaal();   // Leinwand und Tafel folgen dem Fortschritt (Paket 3: Waage)
-    const text = daten.ziele[s.id][i];
+    const text = s.ziel?.(i) || daten.ziele[s.id][i];
     if (schritt.szene === spiel.szeneName) spiel.setzeZiel(text, schritt.pos, schritt.szene);
     else spiel.setzeZiel(text, TUER[spiel.szeneName]?.() || null, spiel.szeneName);
   }
@@ -320,7 +320,7 @@ export function baueKapitel(spiel, ui, daten) {
           try {
             const ok = await schritt.tu();
             if (ok === false) return;
-            st()[s.id] = i + 1;
+            st()[s.id] = Math.max(st()[s.id], i + 1);   // Überspringen (Wechselstube) kann den Stand schon weitergesetzt haben
             if (fertig(s.id)) {
               const d = daten.stationen.find((x) => x.id === s.id);
               if (d && !st().funde.includes(d.nr)) { st().funde.push(d.nr); ui.setzeSiegel(); ui.melde(`Station ${esc(d.roemisch)} abgeschlossen: <b>${esc(d.fund)}</b>`); }
@@ -426,6 +426,38 @@ export function baueKapitel(spiel, ui, daten) {
     const ok = el('button', 'knopf', 'Schließen'); ok.addEventListener('click', () => f.schliessen());
     f.fuss.append(kop, ok);
   });
+
+  // Wechselstube London 1933: Schülerinnen und Schüler dürfen sie überspringen (Kurzfassung im Tagebuch).
+  // Alle anderen Stationen lassen sich nur über die passwortgeschützte Lehrkraft-Ansicht überspringen.
+  async function ueberspringeW() {
+    const WN = stationen.w.schritte.length;
+    if (st().w >= WN) return;
+    const u = daten.wechselstube.ueberspringen, inLondon = spiel.szeneName === 'london';
+    await k.zeige('d_butterkrieg_kurz');
+    st().wechsel = { ...(st().wechsel || {}), uebersprungen: true };
+    if (!st().notizen.w_wechsel) st().notizen.w_wechsel = u.notiz;
+    st().w = WN;
+    const d = daten.stationen.find((x) => x.id === 'w');
+    if (d && !st().funde.includes(d.nr)) { st().funde.push(d.nr); ui.setzeSiegel(); ui.melde(`Station ${esc(d.roemisch)} abgeschlossen: <b>${esc(d.fund)}</b>`); }
+    if (inLondon) await k.reise(1933, new Date().getFullYear(), 'Frankfurt am Main · heute', 'hoersaal');
+    spiel.sichere(); aktualisiere();
+  }
+  k.ueberspringeW = ueberspringeW;
+  k.wahlWechselstube = () => new Promise((fertig) => {
+    const u = daten.wechselstube.ueberspringen;
+    const f = ui.fenster({ titel: u.wahlTitel, schliessbar: false, beiSchliessen: (w) => fertig(w === 'ueberspringen' ? 'ueberspringen' : 'besuchen') });
+    f.inhalt.innerHTML = u.wahlText.split('\n').map((t) => `<p>${esc(t)}</p>`).join('');
+    const bes = el('button', 'knopf', esc(u.besuchen)), ueb = el('button', 'knopf still', esc(u.ueberspringen));
+    bes.addEventListener('click', () => f.schliessen('besuchen'));
+    ueb.addEventListener('click', () => f.schliessen('ueberspringen'));
+    f.fuss.append(ueb, bes);
+    if (!ui.touch) bes.focus();
+  });
+  ui.stationSpringen = {
+    name: daten.wechselstube.ueberspringen.knopf, hinweis: daten.wechselstube.ueberspringen.hinweis,
+    wenn: () => !laeuft && aktuell()?.id === 'w',
+    tu: async () => { if (laeuft) return; laeuft = true; try { await ueberspringeW(); } finally { laeuft = false; aktualisiere(); } },
+  };
 
   ui.lehrkraft = {
     spruenge: [

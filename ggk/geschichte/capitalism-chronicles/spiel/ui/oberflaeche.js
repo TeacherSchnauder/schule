@@ -1,5 +1,6 @@
 // Benutzeroberfläche: Titelbildschirm, Spielanzeige, Dialog, Tagebuch, Inventar, Stadtplan, Einstellungen.
 import { musik } from '../engine/musik.js';
+import { istOffen, passwortForm } from './lehrersperre.js';
 export const el = (tag, klasse, html) => {
   const e = document.createElement(tag);
   if (klasse) e.className = klasse;
@@ -525,6 +526,8 @@ export class Oberflaeche {
     const sp = this.spiel, d = this.daten;
     const f = this.fenster({ titel: 'Einstellungen' });
     f.inhalt.innerHTML = `
+      <div class="gruppe" data-ueb hidden><h3>Zeit sparen</h3><div class="wahl" data-ueb-knoepfe></div>
+        <p class="klein" style="margin-top:.4em" data-ueb-text></p></div>
       <div class="gruppe"><h3>Musik</h3><div class="wahl" data-g="m">
         <button data-m="an">An</button><button data-m="aus">Aus</button></div>
         <label class="regler">Lautstärke <input type="range" min="0" max="100" step="5" data-m="lautst" value="${Math.round(musik.lautst * 100)}"></label>
@@ -533,11 +536,25 @@ export class Oberflaeche {
         <button data-q="hoch">Hoch</button><button data-q="mittel">Mittel</button><button data-q="niedrig">Niedrig</button></div>
         <p class="klein" style="margin-top:.4em">Bei ruckelndem Bild eine niedrigere Stufe wählen.</p></div>
       <div class="gruppe"><h3>Steuerung</h3><p>${esc(this.touch ? d.steuerung.touch : d.steuerung.tastatur)}</p></div>
-      <div class="gruppe"><h3>Für die Lehrkraft</h3>
+      <div class="gruppe" data-lehrer><h3>Für die Lehrkraft</h3><div data-lehrer-inhalt></div></div>`;
+    // Überspringen, das Schülerinnen und Schüler selbst auslösen dürfen (z. B. Wechselstube in Kapitel II)
+    const ueb = this.stationSpringen && this.stationSpringen.wenn() ? this.stationSpringen : null;
+    if (ueb) {
+      const g = f.inhalt.querySelector('[data-ueb]'); g.hidden = false;
+      g.querySelector('[data-ueb-knoepfe]').innerHTML = `<button data-u="ueb">${esc(ueb.name)}</button>`;
+      g.querySelector('[data-ueb-text]').textContent = ueb.hinweis || '';
+    }
+    // Lehrkraft-Bereich: erst nach Passwort sichtbar. Das Passwort steht nur im Lehrerbegleitmaterial.
+    const lehrerInhalt = f.inhalt.querySelector('[data-lehrer-inhalt]');
+    const zeigeLehrer = () => {
+      if (!istOffen()) { lehrerInhalt.replaceChildren(passwortForm(zeigeLehrer)); return; }
+      lehrerInhalt.innerHTML = `
         <div class="wahl">${(this.lehrkraft?.spruenge || []).map((x, i) => `<button data-l="sprung" data-i="${i}">${esc(x.name)}</button>`).join('')}<button data-l="reset">Spielstand zurücksetzen</button></div>
         ${(this.lehrkraft?.schalter || []).length ? `<div class="wahl" style="margin-top:.5em">${this.lehrkraft.schalter.map((x, i) => `<button data-l="schalter" data-i="${i}" class="${x.an() ? 'an' : ''}">${esc(x.name)}</button>`).join('')}</div>` : ''}
-        <p class="klein" style="margin-top:.5em">Ein Sprung zu einer Station schaltet die Funde und Belege der Stationen davor frei.</p>
-        <p class="klein" style="margin-top:.5em">Der Spielstand liegt nur auf diesem Gerät. Es werden keine Daten übertragen und keine Dienste Dritter geladen. Quellen und Lizenzen stehen in der Datei LIZENZEN.md.</p></div>`;
+        <p class="klein" style="margin-top:.5em">Ein Sprung zu einer Station schaltet die Funde und Belege der Stationen davor frei. Die Freischaltung gilt bis zum Schließen dieses Tabs.</p>`;
+    };
+    zeigeLehrer();
+    f.inhalt.insertAdjacentHTML('beforeend', `<p class="klein" style="margin-top:.5em">Der Spielstand liegt nur auf diesem Gerät. Es werden keine Daten übertragen und keine Dienste Dritter geladen. Quellen und Lizenzen stehen in der Datei LIZENZEN.md.</p>`);
     const setze = () => {
       f.inhalt.querySelectorAll('[data-q]').forEach((b) => b.classList.toggle('an', b.dataset.q === sp.qualitaet));
       f.inhalt.querySelectorAll('button[data-m]').forEach((b) => b.classList.toggle('an', (b.dataset.m === 'an') === musik.an));
@@ -548,6 +565,8 @@ export class Oberflaeche {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.q) { sp.setzeQualitaet(b.dataset.q); setze(); }
       else if (b.dataset.m) { musik.setzeAn(b.dataset.m === 'an'); setze(); }
+      else if (b.dataset.u === 'ueb') { f.schliessen(); ueb.tu(); }
+      else if (b.dataset.l && !istOffen()) return;   // Lehrkraft-Funktionen nur nach Passwort
       else if (b.dataset.l === 'sprung') { f.schliessen(); this.lehrkraft.spruenge[+b.dataset.i].tu(); }
       else if (b.dataset.l === 'schalter') { const x = this.lehrkraft.schalter[+b.dataset.i]; x.tu(); b.classList.toggle('an', x.an()); }
       else if (b.dataset.l === 'reset') {

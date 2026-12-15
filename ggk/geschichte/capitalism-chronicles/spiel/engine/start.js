@@ -26,6 +26,8 @@ async function los() {
   // Kapitel III: Die Beamer-Ansicht für das Plenum läuft ohne 3D-Welt.
   if (KAPITEL === 3 && new URLSearchParams(window.location.search).has('beamer')) {
     const { starteBeamer } = await import('../chapters/kapitel-3/beamer.js');
+    const { sperreSeite } = await import('../ui/lehrersperre.js');
+    await sperreSeite(document.body);   // Lehrkraft-Passwort
     canvas.remove(); document.getElementById('ui').remove();
     await starteBeamer(document.body);
     return;
